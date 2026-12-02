@@ -1,4 +1,5 @@
-import { getBlogs, getLocations, getServiceDetail, getServiceSlugs } from "@/lib/data";
+import { cacheLife, cacheTag } from "next/cache";
+import { TAGS, getBlogs, getLocations, getServiceDetail, getServiceSlugs } from "@/lib/data";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { classify, legacyHref, publishedSources } from "@/lib/legacy/engine";
 
@@ -161,4 +162,15 @@ export async function sitemapUrls(file: SitemapFile): Promise<SitemapUrl[]> {
   if (file === "pages") return dedupe([...STATIC_PAGES, ...legacyUrls("pages"), ...(await blogUrls())]);
   if (file === "services") return dedupe([...(await servicesUrls()), ...legacyUrls("services")]);
   return dedupe([...legacyUrls("areas"), ...(await locationUrls())]);
+}
+
+/**
+ * Rendered sitemap XML, cached so search engines get it instantly instead of waiting for a database
+ * rebuild on every fetch. Admin edits refresh it through the same tags as the pages.
+ */
+export async function cachedSitemapXml(file: SitemapFile): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.services, TAGS.locations, TAGS.blogs);
+  return renderUrlset(await sitemapUrls(file));
 }

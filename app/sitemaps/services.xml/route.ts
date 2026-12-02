@@ -1,5 +1,5 @@
-import { renderUrlset, sitemapUrls, xmlResponse } from "@/lib/sitemap";
+import { cachedSitemapXml, xmlResponse } from "@/lib/sitemap";
 
 export async function GET() {
-  return xmlResponse(renderUrlset(await sitemapUrls("services")));
+  return xmlResponse(await cachedSitemapXml("services"));
 }
