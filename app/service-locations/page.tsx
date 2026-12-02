@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 
 export default async function ServiceLocationsPage() {
   const [locationList, serviceList, reviewData, clientList] = await Promise.all([getLocations(), getServices(), getReviews({ limit: 6 }), getClients()]);
-  const locations = locationList.map((l) => ({ _id: l.id, name: l.name, slug: l.slug }));
+  const locations = locationList.map((l) => ({ _id: l.id, name: l.name, slug: l.slug, href: l.href, consolidated: l.consolidated }));
   const services = serviceList.map((s) => ({ _id: s.id, title: s.title, name: s.title, slug: s.slug }));
   const testimonials = reviewData.reviews.map((r) => ({ _id: r.id, name: r.name, designation: r.designation, service: r.service, rating: r.rating, text: r.text }));
   const clients = clientList.map((c) => ({ _id: c.id, name: c.name, image: c.image }));
@@ -33,7 +33,7 @@ export default async function ServiceLocationsPage() {
         "@type": "ListItem",
         "position": index + 1,
         "name": `Pest Control in ${location.name}`,
-        "url": `${SITE_URL}/service-locations/${location.slug}`,
+        "url": `${SITE_URL}${location.href}`,
       })),
     },
   };
@@ -84,7 +84,7 @@ export default async function ServiceLocationsPage() {
                 className="group flex flex-col rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-xl"
               >
                 <Link
-                  href={`/service-locations/${location.slug}`}
+                  href={location.href}
                   className="mb-5 flex items-center gap-3 border-b border-gray-100 pb-5"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-700 transition group-hover:bg-green-600 group-hover:text-white">
@@ -104,7 +104,7 @@ export default async function ServiceLocationsPage() {
                     return (
                       <li key={service._id.toString()}>
                       <Link
-                        href={`/services/${baseSlug}-in-${location.slug}`}
+                        href={location.consolidated ? `/services/${baseSlug}` : `/services/${baseSlug}-in-${location.slug}`}
                         className="flex items-start gap-2 text-sm font-medium text-gray-600 transition hover:text-green-700"
                       >
                         <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-green-600" />
@@ -116,7 +116,7 @@ export default async function ServiceLocationsPage() {
                 </ul>
 
                 <Link
-                  href={`/service-locations/${location.slug}`}
+                  href={location.href}
                   className="inline-flex items-center gap-2 border-t border-gray-100 pt-4 text-sm font-bold text-green-700"
                 >
                   Explore {location.name} services <ArrowRight size={16} />

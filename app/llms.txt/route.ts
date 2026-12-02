@@ -57,7 +57,7 @@ export async function GET() {
   );
 
   if (locations.length) {
-    lines.push("", "## Service area pages", ...locations.slice(0, 100).map((l) => `- [Pest control in ${l.name}](${absoluteUrl(`/service-locations/${l.slug}`)})`));
+    lines.push("", "## Service area pages", ...locations.slice(0, 100).map((l) => `- [Pest control in ${l.name}](${absoluteUrl(l.href)})`));
   }
 
   lines.push(

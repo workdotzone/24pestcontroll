@@ -5,7 +5,6 @@ import {
   AlertTriangle, ArrowRight, BadgeCheck, CalendarCheck, CheckCircle2, ChevronRight, FileText,
   Leaf, MapPin, MessageCircle, PhoneCall, ShieldCheck, Sparkles, UserCheck, Users,
 } from "lucide-react";
-import pageSlugs from "../legacy-pages.json";
 import SmartImage from "@/components/ui/SmartImage";
 import FaqAccordion, { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordion";
 import ReviewsSection, { Stars } from "@/components/reviews/ReviewsSection";
@@ -15,10 +14,10 @@ import { getFaqsForLocation } from "@/lib/faqs";
 import { buildFaqList } from "@/lib/content/generic";
 import { Markdown } from "@/lib/markdown";
 import { BUSINESS_ID, ORG_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
-import { buildLegacyModel, decode, type LegacyModel } from "@/lib/legacy/engine";
+import { buildLegacyModel, decode, legacyHref, legacyRouting, type LegacyModel } from "@/lib/legacy/engine";
 
 /** Legacy content is rendered by Next.js at clean, extensionless URLs. */
-const pageUrl = (sourcePath: string) => `${SITE_URL}/${sourcePath}`;
+const pageUrl = (sourcePath: string) => `${SITE_URL}${legacyHref(sourcePath)}`;
 
 // Explicit app routes and their aliases are handled by their own pages or the proxy.
 export const instant = false;
@@ -28,8 +27,7 @@ export function generateStaticParams() {
     "about", "about-us", "admin", "blog", "book-now", "booknow", "clients", "contact",
     "privacy-policy", "services", "service-locations", "terms-and-conditions", "testimonials",
   ]);
-  const slugs = (pageSlugs as string[])
-    .map(decode)
+  const slugs = [...legacyRouting().published.keys()]
     .filter((slug) => !reserved.has(slug.toLowerCase()))
     .slice(0, 5);
   return (slugs.length ? slugs : ["bed-bugs-pest-control"]).map((slug) => ({ slug }));
@@ -51,6 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: model.metaTitle },
     description: model.metaDescription,
     alternates: { canonical: url },
+    // HTML sitemap pages help crawlers find areas but are not useful search results.
+    ...(model.kind === "html-sitemap" ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: model.schemaType === "Article" ? "article" : "website",
       locale: "en_IN",

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { isAdminRequest, isSameOriginRequest } from "@/lib/adminSession";
-import legacyPages from "@/app/legacy-pages.json";
 import { SERVICE_ALIASES } from "@/lib/content/aliases";
 import { SERVICE_CONTENT } from "@/lib/content/services";
+import { areaPageFor, legacyTarget } from "@/lib/legacy/engine";
 
 const publicAdminApiPaths = new Set([
   "/api/admin/login",
@@ -24,9 +24,6 @@ function decode(value: string) {
     return value;
   }
 }
-
-// lower-case slug → the slug exactly as published (legacy URLs keep their original casing)
-const LEGACY = new Map((legacyPages as string[]).map((slug) => [decode(slug).toLowerCase(), decode(slug)]));
 
 const LEGACY_ALIASES: Record<string, string> = {
   "about-us": "/about",
@@ -113,12 +110,24 @@ function redirectTo(request: NextRequest, pathname: string) {
 async function seoGuards(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // One page per area: /service-locations/andheri-west → /pest-control-andheri
+  if (pathname.startsWith("/service-locations/")) {
+    const raw = pathname.slice("/service-locations/".length).replace(/\/+$/, "");
+    const area = raw && !raw.includes("/") ? areaPageFor(decode(raw)) : null;
+    return area ? redirectTo(request, area.href) : null;
+  }
+
   if (pathname.startsWith("/services/")) {
     const raw = pathname.slice("/services/".length).replace(/\/+$/, "");
     // Files in /public/services (e.g. termite.webp) are static assets, never pages.
     if (!raw || raw.includes("/") || raw.includes(".")) return null;
     const lower = decode(raw).toLowerCase();
     const parts = lower.split("-in-");
+    // One page per area: /services/termite-control-in-andheri-west → /pest-control-andheri
+    if (parts.length > 1) {
+      const area = areaPageFor(parts[parts.length - 1]);
+      if (area) return redirectTo(request, area.href);
+    }
     if (parts.length > 2) {
       const baseSlug = SERVICE_ALIASES[parts[0]] ?? parts[0];
       const locationSlug = parts[parts.length - 1];
@@ -143,7 +152,7 @@ async function seoGuards(request: NextRequest) {
     if (base.toLowerCase() === "index") return redirectTo(request, "/");
     const alias = LEGACY_ALIASES[base.toLowerCase()];
     if (alias) return redirectTo(request, alias);
-    const legacy = LEGACY.get(base.toLowerCase());
+    const legacy = legacyTarget(base);
     if (legacy) return redirectTo(request, `/${legacy}`);
     if (STATIC_ROOT.has(base.toLowerCase())) return redirectTo(request, `/${base.toLowerCase()}`);
     return notFoundRewrite(request);
@@ -155,8 +164,8 @@ async function seoGuards(request: NextRequest) {
   if (STATIC_ROOT.has(lower)) return decoded === lower ? null : redirectTo(request, `/${lower}`);
   const alias = LEGACY_ALIASES[lower];
   if (alias) return redirectTo(request, alias);
-  // Legacy content is rendered directly at its extensionless URL.
-  const legacy = LEGACY.get(lower);
+  // Legacy content is rendered at its clean URL; consolidated area pages redirect to the area's main page.
+  const legacy = legacyTarget(decoded);
   if (legacy) return decoded === legacy ? null : redirectTo(request, `/${legacy}`);
 
   // Unknown → rewrite to a path no route matches, so Next renders app/not-found.tsx with a 404 status.

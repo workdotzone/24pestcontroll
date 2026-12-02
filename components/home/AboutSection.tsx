@@ -173,7 +173,7 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
               locations.map((loc) => (
                 <Link
                   key={loc.id}
-                  href={`/service-locations/${loc.slug}`}
+                  href={loc.href}
                   className="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-700 rounded-xl text-sm font-semibold hover:border-green-500 hover:text-green-700 hover:bg-green-50 hover:shadow-md transition-all"
                 >
                   Pest control in {loc.name}
