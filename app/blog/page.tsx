@@ -7,11 +7,16 @@ import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getBlogs } from "@/lib/data";
 import { ORG_ID, absoluteUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pest Control Blog & Tips",
-  alternates: { canonical: absoluteUrl("/blog") },
-  description: "Practical pest control guides for Mumbai homes and businesses — termite prevention, cockroach control, monsoon mosquito tips and treatment preparation.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const blogs = await getBlogs();
+  return {
+    title: "Pest Control Blog & Tips",
+    alternates: { canonical: absoluteUrl("/blog") },
+    description: "Practical pest control guides for Mumbai homes and businesses — termite prevention, cockroach control, monsoon mosquito tips and treatment preparation.",
+    // An empty blog index is thin content: keep it out of the index until the first post is published.
+    ...(blogs.length ? {} : { robots: { index: false, follow: true } }),
+  };
+}
 
 const formatDate = (value?: string) =>
   value ? new Date(value).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Kolkata" }) : "";

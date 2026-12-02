@@ -1,5 +1,30 @@
 # SEO / GEO / AEO / VEO upgrade — what changed and what to do after deploy
 
+## Only real service areas have pages (Dec 2026)
+
+The site used to publish ~3,500 near-identical location pages (every society, road, sector and pest × locality), which
+Google's doorway / scaled-content policies target. Now there are **77 area pages** — one `/pest-control-{area}` page for
+each area in `SERVICE_AREAS` (`lib/legacy/engine.ts`) — and every other location URL permanently redirects (308) in one hop:
+
+| Old URL | Now goes to |
+|---|---|
+| any page of a kept area: east/west, societies, roads, sectors, herbal, termite, dog ticks, honey bee… (`/pest-control-sag-baug-andheri-east`, `/herbal-pest-control-lokhandwala`) | that area's page (`/pest-control-andheri`) |
+| admin locations / "service in area" pages (`/service-locations/andheri-west`, `/services/termite-control-in-powai`) | the area's page |
+| areas not on the list (`/pest-control-shahapur`, `/pest-control-karjat`) | parent city page: Mumbai, Thane, Navi Mumbai, Panvel (Raigad), Vasai, Pune |
+| localities we can't place (`/pest-control-sector-11`) | `/pest-control-service-areas` |
+| places outside Maharashtra (`/pest-control-delhi`…) | 404 — not served |
+
+**To add or remove an area, edit `SERVICE_AREAS`.** Only add places where you really work, and give each kept page
+local proof the template can't invent: jobs done there, before/after photos, reviews from customers in that area,
+the nearest technician's response time. Neighbourhood names that belong to a kept area are mapped in `AREA_ALIASES`
+(e.g. Lokhandwala → Andheri). Malformed old URLs (`… Copy (81)`, spaces, capitals, apostrophes) redirect to clean slugs.
+
+Adding a new admin Location or a "{service}-in-{area}" service for an area will redirect to that area's page.
+
+**Sitemaps:** `/sitemap.xml` is now an index of `/sitemaps/pages.xml`, `/sitemaps/services.xml` and `/sitemaps/areas.xml`.
+In Search Console → Sitemaps, keep `/sitemap.xml` submitted; the Pages report can then be filtered per child sitemap.
+`/site-map-*` HTML pages and the blog index (while it has no posts) are `noindex, follow`.
+
 ## Legacy content uses clean Next.js URLs
 
 Legacy content is published at extensionless URLs (for example, `/pest-control-andheri`). Historical `.php` URLs permanently redirect to their clean Next.js equivalents; `.php` URLs are not included in `/sitemap.xml`. The sitemap also includes the current static pages and published service, location, and blog pages.

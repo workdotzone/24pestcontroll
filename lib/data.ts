@@ -11,6 +11,7 @@ import { SERVICE_CONTENT, findServiceContent } from "@/lib/content/services";
 import { GENERAL_FAQS, buildFaqList, buildGenericContent } from "@/lib/content/generic";
 import type { FaqItem, ServiceContent } from "@/lib/content/types";
 import { normalizeSlug } from "@/lib/site";
+import { areaPageFor } from "@/lib/legacy/engine";
 
 /**
  * Data layer for all public pages.
@@ -73,7 +74,16 @@ export type ReviewStats = {
 
 export type ClientLogo = { id: string; name: string; image: string };
 export type MenuItem = { id: string; name: string; href: string; category: "Page" | "Service" };
-export type LocationLink = { id: string; name: string; slug: string; updatedAt?: string };
+export type LocationLink = {
+  id: string;
+  name: string;
+  slug: string;
+  updatedAt?: string;
+  /** Public URL: the area's main page (/pest-control-andheri) when the location is consolidated into it. */
+  href: string;
+  /** true when /service-locations/{slug} redirects to the area's main page. */
+  consolidated: boolean;
+};
 export type BlogSummary = { id: string; slug: string; title: string; metaDescription: string; image?: string; createdAt?: string; updatedAt?: string };
 
 type Lean = Record<string, unknown> & { _id?: { toString(): string } };
@@ -218,7 +228,7 @@ async function readLocations(): Promise<LocationLink[] | null> {
     cacheLife("hours");
     return docs
       .filter((doc: Lean) => str(doc.slug))
-      .map((doc: Lean) => ({ id: String(doc._id), name: str(doc.name), slug: str(doc.slug), updatedAt: iso(doc.updatedAt) }));
+      .map((doc: Lean) => ({ id: String(doc._id), name: str(doc.name), slug: str(doc.slug), updatedAt: iso(doc.updatedAt), href: "", consolidated: false }));
   } catch (error) {
     log("locations", error);
     cacheLife("minutes");
@@ -291,7 +301,7 @@ export async function getServices(): Promise<PublicService[]> {
   const services = docs
     .map(toPublicService)
     .filter((service): service is PublicService => {
-      if (!service || seen.has(service.slug)) return false;
+      if (!service || seen.has(service.slug) || isConsolidatedServiceSlug(service.slug)) return false;
       seen.add(service.slug);
       return true;
     });
@@ -435,8 +445,23 @@ export async function getMenu(): Promise<MenuItem[]> {
   return (await readMenu()) ?? [];
 }
 
+/** "termite-control-in-andheri-west" pages redirect to the area's main page, so they are never listed. */
+export function isConsolidatedServiceSlug(slug: string) {
+  const parts = slug.split("-in-");
+  return parts.length > 1 && Boolean(areaPageFor(parts[parts.length - 1]));
+}
+
+/** Active locations, one entry per public page (several DB locations can share one area page). */
 export async function getLocations(): Promise<LocationLink[]> {
-  return (await readLocations()) ?? [];
+  const seen = new Set<string>();
+  return ((await readLocations()) ?? [])
+    .map((loc) => {
+      const area = areaPageFor(loc.slug);
+      return area
+        ? { ...loc, name: area.name, href: area.href, consolidated: true }
+        : { ...loc, href: `/service-locations/${loc.slug}`, consolidated: false };
+    })
+    .filter((loc) => (seen.has(loc.href) ? false : (seen.add(loc.href), true)));
 }
 
 export async function getBlogs(): Promise<BlogSummary[]> {
@@ -494,7 +519,7 @@ export async function getLocationBySlug(rawSlug: string): Promise<LocationDetail
 
 export async function getLocationSlugs(): Promise<string[]> {
   const locations = await getLocations();
-  return locations.map((l) => l.slug);
+  return locations.filter((l) => !l.consolidated).map((l) => l.slug);
 }
 
 // ------------------------------------------------------------------ single blog post

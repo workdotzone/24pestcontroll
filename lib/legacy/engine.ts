@@ -193,6 +193,209 @@ export function classify(sourcePath: string): Classified {
   return { ...base, kind: "service", family: keywordFamily(s) };
 }
 
+// ------------------------------------------------------------------ area consolidation (one page per area)
+
+/**
+ * Only real service areas have a page: `/pest-control-{area}` for each area in SERVICE_AREAS
+ * (e.g. /pest-control-andheri). Every other local page 308-redirects in one hop:
+ *  - pages of a kept area (east/west, societies, roads, sectors, herbal, termite, dog ticks…) → that area's page
+ *  - pages of other areas → the parent city/region page (REGION_PARENT), e.g. /pest-control-shahapur → /pest-control-thane
+ *  - localities we can't place → /pest-control-service-areas
+ *  - places outside Maharashtra → 404 (not served)
+ *
+ * Area = the known locality token closest to the end of the slug (city names only when nothing more specific is
+ * named), so "sag-baug-andheri-east" → "andheri", "kharghar-navi-mumbai" → "kharghar".
+ *
+ * TO ADD OR REMOVE A SERVICE AREA, edit SERVICE_AREAS. Add an area only where you really work and can add
+ * local proof (jobs done there, photos, reviews from that area).
+ */
+export const SERVICE_AREAS: Record<string, string[]> = {
+  "Western suburbs": ["bandra", "khar", "santacruz", "vile-parle", "juhu", "andheri", "jogeshwari", "goregaon", "malad", "kandivali", "borivali", "dahisar"],
+  "Eastern suburbs": ["kurla", "ghatkopar", "vidyavihar", "vikhroli", "kanjurmarg", "bhandup", "mulund", "chembur", "powai", "govandi"],
+  "Central Mumbai": ["dadar", "matunga", "sion", "parel", "wadala", "mahim", "prabhadevi"],
+  "South Mumbai": ["colaba", "churchgate", "marine-lines", "grant-road", "malabar-hill", "mumbai-central", "byculla", "mahalaxmi", "lower-parel", "worli"],
+  Thane: ["thane", "kalwa", "mumbra", "dombivli", "kalyan", "ulhasnagar", "ambernath", "badlapur", "bhiwandi"],
+  "Navi Mumbai": ["navi-mumbai", "vashi", "sanpada", "nerul", "seawoods", "belapur", "kharghar", "kamothe", "kalamboli", "panvel", "ulwe", "airoli", "ghansoli", "kopar-khairane"],
+  "Mira Road – Vasai – Virar": ["mira-road", "bhayandar", "naigaon", "vasai", "nalasopara", "virar"],
+  Pune: ["pune", "pimpri-chinchwad", "hinjewadi", "baner", "aundh", "kothrud", "hadapsar", "kharadi"],
+  City: ["mumbai"],
+};
+const KEPT_AREAS = new Set(Object.values(SERVICE_AREAS).flat());
+
+/** Where a non-kept area redirects, by region. `null` → the service-areas hub; "gone" → 404. */
+const REGION_PARENT: Record<string, string | null> = {
+  "south-mumbai": "mumbai", "central-mumbai": "mumbai", "western-suburbs": "mumbai", "eastern-suburbs": "mumbai",
+  thane: "thane", "navi-mumbai": "navi-mumbai", "mira-vasai-palghar": "vasai", raigad: "panvel", pune: "pune",
+  mmr: null, outside: "gone",
+};
+const SERVICE_AREAS_HUB = "pest-control-service-areas";
+
+/** Spelling variants and neighbourhoods → the area page they belong to. */
+const AREA_ALIASES: Record<string, string> = {
+  // spelling variants
+  "andher-east": "andheri", kokilaben: "andheri", dombivali: "dombivli", "jui-nagar": "sanpada", juinagar: "sanpada",
+  "kopar-khairne": "kopar-khairane", koparkhairne: "kopar-khairane", khairane: "kopar-khairane",
+  punecity: "pune", "kanjur-marg": "kanjurmarg", "malabar-hil": "malabar-hill", "mumbai-byculla": "byculla",
+  "mumbai-chinchpokli": "chinchpokli", sandhurst: "sandhurst-road", chunnabhatti: "chunabhatti",
+  hinjawadi: "hinjewadi", taloje: "taloja", "cbd-belapur": "belapur", viviana: "thane", darave: "nerul",
+  vidhyavihar: "vidyavihar", "vidya-vihar": "vidyavihar", vileparle: "vile-parle",
+  pimpri: "pimpri-chinchwad", chinchwad: "pimpri-chinchwad", "mira-bhayandar": "mira-road", kashimira: "mira-road",
+  seawood: "seawoods", sakinaka: "andheri", "saki-naka": "andheri",
+  // neighbourhoods of a kept area
+  lokhandwala: "andheri", versova: "andheri", oshiwara: "andheri", marol: "andheri", chakala: "andheri", sahar: "andheri",
+  amboli: "andheri", "dn-nagar": "andheri", "four-bungalows": "andheri", "seven-bungalows": "andheri",
+  "pali-hill": "bandra", "linking-road": "bandra", "carter-road": "bandra", kalina: "santacruz", vakola: "santacruz",
+  malvani: "malad", orlem: "malad", madh: "malad", "madh-island": "malad", manori: "malad",
+  mandapeshwar: "borivali", gorai: "borivali", charkop: "kandivali",
+  chandivali: "powai", "saki-vihar": "powai", "hiranandani-gardens": "powai",
+  "pant-nagar": "ghatkopar", "garodia-nagar": "ghatkopar", rajawadi: "ghatkopar", asalpha: "ghatkopar",
+  "tagore-nagar": "vikhroli", "kannamwar-nagar": "vikhroli", nahur: "mulund",
+  "chedda-nagar": "chembur", deonar: "chembur", "anushakti-nagar": "chembur", trombay: "chembur", mahul: "chembur",
+  "tilak-nagar": "chembur", "new-tilak-nagar": "chembur", mankhurd: "govandi",
+  "shivaji-park": "dadar", "dadar-central": "dadar", "naigaon-dadar": "dadar", "kings-circle": "matunga", "king-circle": "matunga",
+  "imax-adlabs-wadala": "wadala", "lal-baug": "parel", lalbaug: "parel", elphinstone: "prabhadevi", "elphinstone-road": "prabhadevi",
+  "cuffe-parade": "colaba", "navy-nagar": "colaba", "nariman-point": "churchgate", "currey-road": "lower-parel", "curry-road": "lower-parel",
+  thakurli: "dombivli", palava: "dombivli", shahad: "kalyan", titwala: "kalyan", vithalwadi: "ulhasnagar",
+  ghodbunder: "thane", "ghod-bunder-road": "thane", "wagle-estate": "thane", majiwada: "thane", naupada: "thane",
+  manpada: "thane", kolshet: "thane", "vartak-nagar": "thane",
+  turbhe: "vashi", "palm-beach-road": "vashi", rabale: "airoli", khandeshwar: "panvel", "new-panvel": "panvel",
+  taloja: "kharghar", "greater-khanda": "kharghar", roadpali: "kalamboli", shiravane: "nerul",
+};
+/** Localities the token rule would place in the wrong area. */
+const LOCALITY_AREA_OVERRIDES: Record<string, string> = {
+  "pali-mala-road": "bandra",
+  "andheri-kurla-road": "andheri",
+};
+
+const AREA_TOKENS = new Set(REGIONS.flatMap((r) => r.tokens));
+/** City / region names used as qualifiers in slugs ("kharghar-navi-mumbai", "majiwada-thane-west"). */
+const CITY_LEVEL = new Set(["mumbai", "navi-mumbai", "south-mumbai", "thane", "pune", "raigad", "palghar"]);
+
+/** Lower-case, URL-safe slug: "St Anthony's Road" → "st-anthonys-road", drops "- Copy (81)" leftovers. */
+export function cleanSlug(value: string) {
+  return decode(value)
+    .toLowerCase()
+    .replace(/\s*-?\s*copy\s*\(\d+\)\s*$/i, "")
+    .replace(/['’]/g, "")
+    .replace(/&/g, "-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Area key for a locality slug, e.g. "sahakar-nagar-andheri-west" → "andheri". */
+export function areaOf(localitySlug: string) {
+  const loc = cleanSlug(localitySlug);
+  if (LOCALITY_AREA_OVERRIDES[loc]) return LOCALITY_AREA_OVERRIDES[loc];
+  const parts = loc.split("-");
+  let cityLevel: string | undefined;
+  for (let end = parts.length; end > 0; end--) {
+    for (let start = 0; start < end; start++) {
+      const token = parts.slice(start, end).join("-");
+      if (!AREA_TOKENS.has(token)) continue;
+      const area = AREA_ALIASES[token] ?? token;
+      // "kharghar-navi-mumbai" belongs to Kharghar: a city name only wins when nothing more specific is named.
+      if (CITY_LEVEL.has(area)) {
+        cityLevel ??= area;
+        continue;
+      }
+      return area;
+    }
+  }
+  return cityLevel ?? AREA_ALIASES[loc] ?? loc;
+}
+
+type Routing = {
+  /** clean public slug → source path (as in legacy-pages.json) */
+  published: Map<string, string>;
+  /** lower-case decoded source path → clean public slug it is served at or redirected to (absent = 404) */
+  target: Map<string, string>;
+  /** area key → clean public slug of the page that area's URLs lead to (its own page or its parent) */
+  areaMain: Map<string, string>;
+  /** area key → display name of that page, e.g. "Andheri" */
+  areaName: Map<string, string>;
+};
+let ROUTING: Routing | null = null;
+
+export function legacyRouting(): Routing {
+  if (ROUTING) return ROUTING;
+  const classified = (legacySlugs as string[]).map(classify);
+
+  // 1. Group local pages by area and pick each kept area's main page.
+  const groups = new Map<string, Classified[]>();
+  for (const c of classified) {
+    if (c.kind !== "local" || !c.localitySlug) continue;
+    const key = areaOf(c.localitySlug);
+    groups.set(key, [...(groups.get(key) ?? []), c]);
+  }
+  const shortest = (list: Classified[]) =>
+    [...list].sort((a, b) => cleanSlug(a.localitySlug!).length - cleanSlug(b.localitySlug!).length || a.sourcePath.localeCompare(b.sourcePath))[0];
+  const mainSource = new Map<string, string>(); // kept area → source path of its page
+  for (const [key, list] of groups) {
+    if (!KEPT_AREAS.has(key)) continue;
+    const general = list.filter((c) => c.family === "pest-control");
+    const exact = general.find((c) => cleanSlug(c.localitySlug!) === key);
+    mainSource.set(key, (exact ?? (general.length ? shortest(general) : shortest(list))).sourcePath);
+  }
+
+  // 2. Published: every non-local page + each kept area's page, at a clean slug (first source wins).
+  const published = new Map<string, string>();
+  const target = new Map<string, string>();
+  const isMain = new Set(mainSource.values());
+  for (const c of classified) {
+    if (c.kind === "local" && !isMain.has(c.sourcePath)) continue;
+    const slug = cleanSlug(c.sourcePath);
+    if (!published.has(slug)) published.set(slug, c.sourcePath);
+    target.set(c.decoded.toLowerCase(), slug);
+  }
+
+  // 3. Where each area leads: its own page, else its parent city page, else the service-areas hub.
+  const areaMain = new Map<string, string>();
+  const areaName = new Map<string, string>();
+  for (const [key, source] of mainSource) {
+    areaMain.set(key, target.get(decode(source).toLowerCase())!);
+    areaName.set(key, prettyLocality(classify(source).localitySlug!));
+  }
+  for (const key of groups.keys()) {
+    if (areaMain.has(key)) continue;
+    const parent = REGION_PARENT[findRegion(key).key];
+    if (parent === "gone") continue; // outside the service region → 404
+    const page = parent ? areaMain.get(parent) : undefined;
+    areaMain.set(key, page ?? SERVICE_AREAS_HUB);
+    areaName.set(key, page ? areaName.get(parent!)! : "our service areas");
+  }
+
+  // 4. Every other local page redirects to where its area leads.
+  for (const c of classified) {
+    const lower = c.decoded.toLowerCase();
+    if (target.has(lower) || c.kind !== "local" || !c.localitySlug) continue;
+    const to = areaMain.get(areaOf(c.localitySlug));
+    if (to) target.set(lower, to);
+  }
+  ROUTING = { published, target, areaMain, areaName };
+  return ROUTING;
+}
+
+/** Public slug a legacy URL is served at (itself) or redirected to; undefined if it isn't a legacy URL. */
+export function legacyTarget(slug: string): string | undefined {
+  const { published, target } = legacyRouting();
+  const lower = decode(slug).toLowerCase();
+  return target.get(lower) ?? (published.has(lower) ? lower : undefined);
+}
+
+/** Main area page for any locality slug (DB locations, "/services/x-in-{loc}"), e.g. "andheri-west" → "/pest-control-andheri". */
+export function areaPageFor(localitySlug: string): { href: string; name: string } | null {
+  const { areaMain, areaName } = legacyRouting();
+  const key = areaOf(localitySlug);
+  const main = areaMain.get(key);
+  return main ? { href: `/${main}`, name: areaName.get(key) ?? prettyLocality(key) } : null;
+}
+
+/** Source paths of all published legacy pages (no redirected ones). */
+export function publishedSources() {
+  return [...legacyRouting().published.values()];
+}
+
 // ------------------------------------------------------------------ indexes (built once)
 
 type IndexEntry = { sourcePath: string; family: string; locality: string; regionKey: string; name: string; occurrence: number };
@@ -200,7 +403,7 @@ let INDEX: { all: Classified[]; local: IndexEntry[]; byLocality: Map<string, Ind
 
 export function siteIndex() {
   if (INDEX) return INDEX;
-  const all = (legacySlugs as string[]).map(classify);
+  const all = publishedSources().map(classify);
   const local: IndexEntry[] = [];
   const seenPair = new Map<string, number>();
   for (const c of all) {
@@ -221,7 +424,8 @@ export function siteIndex() {
   return INDEX;
 }
 
-export const legacyHref = (sourcePath: string) => `/${sourcePath}`;
+/** Link to a legacy page at its public URL (follows consolidation, so links never point at a redirect). */
+export const legacyHref = (sourcePath: string) => `/${legacyTarget(sourcePath) ?? cleanSlug(sourcePath)}`;
 
 // ------------------------------------------------------------------ output model
 
@@ -529,10 +733,13 @@ function buildLocal(c: Classified): LegacyModel {
 // --- service (family root) & keyword pages ------------------------
 function regionDirectory(familyKey: string, limitPerRegion = 40): LinkGroup[] {
   const idx = siteIndex();
-  const label = FAMILIES.get(familyKey)?.label ?? "Pest Control";
+  // Area pages are consolidated into one general page per area, so most families link to those.
+  const hasOwn = [...idx.byFamilyRegion.keys()].some((k) => k.startsWith(`${familyKey}|`));
+  const key = hasOwn ? familyKey : "pest-control";
+  const label = FAMILIES.get(key)?.label ?? "Pest Control";
   const groups: LinkGroup[] = [];
   for (const region of [...REGIONS, { key: "mmr", name: "Other Mumbai-region areas" } as Region]) {
-    const list = idx.byFamilyRegion.get(`${familyKey}|${region.key}`) ?? [];
+    const list = idx.byFamilyRegion.get(`${key}|${region.key}`) ?? [];
     if (!list.length) continue;
     groups.push({ heading: region.name, links: list.slice(0, limitPerRegion).map((e) => ({ label: `${label} in ${e.name}`, href: legacyHref(e.sourcePath) })) });
   }
@@ -753,7 +960,7 @@ function buildHub(c: Classified): LegacyModel {
 }
 
 function buildHtmlSitemap(c: Classified): LegacyModel {
-  const all = (legacySlugs as string[]);
+  const all = publishedSources();
   const pages = 14;
   const size = Math.ceil(all.length / pages);
   const n = Math.min(Math.max(c.sitemapPage ?? 1, 1), pages);
@@ -799,16 +1006,9 @@ function dedupe(faqs: FaqItem[]) {
   });
 }
 
-const SOURCE_BY_SLUG = new Map<string, string>();
-for (const source of legacySlugs as string[]) {
-  const key = decode(source).toLowerCase();
-  if (!SOURCE_BY_SLUG.has(key)) SOURCE_BY_SLUG.set(key, source);
-}
-
-/** Build the page model for a published legacy slug. Returns null if it isn't in the sitemap. */
-export function buildLegacyModel(sourcePathOrDecoded: string): LegacyModel | null {
-  const key = decode(sourcePathOrDecoded).toLowerCase();
-  const source = SOURCE_BY_SLUG.get(key);
+/** Build the page model for a published legacy slug (its clean public URL). Returns null otherwise. */
+export function buildLegacyModel(slug: string): LegacyModel | null {
+  const source = legacyRouting().published.get(decode(slug).toLowerCase());
   if (!source) return null;
   const c = classify(source);
   let model: LegacyModel;

@@ -142,7 +142,7 @@ export default async function Footer({ services, locations }: { services: NavLin
             <ul className="flex flex-wrap gap-x-1 text-xs font-medium leading-relaxed text-gray-500">
               {locations.map((loc, index) => (
                 <li key={loc.id}>
-                  <Link href={`/service-locations/${loc.slug}`} className="transition-colors hover:text-green-400">{loc.name}</Link>
+                  <Link href={loc.href} className="transition-colors hover:text-green-400">{loc.name}</Link>
                   {index < locations.length - 1 && <span className="mx-1.5 text-gray-700" aria-hidden="true">|</span>}
                 </li>
               ))}

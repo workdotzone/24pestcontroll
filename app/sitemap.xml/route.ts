@@ -1,8 +1,7 @@
-import { allSitemapUrls, renderUrlset, xmlResponse } from "@/lib/sitemap";
+import { SITE_URL } from "@/lib/site";
+import { SITEMAP_FILES, renderSitemapIndex, xmlResponse } from "@/lib/sitemap";
 
-/**
- * Every canonical Next.js page, using extensionless URLs.
- */
-export async function GET() {
-  return xmlResponse(renderUrlset(await allSitemapUrls()));
+/** Sitemap index: one child sitemap per page type (see lib/sitemap.ts). */
+export function GET() {
+  return xmlResponse(renderSitemapIndex(SITEMAP_FILES.map((file) => `${SITE_URL}/sitemaps/${file}.xml`)));
 }

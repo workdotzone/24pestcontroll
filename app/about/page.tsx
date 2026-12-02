@@ -299,7 +299,7 @@ export default async function AboutPage() {
               <ul className="mt-6 flex flex-wrap gap-2">
                 {locations.slice(0, 12).map((location) => (
                   <li key={location.id}>
-                    <Link href={`/service-locations/${location.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm text-green-50 transition hover:bg-white/20">
+                    <Link href={location.href} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-sm text-green-50 transition hover:bg-white/20">
                       <MapPin size={14} aria-hidden="true" /> {location.name}
                     </Link>
                   </li>
