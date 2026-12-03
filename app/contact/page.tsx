@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import PageFaqSection from "@/components/faq/PageFaqSection";
 import Link from "next/link";
-import { MapPin, PhoneCall, Mail, Clock, Send, ShieldCheck } from "lucide-react";
-import { absoluteUrl } from "@/lib/site";
+import { MapPin, PhoneCall, Mail, Clock, ShieldCheck } from "lucide-react";
+import { SITE, absoluteUrl } from "@/lib/site";
+import ContactForm from "@/components/forms/ContactForm";
 
 // 🚀 SEO METADATA FOR CONTACT PAGE
 export const metadata: Metadata = {
@@ -83,7 +84,7 @@ export default function ContactPage() {
           <div className="lg:col-span-2 space-y-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-green-100 text-green-700 rounded-md font-semibold text-sm mb-4">
-                <ShieldCheck size={18} /> 24/7 Customer Support
+                <ShieldCheck size={18} /> Mon–Sat, 9 am – 9 pm
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Contact Information</h2>
               <p className="text-gray-600 mb-8 leading-relaxed">
@@ -127,8 +128,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-gray-900 text-lg mb-1">Email Us</h3>
-                  <a href="mailto:info@ecofriendlypests.com" className="text-gray-600 text-sm hover:text-green-600 font-medium transition-colors">
-                    info@ecofriendlypests.com
+                  <a href={`mailto:${SITE.email}`} className="text-gray-600 text-sm hover:text-green-600 font-medium transition-colors break-all">
+                    {SITE.email}
                   </a>
                 </div>
               </div>
@@ -141,8 +142,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-bold text-gray-900 text-lg mb-1">Business Hours</h3>
                   <p className="text-gray-600 text-sm">
-                    Monday - Sunday: 24 Hours Open<br />
-                    (Emergency services available)
+                    Monday – Saturday: 9:00 am – 9:00 pm
                   </p>
                 </div>
               </div>
@@ -155,88 +155,7 @@ export default function ContactPage() {
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Send Us a Message</h2>
               <p className="text-gray-500 mb-8">We usually reply within 15 minutes.</p>
 
-              <form className="space-y-6" /* Action yahan baad me backend ke liye lagayenge */>
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {/* Name Input */}
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
-                    <input 
-                      type="text" 
-                      id="name" 
-                      placeholder="Enter your full name" 
-                      required 
-                      className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all"
-                    />
-                  </div>
-                  {/* Phone Input */}
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">Mobile Number *</label>
-                    <input 
-                      type="tel" 
-                      id="phone" 
-                      placeholder="Enter your phone number" 
-                      pattern="[0-9]{10}"
-                      title="Enter 10 digit mobile number"
-                      required 
-                      className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {/* Email Input */}
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                    <input 
-                      type="email" 
-                      id="email" 
-                      placeholder="Enter your email address" 
-                      className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all"
-                    />
-                  </div>
-                  {/* Service Selection */}
-                  <div>
-                    <label htmlFor="service" className="block text-sm font-semibold text-gray-700 mb-2">Interested Service *</label>
-                    <select 
-                      id="service" 
-                      required
-                      defaultValue=""
-                      className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all cursor-pointer"
-                    >
-                      <option value="" disabled>Select a service</option>
-                      <option value="Cockroach Control">Cockroach Control</option>
-                      <option value="Termite Control">Termite Control</option>
-                      <option value="Bed Bug Control">Bed Bug Control</option>
-                      <option value="Rodent Control">Rodent Control</option>
-                      <option value="Mosquito Control">Mosquito Control</option>
-                      <option value="General Pest Control">General Pest Control / AMC</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Message Textarea */}
-                <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">Your Message / Address *</label>
-                  <textarea 
-                    id="message" 
-                    rows={4} 
-                    placeholder="Tell us about your pest issue or provide your complete address..." 
-                    required
-                    className="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 focus:bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all resize-none"
-                  ></textarea>
-                </div>
-
-                {/* Submit Button */}
-                <button 
-                  type="submit" 
-                  className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
-                >
-                  Send Message <Send size={18} />
-                </button>
-                <p className="text-xs text-gray-500 mt-4">
-                  By submitting this form, you agree to our privacy policy. We keep your data 100% secure.
-                </p>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

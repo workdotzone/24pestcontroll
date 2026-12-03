@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Lead from "@/models/Lead";
 import { cleanText, normalizeIndianMobile } from "@/lib/validation";
+import { sendLeadEmail } from "@/lib/mailer";
 
 /**
  * Public lead endpoint.
@@ -35,20 +36,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, message: "Please enter a valid 10-digit mobile number." }, { status: 422 });
   }
 
+  const email = cleanText(body.email, 120);
+  const message = cleanText(body.message, 1000);
+  const lead = {
+    name,
+    phone,
+    service,
+    address: [cleanText(body.address, 500), message && `Message: ${message}`].filter(Boolean).join(" — "),
+    propertyType: cleanText(body.propertyType, 40) || "Not Specified",
+    preferredDate: cleanText(body.preferredDate, 20),
+    source: cleanText(body.source, 80) || "Website",
+  };
+
+  // Email first: an enquiry still reaches the inbox even if the database is down.
+  const emailed = await sendLeadEmail({ ...lead, address: cleanText(body.address, 500), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined, message });
+
   try {
     await dbConnect();
-    await Lead.create({
-      name,
-      phone,
-      service,
-      address: cleanText(body.address, 500),
-      propertyType: cleanText(body.propertyType, 40) || "Not Specified",
-      preferredDate: cleanText(body.preferredDate, 20),
-      source: cleanText(body.source, 80) || "Website",
-    });
+    await Lead.create(lead);
     return NextResponse.json({ success: true, message: "Booking received" }, { status: 201 });
   } catch (error) {
     console.error("Lead create error:", error);
+    if (emailed) return NextResponse.json({ success: true, message: "Booking received" }, { status: 201 });
     return NextResponse.json(
       { success: false, message: "We couldn't save your request. Please call or WhatsApp us." },
       { status: 500 },
