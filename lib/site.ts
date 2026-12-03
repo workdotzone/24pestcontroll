@@ -18,7 +18,7 @@ export const SITE = {
   phoneDisplay: "+91-94533 94533",
   phoneHref: "tel:+919453394533",
   whatsappHref: "https://wa.me/919453394533",
-  email: "info@ecofriendlypests.com",
+  email: "jitendra.gupta700@gmail.com",
   logo: "/logo.png",
   defaultOgImage: "/og/default.jpg",
   address: {
