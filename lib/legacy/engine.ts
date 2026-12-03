@@ -305,6 +305,36 @@ export function areaOf(localitySlug: string) {
   return cityLevel ?? AREA_ALIASES[loc] ?? loc;
 }
 
+/**
+ * Duplicate service pages redirect to the one page that should rank for that service:
+ *  - "near me" keyword pages (/termite-control-near-me, /tick-exterminator-near-me …) → the service's page
+ *  - legacy service roots that copy a /services/* page (/cockroach-pest-control → /services/cockroach-control)
+ *  - spelling twins (/residential-pest-control → /home-pest-control)
+ * Returns the public slug (no leading "/") or undefined to keep the page.
+ */
+const SERVICE_TWINS: Record<string, string> = {
+  "residential-pest-control": "home-pest-control",
+  "pest-control-herbal": "herbal-pest-control",
+  "honey-bee-pest-control": "honey-bee-control",
+  "dog-ticks-pest-control": "dog-ticks-control",
+};
+const FAMILY_ROOT: Record<string, string> = {
+  "honey-bee-control": "honey-bee-control",
+  "dog-ticks-control": "dog-ticks-control",
+  "wildlife-control": "services",
+  "pest-control": "services",
+};
+function serviceRedirect(c: Classified): string | undefined {
+  if (c.kind !== "service" && c.kind !== "keyword") return undefined;
+  const s = c.decoded.toLowerCase();
+  if (["about-us", "booknow", "contact", "services", "testimonials"].includes(s)) return undefined;
+  if (SERVICE_TWINS[s]) return SERVICE_TWINS[s];
+  const servicePage = FAMILIES.get(c.family ?? "")?.servicePage;
+  if (servicePage) return servicePage.slice(1);
+  if (c.kind === "keyword") return FAMILY_ROOT[c.family ?? ""] ?? "services";
+  return undefined;
+}
+
 type Routing = {
   /** clean public slug → source path (as in legacy-pages.json) */
   published: Map<string, string>;
@@ -344,6 +374,11 @@ export function legacyRouting(): Routing {
   const isMain = new Set(mainSource.values());
   for (const c of classified) {
     if (c.kind === "local" && !isMain.has(c.sourcePath)) continue;
+    const merged = serviceRedirect(c);
+    if (merged) {
+      target.set(c.decoded.toLowerCase(), merged);
+      continue;
+    }
     const slug = cleanSlug(c.sourcePath);
     if (!published.has(slug)) published.set(slug, c.sourcePath);
     target.set(c.decoded.toLowerCase(), slug);

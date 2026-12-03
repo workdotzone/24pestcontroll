@@ -49,7 +49,7 @@ export default async function TestimonialsPage() {
             <Star size={16} className="fill-amber-400 text-amber-400" aria-hidden="true" />
             {stats.count > 0 ? `${stats.average.toFixed(1)}/5 from ${stats.count} published ${stats.count === 1 ? "review" : "reviews"}` : "Customer reviews"}
           </p>
-          <h1 className="mb-5 text-4xl font-extrabold tracking-tight md:text-5xl">What our customers say</h1>
+          <h1 className="mb-5 text-4xl font-extrabold tracking-tight md:text-5xl">Eco-Friendly Pests Customer Reviews</h1>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-green-100">
             Feedback from homes, housing societies and businesses we have served across Mumbai, Thane and Navi Mumbai.
           </p>

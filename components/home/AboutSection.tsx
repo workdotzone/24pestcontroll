@@ -17,11 +17,11 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
             <ShieldCheck size={18} /> Mumbai's Top Rated Agency
           </div>
           <h2 id="about-heading" className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
-            The Most Trusted <span className="text-green-600">Pest Control</span> in Mumbai
+            Eco-Friendly <span className="text-green-600">Pest Control</span> in Mumbai
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed">
-            <strong>EcoFriendlyPests</strong> is the most popular and trusted pest management company in Maharashtra. 
-            Our mission is clear and straightforward: to provide highly effective, 100% hygienic, and organic pest control solutions that are completely safe for your family, pets, and the environment.
+            <strong>EcoFriendlyPests</strong> is a pest management company based in Dahisar (East), Mumbai, serving Mumbai, Thane, Navi Mumbai and Pune. 
+            Our mission is clear and straightforward: to provide highly effective, hygienic pest control that uses government-approved (CIB&amp;RC) products as per label, with low-odour methods indoors that are safer for your family, pets and the environment.
           </p>
         </div>
 
@@ -33,8 +33,8 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
             <div className="w-16 h-16 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">
               <Leaf size={32} />
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">100% Safe & Organic</h3>
-            <p className="text-gray-500 text-sm leading-relaxed">Safe for humans, pets, children, and pregnant women. We strictly use government-approved herbal chemicals.</p>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Safer, Low-Odour Methods</h3>
+            <p className="text-gray-500 text-sm leading-relaxed">Gel baits and low-odour treatments chosen for homes with children and pets. Only government-approved products, used as per label.</p>
           </div>
           <div className="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300 group">
             <div className="w-16 h-16 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">

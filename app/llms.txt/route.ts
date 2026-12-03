@@ -1,5 +1,6 @@
-import { getLocations, getReviews, getServiceDetail, getServiceSlugs } from "@/lib/data";
+import { getReviews, getServiceDetail, getServiceSlugs } from "@/lib/data";
 import { SITE, absoluteUrl } from "@/lib/site";
+import { FAMILIES, SERVICE_AREAS, areaPageFor, classify, legacyHref, publishedSources } from "@/lib/legacy/engine";
 
 /**
  * /llms.txt — a plain-text brief for AI assistants and answer engines (GEO).
@@ -7,9 +8,8 @@ import { SITE, absoluteUrl } from "@/lib/site";
  */
 export async function GET() {
   const slugs = await getServiceSlugs();
-  const [details, locations, { stats }] = await Promise.all([
+  const [details, { stats }] = await Promise.all([
     Promise.all(slugs.map((slug) => getServiceDetail(slug))),
-    getLocations(),
     getReviews({ limit: 0 }),
   ]);
   const services = details.filter((d): d is NonNullable<typeof d> => Boolean(d));
@@ -56,8 +56,30 @@ export async function GET() {
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`,
   );
 
-  if (locations.length) {
-    lines.push("", "## Service area pages", ...locations.slice(0, 100).map((l) => `- [Pest control in ${l.name}](${absoluteUrl(l.href)})`));
+  // Every indexable page, so assistants can cite the exact page for a question.
+  const legacy = publishedSources().map(classify);
+  const otherServices = legacy.filter((c) => c.kind === "service" && FAMILIES.has(c.family ?? "") && !["about-us", "booknow", "contact", "services", "testimonials"].includes(c.decoded.toLowerCase()));
+  if (otherServices.length) {
+    lines.push("", "## More services", ...otherServices.map((c) => `- [${FAMILIES.get(c.family!)!.label}](${absoluteUrl(legacyHref(c.sourcePath))})`));
+  }
+  const guides = legacy.filter((c) => c.kind === "guide" && c.guide);
+  if (guides.length) {
+    lines.push("", "## Guides", ...guides.map((c) => `- [${c.guide!.title}](${absoluteUrl(legacyHref(c.sourcePath))}): ${c.guide!.metaDescription}`));
+  }
+  lines.push(
+    "",
+    "## Help pages",
+    `- [Pest control guides](${absoluteUrl("/pest-control-guides")})`,
+    `- [Pest control FAQ](${absoluteUrl("/pest-faq")})`,
+    `- [Preparation checklist before treatment](${absoluteUrl("/pest-control-preparation-checklist")})`,
+    `- [All service areas](${absoluteUrl("/pest-control-service-areas")})`,
+  );
+
+  lines.push("", "## Service area pages", "One page per area we serve; nearby localities are covered by the closest area page.");
+  for (const [region, keys] of Object.entries(SERVICE_AREAS)) {
+    const pages = keys.map((key) => areaPageFor(key)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+    const unique = pages.filter((a, i) => pages.findIndex((b) => b.href === a.href) === i);
+    if (unique.length) lines.push("", `### ${region === "City" ? "Mumbai (city-wide)" : region}`, ...unique.map((a) => `- [Pest control in ${a.name}](${absoluteUrl(a.href)})`));
   }
 
   lines.push(

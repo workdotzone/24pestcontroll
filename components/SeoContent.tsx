@@ -13,7 +13,7 @@ export default function SeoContent() {
             ========================================= */}
         <div className="text-center max-w-4xl mx-auto mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full font-semibold text-sm mb-6 border border-green-200">
-            <Award size={18} /> Mumbai's Most Trusted Digital & On-Ground Pest Partner
+            <Award size={18} /> Pest control across Mumbai, Thane, Navi Mumbai &amp; Pune
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-8 leading-tight">
             Comprehensive <span className="text-green-600">Pest Control Services in Mumbai</span>: Why Eco-Friendly Pests is the Ultimate Choice
@@ -78,9 +78,9 @@ export default function SeoContent() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
               <Leaf className="text-green-600 mb-6" size={40} />
-              <h4 className="text-xl font-bold text-gray-900 mb-4">100% Herbal & Odorless</h4>
+              <h4 className="text-xl font-bold text-gray-900 mb-4">Herbal & Low-Odour Options</h4>
               <p className="text-gray-600 leading-relaxed">
-                We strictly use organic, government-approved (CIBRC) herbal gels and low-odor sprays. Our treatments are completely safe for pregnant women, infants, asthma patients, and household pets. No need to vacate your home!
+                We strictly use organic, government-approved (CIBRC) herbal gels and low-odor sprays. We tell you before treatment if anyone (infants, pregnant women, asthma patients, pets) should step out, and for how long. No need to vacate your home!
               </p>
             </div>
             <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
@@ -170,23 +170,23 @@ export default function SeoContent() {
             SECTION 6: REAL MUMBAI METRICS
             ========================================= */}
         <div className="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-200 text-center mb-16">
-          <h3 className="text-2xl font-bold text-gray-900 mb-10">Real Results from Real Mumbai Communities</h3>
+          <h3 className="text-2xl font-bold text-gray-900 mb-10">How We Work</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
-              <div className="text-4xl font-black text-green-600 mb-2">15,000+</div>
-              <div className="text-gray-700 font-semibold">Homes Secured</div>
+              <div className="text-4xl font-black text-green-600 mb-2">Free</div>
+              <div className="text-gray-700 font-semibold">Inspection</div>
             </div>
             <div>
-              <div className="text-4xl font-black text-green-600 mb-2">300+</div>
-              <div className="text-gray-700 font-semibold">Corporate AMCs</div>
+              <div className="text-4xl font-black text-green-600 mb-2">Written</div>
+              <div className="text-gray-700 font-semibold">Quote &amp; Warranty</div>
             </div>
             <div>
-              <div className="text-4xl font-black text-green-600 mb-2">100%</div>
-              <div className="text-gray-700 font-semibold">Herbal & Safe</div>
+              <div className="text-4xl font-black text-green-600 mb-2">CIB&amp;RC</div>
+              <div className="text-gray-700 font-semibold">Approved Products</div>
             </div>
             <div>
-              <div className="text-4xl font-black text-green-600 mb-2">4.9/5</div>
-              <div className="text-gray-700 font-semibold">Google Rating</div>
+              <div className="text-4xl font-black text-green-600 mb-2">6 days</div>
+              <div className="text-gray-700 font-semibold">Mon–Sat, 9am–9pm</div>
             </div>
           </div>
         </div>

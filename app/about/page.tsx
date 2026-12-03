@@ -13,7 +13,7 @@ import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
 const pageTitle = "About Eco-Friendly Pests | Pest Control in Mumbai";
 const pageDescription =
-  "Learn about Eco-Friendly Pests, a pest management company serving homes and businesses in Mumbai, Thane and Navi Mumbai. See our services, approach and client logos.";
+  "About Eco-Friendly Pests, a Dahisar (East) pest control company serving homes and businesses in Mumbai, Thane, Navi Mumbai and Pune.";
 const aboutUrl = absoluteUrl("/about");
 
 export const metadata: Metadata = {

@@ -52,6 +52,32 @@ async function liveServiceSlugs(request: NextRequest): Promise<Set<string> | nul
   }
 }
 
+// Admin-managed redirects (Admin → Redirects), loaded as one list and kept in memory for a minute,
+// so ordinary page requests (and crawlers) don't wait on a database lookup.
+type RedirectRule = { source: string; destination: string; permanent?: boolean };
+let redirectCache: { rules: Map<string, RedirectRule>; expires: number } | null = null;
+let redirectLoading: Promise<Map<string, RedirectRule> | null> | null = null;
+async function redirectRules(request: NextRequest): Promise<Map<string, RedirectRule> | null> {
+  if (redirectCache && redirectCache.expires > Date.now()) return redirectCache.rules;
+  redirectLoading ??= (async () => {
+    try {
+      const res = await fetch(new URL("/api/redirects/lookup", request.url), { cache: "no-store", signal: AbortSignal.timeout(1500) });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const rules = new Map<string, RedirectRule>(
+        (data?.rules ?? []).map((r: RedirectRule) => [String(r.source).trim().toLowerCase(), r]),
+      );
+      redirectCache = { rules, expires: Date.now() + 60_000 };
+      return rules;
+    } catch {
+      return redirectCache?.rules ?? null; // fail open: never break the site because the lookup failed
+    } finally {
+      redirectLoading = null;
+    }
+  })();
+  return redirectLoading;
+}
+
 async function dynamicRedirectLookup(request: NextRequest) {
   if (request.headers.get("next-router-prefetch") || request.headers.get("purpose") === "prefetch") {
     return null;
@@ -68,25 +94,15 @@ async function dynamicRedirectLookup(request: NextRequest) {
     return null;
   }
 
-  const cleanPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const cleanPath = (pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname).toLowerCase();
+  const rules = await redirectRules(request);
+  const rule = rules?.get(cleanPath) ?? rules?.get(decode(cleanPath));
+  if (!rule?.destination) return null;
 
-  try {
-    const lookupUrl = new URL(`/api/redirects/lookup?path=${encodeURIComponent(cleanPath)}`, request.url);
-    const res = await fetch(lookupUrl, { cache: "no-store", signal: AbortSignal.timeout(1500) });
-    if (!res.ok) return null;
-
-    const rule = await res.json();
-    if (rule?.destination) {
-      const target = /^https?:\/\//i.test(rule.destination)
-        ? rule.destination
-        : new URL(rule.destination, request.url);
-      return NextResponse.redirect(target, rule.permanent ? 301 : 302);
-    }
-  } catch {
-    // Fail open so site never breaks if DB lookup is slow
-  }
-
-  return null;
+  // Count the hit in the background (the per-path lookup increments it).
+  fetch(new URL(`/api/redirects/lookup?path=${encodeURIComponent(rule.source)}`, request.url), { cache: "no-store" }).catch(() => {});
+  const target = /^https?:\/\//i.test(rule.destination) ? rule.destination : new URL(rule.destination, request.url);
+  return NextResponse.redirect(target, rule.permanent ? 301 : 302);
 }
 
 function notFoundRewrite(request: NextRequest) {

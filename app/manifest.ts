@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Eco-Friendly Pests Control Mumbai',
     short_name: 'EcoPests',
-    description: '100% safe, odorless, and eco-friendly pest control services in Mumbai.',
+    description: 'Low-odour, eco-friendly pest control services in Mumbai, Thane, Navi Mumbai and Pune.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
