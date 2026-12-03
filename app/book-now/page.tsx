@@ -10,7 +10,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Book a Free Pest Control Inspection & Quote",
   alternates: { canonical: absoluteUrl("/book-now") },
-  description: "Schedule a free pest inspection for your home or commercial property in Mumbai, Thane, Navi Mumbai, & Pune. 100% safe & odorless treatment.",
+  description: "Schedule a free pest inspection for your home or commercial property in Mumbai, Thane, Navi Mumbai, & Pune. Low-odour, CIB&RC-approved treatment with a written quote.",
   keywords: ["Book pest control Mumbai", "Free pest inspection", "Pest control appointment", "Eco-friendly pest booking"],
   openGraph: {
     title: "Book Free Pest Inspection | Eco-Friendly Pests",

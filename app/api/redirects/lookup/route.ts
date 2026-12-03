@@ -6,9 +6,13 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const path = searchParams.get("path")?.trim().toLowerCase();
-    if (!path) return NextResponse.json(null);
-
     await dbConnect();
+    // No path: every active rule, so proxy.ts can match in memory instead of querying per request.
+    if (!path) {
+      const rules = await Redirect.find({ isActive: true }, { source: 1, destination: 1, permanent: 1, _id: 0 }).lean();
+      return NextResponse.json({ rules });
+    }
+
     const rule = await Redirect.findOneAndUpdate(
       { source: path, isActive: true },
       { $inc: { hits: 1 } },

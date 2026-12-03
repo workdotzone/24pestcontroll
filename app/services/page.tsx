@@ -11,7 +11,7 @@ import { BUSINESS_ID, SITE, absoluteUrl } from "@/lib/site";
 
 const pageTitle = "Pest Control Services in Mumbai — Termite, Cockroach, Bed Bug & More";
 const pageDescription =
-  "Compare pest control services in Mumbai, Thane and Navi Mumbai, from cockroach and termite treatment to bed bug, rodent, mosquito and wood borer control. Book a free inspection.";
+  "Pest control services in Mumbai, Thane, Navi Mumbai and Pune: cockroach, termite, bed bug, rodent, mosquito and wood borer treatment. Free inspection.";
 
 export const metadata: Metadata = {
   title: { absolute: `${pageTitle.split(" — ")[0]} | ${SITE.name}` },

@@ -30,7 +30,7 @@ export const SITE = {
   },
   // Approximate coordinates for Dahisar (East). Replace with the exact pin from Google Business Profile.
   geo: { latitude: 19.2502, longitude: 72.8691 },
-  areaServed: ["Mumbai", "Thane", "Navi Mumbai", "Mira Road", "Bhayandar", "Vasai", "Virar"],
+  areaServed: ["Mumbai", "Thane", "Navi Mumbai", "Mira Road", "Bhayandar", "Vasai", "Virar", "Pune"],
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "21:00" },
   // Add real profile URLs here (Google Business Profile, Justdial, Facebook, Instagram, LinkedIn).
   // Only real, owned profiles belong in sameAs — leave empty rather than linking to generic home pages.

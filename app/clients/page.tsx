@@ -12,11 +12,11 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Clients — Commercial Pest Control in Mumbai",
   alternates: { canonical: absoluteUrl("/clients") },
-  description: "Eco-Friendly Pests is the trusted choice for 1000+ commercial and residential clients in Mumbai, Thane, and Pune. See our esteemed client portfolio.",
+  description: "Commercial and residential clients of Eco-Friendly Pests in Mumbai, Thane, Navi Mumbai and Pune: hospitals, schools, offices, restaurants and housing societies.",
   keywords: ["Pest control clients Mumbai", "Commercial pest control portfolio", "Top pest control companies Mumbai", "Hospitality pest control", "Corporate pest management"],
   openGraph: {
-    title: "Our Esteemed Clients | Eco-Friendly Pests",
-    description: "Trusted by top brands, hospitals, schools, and housing societies across Maharashtra for 100% safe pest control.",
+    title: "Our Pest Control Clients in Mumbai, Thane &amp; Pune | Eco-Friendly Pests",
+    description: "Trusted by top brands, hospitals, schools, and housing societies across Maharashtra for safe, low-odour pest control.",
     images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: "Our Clients - Eco Friendly Pests" }],
   }
 };
@@ -45,10 +45,10 @@ export default function ClientsPage() {
       <section className="bg-green-700 py-16 md:py-20 relative overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            Our Esteemed Clients
+            Our Pest Control Clients in Mumbai, Thane &amp; Pune
           </h1>
           <p className="text-lg text-green-100 max-w-2xl mx-auto mb-6">
-            Trusted by 850+ businesses and 1000+ homes across Mumbai, Thane, Navi Mumbai, and Pune for hygienic and professional pest management.
+            Businesses, housing societies and homes across Mumbai, Thane, Navi Mumbai and Pune trust us for hygienic, professional pest management.
           </p>
           <div className="flex items-center justify-center gap-2 text-green-100 font-medium">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -68,7 +68,7 @@ export default function ClientsPage() {
             At <strong>Eco-Friendly Pests</strong>, we understand that commercial spaces require a zero-tolerance approach to pests. A single cockroach or rodent can severely damage a brand's reputation and lead to health compliance issues.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
-            Over the years, we have partnered with top-tier brands, government organizations, healthcare facilities, and leading educational institutions. Our commitment to using government-approved, odorless, and highly effective chemicals has made us the #1 choice for corporate pest control in Maharashtra.
+            Over the years, we have partnered with top-tier brands, government organizations, healthcare facilities, and leading educational institutions. Our commitment to using government-approved, odorless, and highly effective chemicals has made us a regular choice for corporate pest control in Maharashtra.
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function ClientsPage() {
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Healthcare & Hospitals</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              Hospitals require 100% sterile environments. We provide safe, odorless pest control targeting bed bugs, cockroaches, and rodents without disturbing patients or contaminating equipment.
+              Hospitals need clean, sterile environments. We provide safe, odorless pest control targeting bed bugs, cockroaches, and rodents without disturbing patients or contaminating equipment.
             </p>
           </div>
           
@@ -269,7 +269,7 @@ export default function ClientsPage() {
             Ready to Make Your Premises Pest-Free?
           </h2>
           <p className="text-lg text-green-100 mb-10">
-            Join 1000+ businesses who trust Eco-Friendly Pests for their commercial spaces. Get a free, no-obligation site inspection today.
+            Join the businesses that trust Eco-Friendly Pests for their commercial spaces. Get a free, no-obligation site inspection today.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link 

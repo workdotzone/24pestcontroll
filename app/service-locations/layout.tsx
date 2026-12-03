@@ -5,7 +5,7 @@ const SITE_NAME = "Eco-Friendly Pests";
 const PAGE_URL = `${SITE_URL}/service-locations`;
 const PAGE_TITLE = `Pest Control Service Locations in Mumbai | ${SITE_NAME}`;
 const PAGE_DESCRIPTION =
-  "Explore 100% safe, odourless, and herbal pest control service locations across Mumbai, Thane, and Navi Mumbai. Book same-day termite, cockroach & bed bug treatment near you.";
+  "Areas we serve for pest control in Mumbai, Thane, Navi Mumbai and Pune. Find your area and book a free inspection.";
 
 export const metadata: Metadata = {
   title: {

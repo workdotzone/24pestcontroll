@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us — Pest Control in Mumbai",
   alternates: { canonical: absoluteUrl("/contact") },
-  description: "Get in touch with Eco-Friendly Pests Control. Call +91-94533 94533 for 100% safe, odorless, and guaranteed pest control services in Mumbai.",
+  description: "Get in touch with Eco-Friendly Pests Control. Call +91-94533 94533 for a free inspection and low-odour pest control in Mumbai, Thane, Navi Mumbai and Pune.",
   keywords: ["Contact pest control Mumbai", "Pest control Dahisar", "Pest control phone number", "Book pest control online", "Eco-friendly pests contact"],
   openGraph: {
     title: "Contact Eco-Friendly Pests Control in Mumbai",
@@ -62,7 +62,7 @@ export default function ContactPage() {
       <section className="bg-green-700 py-16 md:py-20 relative overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            Get In Touch With Us
+            Contact Eco-Friendly Pests — Pest Control in Mumbai
           </h1>
           <p className="text-lg text-green-100 max-w-2xl mx-auto mb-6">
             Our team of pest professionals is always ready to answer your pest-related questions. Reach out to us for a free quote or inspection.

@@ -25,6 +25,19 @@ Adding a new admin Location or a "{service}-in-{area}" service for an area will 
 In Search Console → Sitemaps, keep `/sitemap.xml` submitted; the Pages report can then be filtered per child sitemap.
 `/site-map-*` HTML pages and the blog index (while it has no posts) are `noindex, follow`.
 
+## One page per service, IndexNow and AI answers (Dec 2026)
+
+- The 49 "near me" keyword pages (`/termite-control-near-me`, `/tick-exterminator-near-me`…) and legacy service pages that
+  copied a `/services/*` page (`/cockroach-pest-control`, `/termite-pest-control`…) now 308 to the one page for that service.
+  Spelling twins merge too (`/residential-pest-control` → `/home-pest-control`). Rules: `serviceRedirect()` in `lib/legacy/engine.ts`.
+- **IndexNow** (Bing, Yandex… and through Bing, ChatGPT search and Copilot): key file `public/b58771cf82f3c54d47b9242588da6b81.txt`.
+  After a deploy that adds or changes pages run `npm run indexnow` (submits every URL in the live sitemap).
+- `/llms.txt` lists every indexable page: services, guides, help pages and all 77 area pages grouped by region.
+- Removed claims nobody can verify and that contradicted each other (100% safe, guaranteed, #1, 15,000+ / 1000+ / 850+
+  clients, a hard-coded 4.9/5 Google rating). Search engines and AI assistants trust consistent, checkable facts.
+  If you have real numbers, put them back **once**, the same everywhere, and keep the proof.
+- Admin redirects are loaded once a minute into memory instead of a database lookup on every page request.
+
 ## Legacy content uses clean Next.js URLs
 
 Legacy content is published at extensionless URLs (for example, `/pest-control-andheri`). Historical `.php` URLs permanently redirect to their clean Next.js equivalents; `.php` URLs are not included in `/sitemap.xml`. The sitemap also includes the current static pages and published service, location, and blog pages.
