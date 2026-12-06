@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { normalizeIndianMobile } from "@/lib/validation";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -44,6 +45,7 @@ export default function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Something went wrong.");
+      sendGTMEvent({ event: "generate_lead", form: "Contact Page", service: form.service });
       setStatus("success");
       setForm(empty);
     } catch (err) {

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar, { type NavLink } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -7,6 +8,9 @@ import FloatingCTA from "@/components/layout/FloatingCTA";
 import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getLocations, getMenu, getReviews, getServices } from "@/lib/data";
 import { BUSINESS_ID, ORG_ID, SITE, SITE_URL, WEBSITE_ID, absoluteUrl } from "@/lib/site";
+
+/** Set NEXT_PUBLIC_GTM_ID to change the container, or to "off" to disable it. */
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID === "off" ? "" : process.env.NEXT_PUBLIC_GTM_ID || "GTM-NFQXMQH";
 
 // Self-hosted variable font: no request to Google at runtime or build, `swap` avoids invisible text.
 const inter = localFont({
@@ -140,6 +144,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en-IN" className={inter.variable}>
+      {/* Google Tag Manager (same container as the old site). Loads after the page is interactive. */}
+      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="bg-gray-50 pb-16 font-sans text-gray-900 antialiased md:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-green-800 focus:shadow-lg">
           Skip to content
