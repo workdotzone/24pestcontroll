@@ -229,6 +229,10 @@ const REGION_PARENT: Record<string, string | null> = {
   mmr: null, outside: "gone",
 };
 const SERVICE_AREAS_HUB = "pest-control-service-areas";
+/** The homepage is the "pest control in Mumbai" page; HOME ("") as a public slug means "/". */
+const HOME_AREA = "mumbai";
+const MUMBAI_REGIONS = new Set(["south-mumbai", "central-mumbai", "western-suburbs", "eastern-suburbs"]);
+const HOME = "";
 
 /** Spelling variants and neighbourhoods → the area page they belong to. */
 const AREA_ALIASES: Record<string, string> = {
@@ -391,13 +395,22 @@ export function legacyRouting(): Routing {
     areaMain.set(key, target.get(decode(source).toLowerCase())!);
     areaName.set(key, prettyLocality(classify(source).localitySlug!));
   }
+  // "Pest control in Mumbai" belongs to the homepage (it ranked #1 there): the city page and every URL that
+  // led to it redirect to "/" instead of competing with the homepage for the same search.
+  const homeSource = mainSource.get(HOME_AREA);
+  if (homeSource) {
+    published.delete(target.get(decode(homeSource).toLowerCase())!);
+    target.set(decode(homeSource).toLowerCase(), HOME);
+    areaMain.set(HOME_AREA, HOME);
+    areaName.set(HOME_AREA, "Mumbai");
+  }
   for (const key of groups.keys()) {
     if (areaMain.has(key)) continue;
     const parent = REGION_PARENT[findRegion(key).key];
     if (parent === "gone") continue; // outside the service region → 404
     const page = parent ? areaMain.get(parent) : undefined;
     areaMain.set(key, page ?? SERVICE_AREAS_HUB);
-    areaName.set(key, page ? areaName.get(parent!)! : "our service areas");
+    areaName.set(key, page !== undefined ? areaName.get(parent!)! : "our service areas");
   }
 
   // 4. Every other local page redirects to where its area leads.
@@ -405,13 +418,13 @@ export function legacyRouting(): Routing {
     const lower = c.decoded.toLowerCase();
     if (target.has(lower) || c.kind !== "local" || !c.localitySlug) continue;
     const to = areaMain.get(areaOf(c.localitySlug));
-    if (to) target.set(lower, to);
+    if (to !== undefined) target.set(lower, to);
   }
   ROUTING = { published, target, areaMain, areaName };
   return ROUTING;
 }
 
-/** Public slug a legacy URL is served at (itself) or redirected to; undefined if it isn't a legacy URL. */
+/** Public slug a legacy URL is served at (itself) or redirected to ("" = the homepage); undefined if it isn't a legacy URL. */
 export function legacyTarget(slug: string): string | undefined {
   const { published, target } = legacyRouting();
   const lower = decode(slug).toLowerCase();
@@ -423,7 +436,7 @@ export function areaPageFor(localitySlug: string): { href: string; name: string 
   const { areaMain, areaName } = legacyRouting();
   const key = areaOf(localitySlug);
   const main = areaMain.get(key);
-  return main ? { href: `/${main}`, name: areaName.get(key) ?? prettyLocality(key) } : null;
+  return main !== undefined ? { href: `/${main}`, name: areaName.get(key) ?? prettyLocality(key) } : null;
 }
 
 /** Source paths of all published legacy pages (no redirected ones). */
@@ -733,7 +746,8 @@ function buildLocal(c: Classified): LegacyModel {
     image: family.image,
     imageAlt: `${family.label} in ${loc} — ${family.imageAlt.charAt(0).toLowerCase()}${family.imageAlt.slice(1)}`,
     breadcrumbs: [
-      { label: "Home", href: "/" },
+      // Mumbai area pages point "up" to the homepage, which is the "pest control in Mumbai" page.
+      { label: MUMBAI_REGIONS.has(region.key) ? "Pest Control in Mumbai" : "Home", href: "/" },
       { label: "Service areas", href: "/pest-control-service-areas" },
       { label: `${v.Svc} in ${loc}`, href: legacyHref(c.sourcePath) },
     ],

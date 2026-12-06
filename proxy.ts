@@ -169,7 +169,7 @@ async function seoGuards(request: NextRequest) {
     const alias = LEGACY_ALIASES[base.toLowerCase()];
     if (alias) return redirectTo(request, alias);
     const legacy = legacyTarget(base);
-    if (legacy) return redirectTo(request, `/${legacy}`);
+    if (legacy !== undefined) return redirectTo(request, `/${legacy}`);
     if (STATIC_ROOT.has(base.toLowerCase())) return redirectTo(request, `/${base.toLowerCase()}`);
     return notFoundRewrite(request);
   }
@@ -182,7 +182,7 @@ async function seoGuards(request: NextRequest) {
   if (alias) return redirectTo(request, alias);
   // Legacy content is rendered at its clean URL; consolidated area pages redirect to the area's main page.
   const legacy = legacyTarget(decoded);
-  if (legacy) return decoded === legacy ? null : redirectTo(request, `/${legacy}`);
+  if (legacy !== undefined) return decoded === legacy ? null : redirectTo(request, `/${legacy}`);
 
   // Unknown → rewrite to a path no route matches, so Next renders app/not-found.tsx with a 404 status.
   return notFoundRewrite(request);

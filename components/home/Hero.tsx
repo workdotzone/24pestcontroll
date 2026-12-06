@@ -29,12 +29,13 @@ export default function Hero({ services, stats }: { services: string[]; stats: R
 
       <div className="mx-auto mb-6 mt-8 w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-          Eco-Friendly <span className="text-green-600">Pest Control in Mumbai</span>
+          <span className="text-green-600">Pest Control Services</span> in Mumbai
         </h1>
         <p id="home-summary" className="mx-auto max-w-4xl text-base leading-relaxed text-gray-600 sm:text-lg">
-          {SITE.name} provides odourless, low-toxicity pest control for homes and businesses across Mumbai, Thane and Navi Mumbai —
-          termite, cockroach, bed bug, rodent, mosquito and wood borer treatment by trained in-house technicians, with a free
-          inspection and a fixed written quote before any work begins.
+          {SITE.name} is a pest control company in Mumbai, based in Dahisar (East), offering odourless, low-toxicity pest control
+          services for homes, housing societies and offices from Colaba to Dahisar, Thane and Navi Mumbai: cockroach, termite, bed bug,
+          rodent, mosquito and wood borer treatment by trained in-house technicians, with a free inspection and a fixed written quote
+          before any work begins.
         </p>
         {stats.count > 0 && (
           <a href="#reviews" className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-sm">
@@ -50,7 +51,7 @@ export default function Hero({ services, stats }: { services: string[]; stats: R
         <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl lg:flex-row">
           <div className="flex flex-col justify-center border-b border-gray-100 bg-green-50/50 p-6 sm:p-10 lg:w-1/2 lg:border-b-0 lg:border-r">
             <p className="mb-6 inline-flex items-center gap-2 self-start rounded-md bg-green-100 px-3 py-1.5 text-xs font-semibold text-green-800 sm:text-sm">
-              <MapPin size={16} aria-hidden="true" /> Serving Mumbai, Thane &amp; Navi Mumbai
+              <MapPin size={16} aria-hidden="true" /> Pest control across Mumbai, Thane &amp; Navi Mumbai
             </p>
             <h2 className="mb-4 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
               Complete <span className="text-green-600">pest control</span> for homes &amp; businesses
