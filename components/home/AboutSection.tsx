@@ -2,9 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Leaf, Users, MapPin, Building2, Home, CheckCircle2 } from "lucide-react";
 
-import type { LocationLink } from "@/lib/data";
+import { SERVICE_AREAS, areaPageFor } from "@/lib/legacy/engine";
 
-export default function AboutSection({ locations }: { locations: LocationLink[] }) {
+/** Every area page, grouped by region (the city itself is this homepage, so it is left out). */
+function areaGroups() {
+  return Object.entries(SERVICE_AREAS)
+    .filter(([region]) => region !== "City")
+    .map(([region, keys]) => {
+      const links = keys.map((key) => areaPageFor(key)).filter((a): a is NonNullable<typeof a> => Boolean(a) && a!.href !== "/");
+      return { region, links: links.filter((a, i) => links.findIndex((b) => b.href === a.href) === i) };
+    })
+    .filter((g) => g.links.length);
+}
+
+export default function AboutSection() {
+  const groups = areaGroups();
   return (
     <section className="w-full py-16 md:py-24 bg-gray-50" aria-labelledby="about-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -14,10 +26,10 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
             ========================================= */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full font-semibold text-sm mb-6">
-            <ShieldCheck size={18} /> Mumbai's Top Rated Agency
+            <ShieldCheck size={18} /> Pest control company in Mumbai
           </div>
           <h2 id="about-heading" className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
-            Eco-Friendly <span className="text-green-600">Pest Control</span> in Mumbai
+            Why choose us for <span className="text-green-600">pest control in Mumbai</span>
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed">
             <strong>EcoFriendlyPests</strong> is a pest management company based in Dahisar (East), Mumbai, serving Mumbai, Thane, Navi Mumbai and Pune. 
@@ -150,8 +162,8 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
              <div className="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-gray-100 hidden md:flex">
               <div className="bg-blue-100 p-3 rounded-full text-blue-600"><Building2 size={24}/></div>
               <div>
-                <p className="text-sm text-gray-500 font-medium">Trusted by</p>
-                <p className="font-bold text-gray-900">300+ Corporates</p>
+                <p className="text-sm text-gray-500 font-medium">Commercial</p>
+                <p className="font-bold text-gray-900">AMC plans</p>
               </div>
             </div>
           </div>
@@ -164,26 +176,26 @@ export default function AboutSection({ locations }: { locations: LocationLink[] 
           <div className="inline-flex items-center justify-center w-16 h-16 bg-green-50 text-green-600 rounded-full mb-6">
             <MapPin size={32} />
           </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-6">Areas We Cover Across Maharashtra</h3>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-6">Pest Control in Mumbai: Areas We Serve</h2>
           <p className="text-gray-600 mb-10 leading-relaxed max-w-3xl mx-auto text-lg">
-            We started our journey in Mumbai and rapidly expanded to meet the high demand. Today, we are proud to offer our premium pest control services across multiple locations to serve you better.
+            Our technicians cover every part of Mumbai, from South Mumbai to the western and eastern suburbs, plus Thane, Navi Mumbai,
+            Mira Road–Vasai–Virar and Pune. Pick your area for local details, or <Link href="/pest-control-service-areas" className="font-semibold text-green-700 underline">see all service areas</Link>.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {locations.length > 0 ? (
-              locations.map((loc) => (
-                <Link
-                  key={loc.id}
-                  href={loc.href}
-                  className="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-700 rounded-xl text-sm font-semibold hover:border-green-500 hover:text-green-700 hover:bg-green-50 hover:shadow-md transition-all"
-                >
-                  Pest control in {loc.name}
-                </Link>
-              ))
-            ) : (
-              <Link href="/service-locations" className="px-5 py-2.5 bg-green-50 border border-green-200 text-green-800 rounded-xl text-sm font-semibold">
-                View all service areas
-              </Link>
-            )}
+          <div className="grid gap-8 text-left sm:grid-cols-2 lg:grid-cols-4">
+            {groups.map((group) => (
+              <div key={group.region}>
+                <h3 className="mb-3 text-base font-bold text-gray-900">Pest control in {group.region}</h3>
+                <ul className="space-y-1.5">
+                  {group.links.map((area) => (
+                    <li key={area.href}>
+                      <Link href={area.href} className="text-sm text-gray-600 transition-colors hover:text-green-700">
+                        Pest control in {area.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 

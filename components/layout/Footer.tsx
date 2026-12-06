@@ -24,7 +24,7 @@ const socialIcon = (url: string) => {
 };
 
 const quickLinks: NavLink[] = [
-  { name: "Home", href: "/" },
+  { name: "Pest Control in Mumbai", href: "/" },
   { name: "About us", href: "/about" },
   { name: "All services", href: "/services" },
   { name: "Service areas", href: "/service-locations" },

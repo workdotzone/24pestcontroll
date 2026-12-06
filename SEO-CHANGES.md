@@ -25,6 +25,18 @@ Adding a new admin Location or a "{service}-in-{area}" service for an area will 
 In Search Console → Sitemaps, keep `/sitemap.xml` submitted; the Pages report can then be filtered per child sitemap.
 `/site-map-*` HTML pages and the blog index (while it has no posts) are `noindex, follow`.
 
+## Homepage = "pest control in Mumbai" (Dec 2026)
+
+The old site ranked #1 with its homepage titled and headed **"Pest Control Services in Mumbai"**. The new site had renamed it
+"Eco-Friendly Pest Control in Mumbai" while `/pest-control-mumbai` carried the exact title/H1 "Pest Control in Mumbai" and
+received hundreds of redirects, so the two pages competed for the same search. Now:
+- Homepage title and H1 are "Pest Control Services in Mumbai" again; the description and opening paragraph lead with it.
+- `/pest-control-mumbai` (and every URL that led to it: `/pest-control-girgaon`, `/service-locations/mumbai`…) 308s to `/`.
+  Rule: `HOME_AREA` in `lib/legacy/engine.ts`.
+- The homepage links to all 76 area pages, grouped by region; Mumbai area pages link back with "Pest Control in Mumbai"
+  in the breadcrumb, and the footer's first link uses that anchor.
+- Homepage JSON-LD adds a `Service` "Pest control services in Mumbai" with `areaServed` Mumbai.
+
 ## One page per service, IndexNow and AI answers (Dec 2026)
 
 - The 49 "near me" keyword pages (`/termite-control-near-me`, `/tick-exterminator-near-me`…) and legacy service pages that

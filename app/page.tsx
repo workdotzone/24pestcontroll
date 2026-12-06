@@ -7,12 +7,12 @@ import FAQ from "@/components/home/FAQ";
 import SeoContent from "@/components/SeoContent";
 import ReviewsSection from "@/components/reviews/ReviewsSection";
 import { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordion";
-import { getClients, getHomeFaqs, getLocations, getReviews, getServices } from "@/lib/data";
+import { getClients, getHomeFaqs, getReviews, getServices } from "@/lib/data";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const title = "Eco-Friendly Pest Control in Mumbai | Eco-Friendly Pests";
+const title = "Pest Control Services in Mumbai | Eco-Friendly Pests";
 const description =
-  "Odourless pest control in Mumbai, Thane & Navi Mumbai — termite, cockroach, bed bug, rodent & mosquito treatment. Free inspection & written warranty.";
+  "Pest control services in Mumbai for homes & offices: cockroach, termite, bed bug, rodent & mosquito treatment. Free inspection, written quote & warranty.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -31,12 +31,11 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [services, reviewData, clients, faqs, locations] = await Promise.all([
+  const [services, reviewData, clients, faqs] = await Promise.all([
     getServices(),
     getReviews({ limit: 6 }),
     getClients(),
     getHomeFaqs(),
-    getLocations(),
   ]);
   const featuredServices = services.slice(0, 21);
 
@@ -68,6 +67,16 @@ export default async function Home() {
           name: service.title,
         })),
       },
+      {
+        "@type": "Service",
+        "@id": `${homeUrl}#service`,
+        name: "Pest control services in Mumbai",
+        serviceType: "Pest control",
+        url: homeUrl,
+        provider: { "@id": BUSINESS_ID },
+        areaServed: { "@type": "City", name: "Mumbai", sameAs: "https://en.wikipedia.org/wiki/Mumbai" },
+        description,
+      },
       faqPageSchema(faqs, homeUrl),
     ],
   };
@@ -77,7 +86,7 @@ export default async function Home() {
       <JsonLd data={schema} />
       <Hero services={services.map((s) => s.title)} stats={reviewData.stats} />
       <Services services={featuredServices} viewAllHref="/services" />
-      <AboutSection locations={locations} />
+      <AboutSection />
       <Clients clients={clients} />
       <ReviewsSection
         id="reviews"
