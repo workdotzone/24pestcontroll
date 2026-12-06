@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { normalizeIndianMobile } from "@/lib/validation";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -31,6 +32,7 @@ export default function LeadForm({ services, source = "Homepage Hero" }: { servi
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Something went wrong.");
+      sendGTMEvent({ event: "generate_lead", form: source, service: form.service });
       setStatus("success");
       setForm({ name: "", phone: "", service: "", address: "", website: "" });
     } catch (err) {

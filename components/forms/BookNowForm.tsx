@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { normalizeIndianMobile } from "@/lib/validation";
 import { Send, Loader2, CheckCircle2 } from "lucide-react";
 
@@ -68,6 +69,7 @@ export default function BookNowForm({ services = [] }: { services?: string[] }) 
         return;
       }
       {
+        sendGTMEvent({ event: "generate_lead", form: "Book Now Page", service: formData.service });
         setSuccess(true);
         setFormData({ name: "", phone: "", service: "", address: "", locationArea: "", notes: "", propertyType: "Residential", preferredDate: "", source: "Book Now Page" });
       }
