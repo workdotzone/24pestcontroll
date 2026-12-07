@@ -15,7 +15,7 @@ Use the header theme toggle to switch the public site between its green brand th
 
 Configure these server-only variables in the ignored `.env` file and in your hosting provider's environment settings:
 
-- `MONGODB_URI`: a MongoDB connection string for a database user with read/write access to the application database. In MongoDB Atlas, verify the database user's password and roles, add the app server's outbound IP to Network Access, and ensure the URI authenticates against the correct database. Percent-encode reserved characters in the username or password; use `authSource` if the user is defined in a different authentication database. Never commit or share the URI.
+- `MONGODB_URI`: a MongoDB connection strings for a database user with read/write access to the application database. In MongoDB Atlas, verify the database user's password and roles, add the app server's outbound IP to Network Access, and ensure the URI authenticates against the correct database. Percent-encode reserved characters in the username or password; use `authSource` if the user is defined in a different authentication database. Never commit or share the URI.
 - `JWT_SECRET`: a private random secret of at least 32 bytes. Changing it invalidates existing admin sessions.
 - `ADMIN_SETUP_KEY`: a separate private random secret of at least 32 bytes, used only for the first admin registration.
 
