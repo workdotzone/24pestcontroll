@@ -54,7 +54,7 @@ export default async function SingleBlogPage({ params }: Props) {
   if (!blog) notFound();
 
   const url = absoluteUrl(`/blog/${blog.slug}`);
-  const isBrandAuthor = /eco[- ]?friendly ?pests/i.test(blog.author);
+  const isBrandAuthor = /24\s+pest\s+control/i.test(blog.author);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [

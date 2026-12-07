@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { MapPin, ShieldCheck, PhoneCall, CheckCircle2, ArrowRight, Star, Quote, Building2, BadgeCheck } from 'lucide-react';
 import { getFaqsForLocation } from '@/lib/faqs';
 import { getClients, getLocationBySlug, getLocationSlugs, getReviews, getServices } from '@/lib/data';
-import { absoluteUrl } from '@/lib/site';
+import { SITE, absoluteUrl, normalizeSiteBrand } from '@/lib/site';
 
 
 type ServiceSummary = {
@@ -47,7 +47,7 @@ async function loadLocation(slug: string) {
   try {
     return await getLocationBySlug(slug);
   } catch (error) {
-    console.error(`Failed to load location "${slug}":`, error);
+    console.warn(`Location "${slug}" is unavailable; check the database connection.`, error);
     return null;
   }
 }
@@ -59,19 +59,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const isWorli = loc.slug.toLowerCase() === 'worli';
   const rawTitle = isWorli
-    ? 'Pest Control in Worli | Eco-Friendly Pests'
-    : loc.metaTitle || `Pest Control in ${loc.name} | Eco-Friendly Pests`;
+    ? `Pest Control in Worli | ${SITE.name}`
+    : loc.metaTitle || `Pest Control in ${loc.name} | ${SITE.name}`;
   // Admin titles often already end with the brand — never append it twice.
-  const title = /eco[- ]?friendly pests/i.test(rawTitle) ? rawTitle : `${rawTitle} | Eco-Friendly Pests`;
-  const description = isWorli
+  const brandedTitle = normalizeSiteBrand(rawTitle);
+  const title = /24\s+pest\s+control/i.test(brandedTitle) ? brandedTitle : `${brandedTitle} | ${SITE.name}`;
+  const description = normalizeSiteBrand(isWorli
     ? 'Looking for pest control in Worli? Get safe, odorless, eco-friendly termite, rodent, cockroach and mosquito treatments with free inspection.'
-    : loc.metaDescription || loc.shortDescription || `Eco-friendly pest control in ${loc.name}, Mumbai. Free inspection and written quote.`;
+    : loc.metaDescription || loc.shortDescription || `Pest control in ${loc.name}, Mumbai. Request an inspection.`);
   const canonicalUrl = absoluteUrl(`/service-locations/${loc.slug}`);
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: canonicalUrl },
-    openGraph: { type: 'website', locale: 'en_IN', title, description, url: canonicalUrl, siteName: 'Eco-Friendly Pests', images: [{ url: '/og/default.jpg', width: 1200, height: 630, alt: title }] },
+    openGraph: { type: 'website', locale: 'en_IN', title, description, url: canonicalUrl, siteName: SITE.name, images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -92,7 +93,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
   try {
     faqs = await getFaqsForLocation(loc.slug.toLowerCase());
   } catch (error) {
-    console.error(`Failed to load FAQs for location "${slug}":`, error);
+    console.warn(`FAQs for location "${slug}" are unavailable; check the database connection.`, error);
   }
 
   // Only base service slugs should be combined with a location.
@@ -125,7 +126,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
         },
         "provider": {
           "@type": "Organization",
-          "name": "Eco-Friendly Pests",
+          "name": "24 Pest Control",
           "url": absoluteUrl("/"),
         },
       },
@@ -214,7 +215,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           
           <p className="text-lg md:text-xl text-green-100 max-w-3xl mx-auto leading-relaxed">
             {isWorli
-              ? 'Looking for pest control in Worli? Eco-Friendly Pests provides safe, odorless and eco-friendly protection for homes, offices and luxury residences.'
+              ? 'Looking for pest control in Worli? 24 Pest Control provides safe, odorless and eco-friendly protection for homes, offices and luxury residences.'
               : loc.shortDescription}
           </p>
         </div>
@@ -281,7 +282,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
               <BadgeCheck size={17} /> Local pest control expertise
             </span>
             <h2 id="why-choose-location-heading" className="text-3xl font-extrabold text-gray-900 md:text-4xl">
-              Why Choose Eco-Friendly Pests in {loc.name}?
+              Why Choose 24 Pest Control in {loc.name}?
             </h2>
             {isWorli && (
               <p className="mt-5 leading-relaxed text-gray-600">
@@ -374,7 +375,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
                 Customer Reviews
               </h2>
               <p className="mt-4 text-green-100">
-                {featuredReviews.length} customer experiences shared with Eco-Friendly Pests.
+                {featuredReviews.length} customer experiences shared with 24 Pest Control.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

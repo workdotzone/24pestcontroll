@@ -10,7 +10,7 @@ import Blog from "@/models/Blog";
 import { SERVICE_CONTENT, findServiceContent } from "@/lib/content/services";
 import { GENERAL_FAQS, buildFaqList, buildGenericContent } from "@/lib/content/generic";
 import type { FaqItem, ServiceContent } from "@/lib/content/types";
-import { normalizeSlug } from "@/lib/site";
+import { normalizeSiteBrand, normalizeSlug } from "@/lib/site";
 import { areaPageFor } from "@/lib/legacy/engine";
 
 /**
@@ -88,7 +88,7 @@ export type BlogSummary = { id: string; slug: string; title: string; metaDescrip
 
 type Lean = Record<string, unknown> & { _id?: { toString(): string } };
 
-const str = (value: unknown, fallback = "") => (typeof value === "string" ? value : fallback);
+const str = (value: unknown, fallback = "") => normalizeSiteBrand(typeof value === "string" ? value : fallback);
 const iso = (value: unknown) => {
   if (!value) return undefined;
   const date = new Date(value as string);
@@ -96,7 +96,7 @@ const iso = (value: unknown) => {
 };
 
 function log(scope: string, error: unknown) {
-  console.error(`[data] ${scope}:`, error instanceof Error ? error.message : error);
+  console.warn(`[data] ${scope}: database read failed; check MONGODB_URI and database access settings.`, error instanceof Error ? error.message : error);
 }
 
 // ------------------------------------------------------------------ cached DB readers
@@ -205,11 +205,14 @@ async function readMenu(): Promise<MenuItem[] | null> {
     return docs.map((doc: Lean) => {
       const category = doc.category === "Page" ? "Page" : "Service";
       const raw = str(doc.slug).trim();
+      const pagePath = `/${raw.replace(/^\/+|\/+$/g, "")}`;
       const href = /^https?:\/\//i.test(raw)
         ? raw
         : category === "Service"
           ? `/services/${normalizeSlug(raw)}`
-          : `/${raw.replace(/^\/+/, "")}`;
+          : pagePath.toLowerCase() === "/locations"
+            ? "/service-locations"
+            : pagePath;
       return { id: String(doc._id), name: str(doc.name), href, category };
     });
   } catch (error) {
@@ -287,7 +290,7 @@ function toPublicService(doc: Lean, index: number): PublicService | null {
     title,
     shortDescription: str(doc.shortDescription).trim() || curated?.shortDescription || "",
     image: str(doc.image).trim() || curated?.image || "/services/cockroaches.webp",
-    imageAlt: str(doc.imageAlt).trim() || curated?.imageAlt || `${title} by Eco-Friendly Pests in Mumbai`,
+    imageAlt: str(doc.imageAlt).trim() || curated?.imageAlt || `${title} by 24 Pest Control in Mumbai`,
     order: typeof doc.order === "number" ? doc.order : 100 + index,
     updatedAt: iso(doc.updatedAt),
   };
@@ -322,7 +325,7 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
     ?? docs?.find((d) => candidates.has(normalizeSlug(d.slug)));
 
   // Not in the database and no curated content → genuine 404.
-  // Curated core services always resolve (even if missing from the DB) so long-indexed URLs never break.
+  // Curated catalog services resolve even when missing from the database, preserving their URLs.
   if (!doc && !curated) return null;
 
   const base: PublicService = doc
@@ -382,7 +385,7 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
 export async function getServiceSlugs(): Promise<string[]> {
   const services = await getServices();
   const slugs = new Set(services.map((service) => service.slug));
-  // Curated core services resolve even when absent from the DB, unless the DB holds them under an alias slug.
+  // Curated catalog services resolve even when absent from the DB, unless the DB holds them under an alias slug.
   for (const content of SERVICE_CONTENT) {
     const coveredByAlias = [content.slug, ...(content.aliases ?? [])].some((s) => slugs.has(s));
     if (!coveredByAlias) slugs.add(content.slug);
@@ -541,7 +544,7 @@ async function readBlog(slug: string): Promise<BlogPost | null | "error"> {
       metaDescription: str(doc.metaDescription),
       image: str(doc.image) || undefined,
       content: str(doc.content),
-      author: str(doc.author) || "Eco-Friendly Pests",
+      author: str(doc.author) || "24 Pest Control",
       createdAt: iso(doc.createdAt),
       updatedAt: iso(doc.updatedAt),
     };

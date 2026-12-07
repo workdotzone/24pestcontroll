@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   LogOut,
   LayoutDashboard,
@@ -32,6 +32,68 @@ type AdminFaq = {
   locationSlug?: string | null;
   serviceSlug?: string | null;
   serviceOverview?: boolean;
+};
+
+type AdminLead = {
+  _id: string;
+  createdAt: string | Date;
+  name: string;
+  phone: string;
+  address: string;
+  service: string;
+  source: string;
+  status: string;
+};
+
+type AdminMenuItem = {
+  _id: string;
+  name: string;
+  slug: string;
+  category: string;
+};
+
+type AdminLocation = {
+  _id: string;
+  name: string;
+  slug: string;
+};
+
+type AdminTestimonial = {
+  _id: string;
+  name: string;
+  designation: string;
+  service: string;
+  text: string;
+};
+
+type AdminBlog = {
+  _id: string;
+  title: string;
+  slug: string;
+};
+
+type AdminClient = {
+  _id: string;
+  name: string;
+  image: string;
+};
+
+type AdminService = {
+  _id: string;
+  title: string;
+  slug: string;
+  shortDescription: string;
+  fullContent: string;
+  image: string;
+  imageAlt: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  quickAnswer: string;
+  keywords: string[];
+  order: number;
+  isActive: boolean;
+  faqs: { question: string; answer: string }[];
 };
 
 type RedirectRule = {
@@ -119,13 +181,13 @@ export default function AdminDashboard() {
   const [serviceUploading, setServiceUploading] = useState(false);
 
   // Data States
-  const [leads, setLeads] = useState<any[]>([]);
-  const [menuItems, setMenuItems] = useState<any[]>([]);
-  const [locations, setLocations] = useState<any[]>([]);
-  const [testimonials, setTestimonials] = useState<any[]>([]);
-  const [blogs, setBlogs] = useState<any[]>([]);
-  const [clientLogos, setClientLogos] = useState<any[]>([]);
-  const [services, setServices] = useState<any[]>([]);
+  const [leads, setLeads] = useState<AdminLead[]>([]);
+  const [menuItems, setMenuItems] = useState<AdminMenuItem[]>([]);
+  const [locations, setLocations] = useState<AdminLocation[]>([]);
+  const [testimonials, setTestimonials] = useState<AdminTestimonial[]>([]);
+  const [blogs, setBlogs] = useState<AdminBlog[]>([]);
+  const [clientLogos, setClientLogos] = useState<AdminClient[]>([]);
+  const [services, setServices] = useState<AdminService[]>([]);
   const [faqs, setFaqs] = useState<AdminFaq[]>([]);
   const [redirects, setRedirects] = useState<RedirectRule[]>([]);
 
@@ -141,7 +203,7 @@ export default function AdminDashboard() {
     name: "", slug: "", heading: "", shortDescription: "", detailedContent: "", metaTitle: "", metaDescription: "",
   });
   const [newTestimonial, setNewTestimonial] = useState({ name: "", designation: "", service: "General Pest Control", text: "", rating: 5 });
-  const [newBlog, setNewBlog] = useState({ title: "", slug: "", metaDescription: "", image: "/banner.png", content: "" });
+  const [newBlog, setNewBlog] = useState({ title: "", slug: "", metaDescription: "", image: "/og/24pestcontrol.png", content: "" });
   const [newClient, setNewClient] = useState({ name: "", image: "" });
   const emptyService = {
     title: "", slug: "", shortDescription: "", fullContent: "", image: "", imageAlt: "",
@@ -163,87 +225,75 @@ export default function AdminDashboard() {
   const suggestedServiceImages = suggestServiceImages(serviceImageChoices, newService.title, newService.slug);
   const selectedServiceImage = serviceImageChoices.find((choice) => choice.image === newService.image);
 
-  useEffect(() => {
-    fetchLeads();
-    fetchMenu();
-    fetchLocations();
-    fetchTestimonials();
-    fetchBlogs();
-    fetchClients();
-    fetchServices();
-    fetchFaqs();
-    fetchRedirects();
-  }, []);
-
   // ============================
   // FETCH FUNCTIONS
   // ============================
-  const fetchLeads = async () => {
+  const fetchLeads = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/leads");
       const data = await res.json();
       if (data.success) setLeads(data.leads);
     } catch (error) { console.error("Error fetching leads", error); }
-  };
+  }, []);
 
-  const fetchMenu = async () => {
+  const fetchMenu = useCallback(async () => {
     try {
       const res = await fetch("/api/menu");
       const data = await res.json();
       if (data.success) setMenuItems(data.menuItems);
     } catch (error) { console.error("Error fetching menu", error); }
-  };
+  }, []);
 
-  const fetchLocations = async () => {
+  const fetchLocations = useCallback(async () => {
     try {
       const res = await fetch("/api/locations");
       const data = await res.json();
       if (data.success) setLocations(data.locations);
     } catch (error) { console.error("Error fetching locations", error); }
-  };
+  }, []);
 
-  const fetchTestimonials = async () => {
+  const fetchTestimonials = useCallback(async () => {
     try {
       const res = await fetch("/api/testimonials");
       const data = await res.json();
       if (data.success) setTestimonials(data.testimonials);
     } catch (error) { console.error("Error fetching testimonials", error); }
-  };
+  }, []);
 
-  const fetchBlogs = async () => {
+  const fetchBlogs = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/blogs");
       const data = await res.json();
       if (data.success) setBlogs(data.blogs);
     } catch (error) { console.error("Error fetching blogs", error); }
-  };
+  }, []);
 
-  const fetchClients = async () => {
+  const fetchClients = useCallback(async () => {
     try {
       const res = await fetch("/api/clients");
       const data = await res.json();
       if (data.success) setClientLogos(data.clients);
     } catch (error) { console.error("Error fetching clients", error); }
-  };
+  }, []);
 
-  const fetchServices = async () => {
+  const fetchServices = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/services", { cache: "no-store" });
       const data = await res.json();
       if (data.success) setServices(data.services);
     } catch (error) { console.error("Error fetching services", error); }
-  };
+  }, []);
 
-  const fetchFaqs = async () => {
+  const fetchFaqs = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/faqs");
       const data = await res.json();
       if (res.ok && data.success) setFaqs(data.faqs);
       else console.error("Error fetching FAQs:", data.message);
     } catch (error) { console.error("Error fetching faqs", error); }
-  };
+  }, []);
 
-  const fetchRedirects = async () => {
+  const fetchRedirects = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/redirects", { cache: "no-store" });
       if (!res.ok) return;
@@ -251,7 +301,24 @@ export default function AdminDashboard() {
       if (Array.isArray(data)) setRedirects(data);
       else if (Array.isArray(data?.redirects)) setRedirects(data.redirects);
     } catch (error) { console.error("Error fetching redirects", error); }
-  };
+  }, []);
+
+  useEffect(() => {
+    const loadDashboardData = async () => {
+      await Promise.all([
+        fetchLeads(),
+        fetchMenu(),
+        fetchLocations(),
+        fetchTestimonials(),
+        fetchBlogs(),
+        fetchClients(),
+        fetchServices(),
+        fetchFaqs(),
+        fetchRedirects(),
+      ]);
+    };
+    void loadDashboardData();
+  }, [fetchLeads, fetchMenu, fetchLocations, fetchTestimonials, fetchBlogs, fetchClients, fetchServices, fetchFaqs, fetchRedirects]);
 
   // ============================
   // POST & DELETE HANDLERS
@@ -345,7 +412,7 @@ export default function AdminDashboard() {
       const data = await res.json();
       if (res.ok && data.success) {
         alert("✅ Blog Published successfully!");
-        setNewBlog({ title: "", slug: "", metaDescription: "", image: "/banner.png", content: "" });
+        setNewBlog({ title: "", slug: "", metaDescription: "", image: "/og/24pestcontrol.png", content: "" });
         fetchBlogs();
       } else {
         alert("❌ Error adding blog: " + data.message);
@@ -422,7 +489,7 @@ export default function AdminDashboard() {
       setServiceSaving(false);
     }
   };
-  const editService = (service: any) => {
+  const editService = (service: AdminService) => {
     setEditingServiceId(service._id);
     setNewService({
       title: service.title || "", slug: service.slug || "", shortDescription: service.shortDescription || "",
@@ -430,13 +497,13 @@ export default function AdminDashboard() {
       metaTitle: service.metaTitle || "", metaDescription: service.metaDescription || "", h1: service.h1 || "",
       quickAnswer: service.quickAnswer || "", keywords: (service.keywords || []).join(", "),
       order: typeof service.order === "number" ? service.order : 100, isActive: service.isActive !== false,
-      faqs: Array.isArray(service.faqs) ? service.faqs.map((f: any) => ({ question: f.question || "", answer: f.answer || "" })) : [],
+      faqs: Array.isArray(service.faqs) ? service.faqs.map((faq) => ({ question: faq.question || "", answer: faq.answer || "" })) : [],
     });
     document.getElementById("admin-scroll-container")?.scrollTo({ top: 0, behavior: "smooth" });
   };
   const cancelServiceEdit = () => { setEditingServiceId(null); setNewService(emptyService); };
   const importDefaultServices = async () => {
-    if (!confirm("Import the 6 core services with full SEO content and 12 FAQs each? Existing services are kept; only their EMPTY SEO fields are filled.")) return;
+    if (!confirm("Import the 21 starter services and missing general FAQs? Existing services are kept; only their empty SEO fields are filled.")) return;
     try {
       const res = await fetch("/api/admin/services?action=import-defaults", { method: "POST" });
       const data = await res.json();
@@ -1153,7 +1220,7 @@ export default function AdminDashboard() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-slate-600 mb-1 uppercase tracking-wide">SEO Meta Title (For Google)</label>
-                        <input type="text" placeholder="e.g. Pest Control in Andheri East | Eco-Friendly Pests" value={newLocation.metaTitle} onChange={(e) => setNewLocation({ ...newLocation, metaTitle: e.target.value })} className="w-full bg-slate-50 border border-slate-200 text-slate-900 p-3.5 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition-all" />
+                        <input type="text" placeholder="e.g. Pest Control in Andheri East | 24 Pest Control" value={newLocation.metaTitle} onChange={(e) => setNewLocation({ ...newLocation, metaTitle: e.target.value })} className="w-full bg-slate-50 border border-slate-200 text-slate-900 p-3.5 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition-all" />
                       </div>
                     </div>
 
@@ -1185,7 +1252,7 @@ export default function AdminDashboard() {
                     {locations.length === 0 ? <p className="text-slate-500 text-sm col-span-full">No locations added yet.</p> : null}
                     {locations.map((loc) => (
                       <div key={loc._id} className="flex flex-col bg-slate-50 border border-slate-200 p-3 rounded-xl group hover:border-slate-300 transition-colors relative">
-                        <span className="font-bold text-slate-900 text-sm truncate pr-8" title={loc.name}>{loc.name}</span>
+                        <a href={`/service-locations/${loc.slug}`} target="_blank" rel="noreferrer" className="font-bold text-slate-900 text-sm truncate pr-8 hover:text-emerald-700" title={`Open ${loc.name} location page`}>{loc.name}</a>
                         <span className="text-xs text-slate-500 truncate" title={loc.slug}>/{loc.slug}</span>
                         <button onClick={() => deleteLocation(loc._id)} className="absolute top-2 right-2 p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" title="Remove Area"><Trash2 size={16} /></button>
                       </div>
@@ -1291,7 +1358,7 @@ export default function AdminDashboard() {
                           <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploading} className="hidden" />
                         </label>
                       </div>
-                      {newBlog.image && newBlog.image !== "/banner.png" && (
+                      {newBlog.image && newBlog.image !== "/og/24pestcontrol.png" && (
                         <div className="mt-4">
                           <img src={newBlog.image} alt="Preview" className="h-32 w-auto object-cover rounded-lg border border-slate-200 shadow-xs" />
                         </div>
@@ -1398,9 +1465,10 @@ export default function AdminDashboard() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                     <h3 className="text-lg font-bold text-slate-900">{editingServiceId ? `Editing: ${newService.title || "service"}` : "Add New Service"}</h3>
                     <button type="button" onClick={importDefaultServices} className="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg border border-emerald-200 text-emerald-700 bg-emerald-50 hover:bg-emerald-100">
-                      Import default content (6 services + 12 FAQs each)
+                      Import defaults (21 services + FAQs)
                     </button>
                   </div>
+                  <p className="mb-5 text-sm text-slate-500">The import adds missing starter services and general FAQs without replacing existing edits. Seeded service pages include 12 FAQs and a replaceable placeholder image. The homepage shows the first 12 active services by Order.</p>
 
                   <form onSubmit={handleAddService} className="space-y-4">
                     <div className="grid md:grid-cols-2 gap-4">
@@ -1500,7 +1568,7 @@ export default function AdminDashboard() {
                           />
                         </label>
                       </div>
-                      <p className="mt-2 text-xs text-slate-500">Supported: JPEG, PNG, WebP, or AVIF, up to 10 MB. Uploading replaces the image selected above.</p>
+                      <p className="mt-2 text-xs text-slate-500">Seeded services start with a placeholder. Replace it here with an https:// image URL or upload a JPEG, PNG, WebP, or AVIF image up to 10 MB.</p>
                       {newService.image && (
                         <div className="mt-4 flex items-center gap-3">
                           <SmartImage src={newService.image} alt={newService.imageAlt || `${newService.title || "Service"} image preview`} width={192} height={112} sizes="192px" className="h-28 w-48 rounded-lg border border-slate-200 object-cover shadow-xs" />
@@ -1545,6 +1613,7 @@ export default function AdminDashboard() {
                           <div>
                             <label className="block text-xs font-semibold text-slate-600 mb-1 uppercase tracking-wide">Order</label>
                             <input type="number" min={0} max={9999} value={newService.order} onChange={(e) => setNewService({ ...newService, order: Number(e.target.value) })} className="w-full bg-white border border-slate-200 text-slate-900 p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500" />
+                            <p className="mt-1 text-[11px] leading-snug text-slate-500">First 12 active services by Order appear on the homepage.</p>
                           </div>
                           <label className="flex items-center gap-2 mt-6 text-sm font-semibold text-slate-700">
                             <input type="checkbox" checked={newService.isActive} onChange={(e) => setNewService({ ...newService, isActive: e.target.checked })} className="h-4 w-4 accent-emerald-600" /> Live
@@ -1592,7 +1661,7 @@ export default function AdminDashboard() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {services.length === 0 ? (
-                          <tr><td colSpan={4} className="p-8 text-center text-slate-500">No services in the database yet — the website is showing the 6 default services. Click “Import default content” to manage them here.</td></tr>
+                          <tr><td colSpan={4} className="p-8 text-center text-slate-500">No services in the database yet — the website is showing the 21 starter services. Click “Import defaults” to manage them here.</td></tr>
                         ) : (
                           services.map((service) => (
                             <tr key={service._id} className="hover:bg-slate-50/80 transition-colors">

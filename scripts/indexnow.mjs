@@ -1,9 +1,9 @@
 // Tell Bing, Yandex, Seznam, Naver… (and through Bing, ChatGPT search and Copilot) about every page in the live sitemap.
 // Run after a deploy that adds or changes pages:  npm run indexnow
-// Optional: npm run indexnow -- https://ecofriendlypests.com/pest-control-andheri  (submit only these URLs)
+// Optional: npm run indexnow -- https://24pestcontrol.com/pest-control-andheri  (submit only these URLs)
 //
 // The key below is public by design: IndexNow verifies it by fetching /<key>.txt from the site.
-const SITE = process.env.SITE_URL ?? "https://ecofriendlypests.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://24pestcontrol.com";
 const KEY = "b58771cf82f3c54d47b9242588da6b81";
 
 async function sitemapUrls(url) {

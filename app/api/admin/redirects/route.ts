@@ -57,8 +57,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(created, { status: 201 });
-  } catch (err: any) {
-    if (err?.code === 11000) {
+  } catch (err: unknown) {
+    if (err && typeof err === "object" && "code" in err && err.code === 11000) {
       return NextResponse.json({ error: "A redirect for this source path already exists" }, { status: 409 });
     }
     console.error("POST /api/admin/redirects error:", err);

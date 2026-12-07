@@ -10,9 +10,8 @@ import { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordion";
 import { getClients, getHomeFaqs, getReviews, getServices } from "@/lib/data";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const title = "Pest Control Services in Mumbai | Eco-Friendly Pests";
-const description =
-  "Pest control services in Mumbai for homes & offices: cockroach, termite, bed bug, rodent & mosquito treatment. Free inspection, written quote & warranty.";
+const title = `Pest Control Services in Mumbai | ${SITE.name}`;
+const description = SITE.description;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     title,
     description,
-    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: "Eco-Friendly Pests — pest control services in Mumbai" }],
+    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: `${SITE.name} — pest control services in Mumbai` }],
   },
   twitter: { card: "summary_large_image", title, description, images: [SITE.defaultOgImage] },
 };
@@ -37,7 +36,7 @@ export default async function Home() {
     getClients(),
     getHomeFaqs(),
   ]);
-  const featuredServices = services.slice(0, 21);
+  const featuredServices = services.slice(0, 12);
 
   const homeUrl = `${SITE_URL}/`;
   const schema = {
@@ -52,7 +51,7 @@ export default async function Home() {
         inLanguage: "en-IN",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": BUSINESS_ID },
-        primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl("/banner.webp") },
+        primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(SITE.defaultOgImage) },
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#home-summary"] },
       },
       {
@@ -96,7 +95,7 @@ export default async function Home() {
         stats={reviewData.stats}
       />
       <FAQ faqs={faqs} />
-      <SeoContent />
+      <SeoContent services={featuredServices} />
     </>
   );
 }

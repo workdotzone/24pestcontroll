@@ -13,8 +13,8 @@ function rewriteInternalHref(href: string) {
   try {
     const url = new URL(href, SITE_URL);
     const hostname = url.hostname.toLowerCase();
-    const isLegacyHost = hostname === "ecofriendlypests.com" || hostname === "www.ecofriendlypests.com";
-    if (url.origin !== new URL(SITE_URL).origin && !isLegacyHost) return href;
+    const isPreviousSiteHost = hostname === "ecofriendlypests.com" || hostname === "www.ecofriendlypests.com";
+    if (url.origin !== new URL(SITE_URL).origin && !isPreviousSiteHost) return href;
     const pathname = /^\/index\.php$/i.test(url.pathname)
       ? "/"
       : url.pathname.replace(/\.php$/i, "");

@@ -3,24 +3,23 @@
  * Keep Name / Address / Phone identical everywhere (site, Google Business Profile,
  * directories) — consistent NAP is a core local-SEO and GEO/AEO trust signal.
  */
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const isVercelUrl = configuredSiteUrl && new URL(configuredSiteUrl).hostname.endsWith(".vercel.app");
-export const SITE_URL = (isVercelUrl ? "https://ecofriendlypests.com" : configuredSiteUrl || "https://ecofriendlypests.com").replace(/\/+$/, "");
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://24pestcontrol.com";
+export const SITE_URL = new URL(configuredSiteUrl).origin;
 
 export const SITE = {
-  name: "Eco-Friendly Pests",
-  legalName: "Eco-Friendly Pests",
-  shortName: "EcoPests",
-  tagline: "Odourless, eco-friendly pest control in Mumbai, Thane & Navi Mumbai",
+  name: "24 Pest Control",
+  legalName: "24 Pest Control",
+  shortName: "24 Pest Control",
+  tagline: "Pest control for homes and businesses in Mumbai",
   description:
-    "Eco-Friendly Pests provides odourless, low-toxicity pest control for homes and businesses in Mumbai, Thane and Navi Mumbai — termite, cockroach, bed bug, rodent, mosquito and wood borer treatments with free inspection.",
+    "24 Pest Control provides pest management for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai. Explore pest-specific services and request an inspection.",
   phone: "+91-94533-94533",
   phoneDisplay: "+91-94533 94533",
   phoneHref: "tel:+919453394533",
   whatsappHref: "https://wa.me/919453394533",
   email: "jitendra.gupta700@gmail.com",
-  logo: "/logo.png",
-  defaultOgImage: "/og/default.jpg",
+  logo: "/logo-24pestcontrol.png",
+  defaultOgImage: "/og/24pestcontrol.png",
   address: {
     streetAddress: "D.N. Dube Road, Ratan Nagar, Dahisar (East)",
     addressLocality: "Mumbai",
@@ -36,6 +35,13 @@ export const SITE = {
   // Only real, owned profiles belong in sameAs — leave empty rather than linking to generic home pages.
   sameAs: [] as string[],
 } as const;
+
+export function normalizeSiteBrand(text: string) {
+  return text
+    .replace(/Eco[- ]Friendly\s+Pests(?:\s+Control)?/gi, SITE.name)
+    .replace(/\bEcoFriendlyPests(?=\s|$)/gi, SITE.name)
+    .replace(/\bEcoPests(?=\s|$)/gi, SITE.name);
+}
 
 export function absoluteUrl(path = "/") {
   if (/^https?:\/\//i.test(path)) return path;

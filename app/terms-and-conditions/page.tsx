@@ -4,7 +4,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms for booking and receiving pest control services from Eco-Friendly Pests, including quotes, scheduling, safety and warranty.",
+  description: "Terms for booking and receiving pest control services from 24 Pest Control, including quotes, scheduling, safety and warranty.",
   alternates: { canonical: absoluteUrl("/terms-and-conditions") },
 };
 

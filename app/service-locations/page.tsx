@@ -54,7 +54,7 @@ export default async function ServiceLocationsPage() {
             Pest Control Service Locations
           </h1>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-green-100 md:text-xl">
-            Looking for pest control near you? Eco-Friendly Pests provides residential and commercial pest management across Mumbai,
+            Looking for pest control near you? 24 Pest Control provides residential and commercial pest management across Mumbai,
             Thane, Navi Mumbai and surrounding areas. Choose your neighborhood to see local services, treatment information and FAQs.
           </p>
           <Link
@@ -138,7 +138,7 @@ export default async function ServiceLocationsPage() {
               <BadgeCheck size={17} /> Local service, clear guidance
             </span>
             <h2 id="why-choose-heading" className="text-3xl font-extrabold text-gray-900 md:text-4xl">
-              Why Choose Eco-Friendly Pests?
+              Why Choose 24 Pest Control?
             </h2>
             <p className="mt-4 leading-relaxed text-gray-600">
               Effective pest management starts with identifying the pest and understanding the property. Our team helps residential and
@@ -196,7 +196,7 @@ export default async function ServiceLocationsPage() {
                 Customer Reviews
               </h2>
               <p className="mt-4 text-green-100">
-                Recent customer experiences with Eco-Friendly Pests. Each review retains its original service and location.
+                Recent customer experiences with 24 Pest Control. Each review retains its original service and location.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

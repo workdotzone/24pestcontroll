@@ -11,9 +11,9 @@ import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getClients, getLocations, getServices } from "@/lib/data";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const pageTitle = "About Eco-Friendly Pests | Pest Control in Mumbai";
+const pageTitle = "About 24 Pest Control | Pest Control in Mumbai";
 const pageDescription =
-  "About Eco-Friendly Pests, a Dahisar (East) pest control company serving homes and businesses in Mumbai, Thane, Navi Mumbai and Pune.";
+  "About 24 Pest Control, a Dahisar (East) pest control company serving homes and businesses in Mumbai, Thane, Navi Mumbai and Pune.";
 const aboutUrl = absoluteUrl("/about");
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: pageDescription,
   keywords: [
     "pest control company in Mumbai",
-    "about Eco-Friendly Pests",
+    "about 24 Pest Control",
     "pest management in Mumbai",
     "pest control in Thane",
     "pest control in Navi Mumbai",
@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     url: aboutUrl,
     siteName: SITE.name,
     locale: "en_IN",
-    images: [{ url: "/banner.png", width: 1672, height: 941, alt: "Eco-Friendly Pests pest control services" }],
+    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: "24 Pest Control pest control services in Mumbai" }],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/banner.png"],
+    images: [SITE.defaultOgImage],
   },
 };
 
@@ -101,7 +101,7 @@ export default async function AboutPage() {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": BUSINESS_ID },
         mainEntity: { "@id": BUSINESS_ID },
-        primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl("/banner.png") },
+        primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(SITE.defaultOgImage) },
         breadcrumb: { "@id": `${aboutUrl}#breadcrumb` },
       },
       {
@@ -133,7 +133,7 @@ export default async function AboutPage() {
               <Leaf size={17} aria-hidden="true" /> Pest management for homes and businesses
             </p>
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              About Eco-Friendly Pests
+              About 24 Pest Control
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-green-50 sm:text-xl">
               We provide pest control services for residential and commercial properties across Mumbai, Thane and Navi Mumbai. Every visit starts with understanding the pest problem and the needs of the site.
@@ -154,7 +154,7 @@ export default async function AboutPage() {
           <figure className="overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl">
             <div className="relative aspect-[16/10] w-full sm:aspect-video">
               <Image
-                src="/banner.png"
+                src={SITE.defaultOgImage}
                 alt="Pest control professional and residential pest management services"
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
@@ -177,7 +177,7 @@ export default async function AboutPage() {
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-700 sm:text-lg">
               <p>
-                Eco-Friendly Pests helps households, housing societies and workplaces manage common pest problems. Our service coverage includes Mumbai, Thane and Navi Mumbai, with pest-specific options for issues such as cockroaches, termites, bed bugs, rodents, mosquitoes and wood borers.
+                24 Pest Control helps households, housing societies and workplaces manage common pest problems. Our service coverage includes Mumbai, Thane and Navi Mumbai, with pest-specific options for issues such as cockroaches, termites, bed bugs, rodents, mosquitoes and wood borers.
               </p>
               <p>
                 No two properties are exactly alike. The source of activity, building layout, access, occupants and previous treatments can all affect the right next step. We ask about these details, inspect the relevant areas where possible and explain the options before treatment is carried out.

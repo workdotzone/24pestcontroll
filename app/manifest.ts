@@ -2,18 +2,18 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Eco-Friendly Pests Control Mumbai',
-    short_name: 'EcoPests',
-    description: 'Low-odour, eco-friendly pest control services in Mumbai, Thane, Navi Mumbai and Pune.',
+    name: '24 Pest Control',
+    short_name: '24 Pest Control',
+    description: 'Pest management for homes and businesses in Mumbai and nearby areas.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#16a34a', // Green theme color matching your site
+    background_color: '#f7f9f3',
+    theme_color: '#063B00',
     icons: [
       {
-        src: '/favicon.ico',
+        src: '/favicon.svg',
         sizes: 'any',
-        type: 'image/x-icon',
+        type: 'image/svg+xml',
       },
     ],
   };

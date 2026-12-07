@@ -527,9 +527,9 @@ const CITY: Record<string, string> = {
 };
 
 const INTROS = [
-  "Looking for {svcl} in {loc}? Eco-Friendly Pests inspects your home or business first, explains exactly what is causing the problem, and gives you a fixed written quote before any treatment begins.",
+  "Looking for {svcl} in {loc}? 24 Pest Control inspects your home or business first, explains exactly what is causing the problem, and gives you a fixed written quote before any treatment begins.",
   "If {pestl} have become a problem in {loc}, you are not alone — it is one of the most common requests we receive {inregion}. Our trained technicians treat the source, not just what you can see.",
-  "Eco-Friendly Pests provides {svcl} for flats, bungalows, offices and shops in {loc}, using targeted, low-odour methods and clear safety instructions for families, staff and pets.",
+  "24 Pest Control provides {svcl} for flats, bungalows, offices and shops in {loc}, using targeted, low-odour methods and clear safety instructions for families, staff and pets.",
   "Residents and businesses in {loc} call us when {pestl} start showing up in kitchens, storerooms, bedrooms or common areas. Here is how our {svcl} works and what you can expect from the visit.",
   "From the first inspection to the follow-up visit, our {svcl} in {loc} is planned around your property — whether it is a compact flat, a family bungalow, a housing society or a commercial unit.",
   "{Svc} in {loc} starts with a free inspection. We find where {pestl} are hiding, how they are getting in and what is attracting them, then treat those exact spots.",
@@ -568,9 +568,9 @@ const COST_TEMPLATES = [
 ];
 const DESC_TEMPLATES = [
   "{Svc} in {loc}: free inspection, odourless options and a written warranty. Trained technicians for homes, societies and businesses. Call {phone}.",
-  "Need {svcl} in {loc}? Eco-Friendly Pests inspects first, quotes in writing and treats safely for families and pets. Book a free inspection today.",
+  "Need {svcl} in {loc}? 24 Pest Control inspects first, quotes in writing and treats safely for families and pets. Book a free inspection today.",
   "Professional {svcl} in {loc}{city}. Targeted, low-odour treatment, safe-use guidance and follow-up support. Free inspection, fixed quote.",
-  "Eco-Friendly Pests offers {svcl} in {loc} for flats, bungalows, offices and shops — inspection first, written quote, warranty on every plan.",
+  "24 Pest Control offers {svcl} in {loc} for flats, bungalows, offices and shops — inspection first, written quote, warranty on every plan.",
 ];
 
 // Local FAQs — answers are filled from the page’s own family facts, region and neighbours, so they differ per page.
@@ -579,7 +579,7 @@ const LOCAL_FAQS: ((c: LocalFaqContext) => FaqItem)[] = [
   (c) => ({
     question: `Do you provide ${c.svcl} in ${c.loc}?`,
     answer: c.region.served
-      ? `Yes. Eco-Friendly Pests provides ${c.svcl} in ${c.loc} and nearby areas ${c.region.inPhrase}. Call or WhatsApp +91-94533 94533 to book a free inspection.`
+      ? `Yes. 24 Pest Control provides ${c.svcl} in ${c.loc} and nearby areas ${c.region.inPhrase}. Call or WhatsApp +91-94533 94533 to book a free inspection.`
       : `${c.loc} is outside our main service region of Mumbai, Thane, Navi Mumbai and Pune. Please call +91-94533 94533 to check availability before booking — we’ll tell you upfront if we can’t attend.`,
   }),
   (c) => ({ question: `How long does ${c.svcl} take in ${c.loc}?`, answer: `${factValue(c.family, ["Treatment time", "Typical time"]) ?? "Most visits take one to two hours"} for a typical home in ${c.loc}. Larger homes, bungalows and commercial sites take longer.` }),
@@ -650,7 +650,7 @@ function localiseHeading(heading: string, loc: string) {
 }
 
 function trimTitle(t: string) {
-  return t.length <= 62 ? t : t.replace(/ \| Eco-Friendly Pests$/, "");
+  return t.length <= 62 ? t : t.replace(/ \| 24 Pest Control$/, "");
 }
 
 function familyFaqs(r: Rand, family: Family, n: number) {
@@ -738,7 +738,7 @@ function buildLocal(c: Classified): LegacyModel {
   return {
     kind: "local",
     sourcePath: c.sourcePath,
-    metaTitle: trimTitle(occurrence ? `${h1} | Eco-Friendly Pests` : `${v.Svc} in ${loc} | Eco-Friendly Pests`),
+    metaTitle: trimTitle(occurrence ? `${h1} | 24 Pest Control` : `${v.Svc} in ${loc} | 24 Pest Control`),
     metaDescription,
     h1,
     eyebrow: region.served ? region.name : "Service availability on request",
@@ -764,7 +764,7 @@ function buildLocal(c: Classified): LegacyModel {
     aftercare: sample(r, family.aftercare, 3),
     prevention: sample(r, family.prevention, 3),
     preventionHeading: pick(r, [`Keeping ${v.pestl} away after treatment`, `Prevention tips for ${loc} homes`, `How to stop ${v.pestl} coming back`]),
-    whyHeading: pick(r, [`Why ${loc} chooses Eco-Friendly Pests`, "Why choose Eco-Friendly Pests", `What you can expect in ${loc}`]),
+    whyHeading: pick(r, [`Why ${loc} chooses 24 Pest Control`, "Why choose 24 Pest Control", `What you can expect in ${loc}`]),
     why: whyItems(r),
     costHeading: `How much does ${v.svcl} cost in ${loc}?`,
     cost: [fill(pick(r, COST_TEMPLATES), v)],
@@ -815,9 +815,9 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
   const altName = s === "pest-control-herbal" ? "Herbal Pest Control Services" : keywordText;
   const h1 = isKeyword ? keywordText.replace(/\bNear Me\b/i, "Near You") : altRoot ? altName : family.h1;
   const metaTitle = trimTitle(
-    isKeyword ? `${keywordText} | Eco-Friendly Pests`
-      : altRoot ? `${altName} in Mumbai & Pune | Eco-Friendly Pests`
-      : `${family.label} in Mumbai, Thane & Pune | Eco-Friendly Pests`,
+    isKeyword ? `${keywordText} | 24 Pest Control`
+      : altRoot ? `${altName} in Mumbai & Pune | 24 Pest Control`
+      : `${family.label} in Mumbai, Thane & Pune | 24 Pest Control`,
   );
   const metaDescription = isKeyword
     ? `${keywordText.replace(/ Near Me$/i, "")} near you in Mumbai, Thane, Navi Mumbai and Pune: inspection first, written quote and warranty. Call ${PHONE}.`.slice(0, 160)
@@ -827,7 +827,7 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
   const faqs = dedupe([
     ...(isKeyword ? [
       { question: `How do I find ${keywordText.toLowerCase().replace(/ near me$/, "")} near me?`, answer: `Use the area list on this page to find your locality, or call ${PHONE}. We serve Mumbai, Thane, Navi Mumbai and Pune from our base in Dahisar (East), Mumbai.` },
-      { question: `Does Eco-Friendly Pests offer ${family.label.toLowerCase()} near me?`, answer: `Yes, across Mumbai, Thane, Navi Mumbai and Pune. Each visit starts with a free inspection and a fixed written quote.` },
+      { question: `Does 24 Pest Control offer ${family.label.toLowerCase()} near me?`, answer: `Yes, across Mumbai, Thane, Navi Mumbai and Pune. Each visit starts with a free inspection and a fixed written quote.` },
     ] : []),
     ...sample(r, family.faqs, 12),
   ]).slice(0, 12);
@@ -850,7 +850,7 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
     facts: family.facts,
     intro: [
       isKeyword
-        ? `Searching for ${keywordText.toLowerCase().replace(/ near me$/, "")} near you? Eco-Friendly Pests serves homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune, with a free inspection and a fixed written quote before any work starts.`
+        ? `Searching for ${keywordText.toLowerCase().replace(/ near me$/, "")} near you? 24 Pest Control serves homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune, with a free inspection and a fixed written quote before any work starts.`
         : `${family.shortDescription} We serve homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune.`,
       fill(pick(r, INTRO_2), v),
     ],
@@ -863,7 +863,7 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
     aftercare: family.aftercare,
     prevention: family.prevention,
     preventionHeading: `How to prevent ${family.pest.toLowerCase()}`,
-    whyHeading: "Why choose Eco-Friendly Pests",
+    whyHeading: "Why choose 24 Pest Control",
     why: whyItems(r),
     costHeading: `How much does ${family.label.toLowerCase()} cost?`,
     cost: [fill(pick(r, COST_TEMPLATES), { ...v, loc: "your area" })],
@@ -886,7 +886,7 @@ function buildGuide(c: Classified): LegacyModel {
   return {
     kind: "guide",
     sourcePath: c.sourcePath,
-    metaTitle: trimTitle(`${g.title} | Eco-Friendly Pests`),
+    metaTitle: trimTitle(`${g.title} | 24 Pest Control`),
     metaDescription: g.metaDescription,
     h1: g.h1,
     eyebrow: "Pest control guide",
@@ -931,10 +931,10 @@ function hubBase(c: Classified, h1: string, metaTitle: string, metaDescription: 
     metaTitle,
     metaDescription,
     h1,
-    eyebrow: "Eco-Friendly Pests",
+    eyebrow: "24 Pest Control",
     quickAnswer: general.quickAnswer,
     image: "/residentialpest.webp",
-    imageAlt: "Eco-Friendly Pests technician at work in a family home",
+    imageAlt: "24 Pest Control technician at work in a family home",
     breadcrumbs: [{ label: "Home", href: "/" }, { label: h1, href: legacyHref(c.sourcePath) }],
     facts: [],
     intro,
@@ -946,7 +946,7 @@ function hubBase(c: Classified, h1: string, metaTitle: string, metaDescription: 
     aftercare: [],
     prevention: [],
     preventionHeading: "",
-    whyHeading: "Why choose Eco-Friendly Pests",
+    whyHeading: "Why choose 24 Pest Control",
     why: whyItems(r),
     closing: fill(pick(r, CLOSINGS), baseVars(general, "your area")),
     faqs: GENERAL_FAQS,
@@ -958,7 +958,7 @@ function hubBase(c: Classified, h1: string, metaTitle: string, metaDescription: 
 function buildHub(c: Classified): LegacyModel {
   const idx = siteIndex();
   if (c.kind === "hub-guides") {
-    const m = hubBase(c, "Pest Control Guides", "Pest Control Guides & How-Tos | Eco-Friendly Pests",
+    const m = hubBase(c, "Pest Control Guides", "Pest Control Guides & How-Tos | 24 Pest Control",
       "Practical pest control guides: cockroaches, ants, flies, termites, bed bugs, mosquitoes, rodents, wood borers and bee hives — plus a preparation checklist.",
       ["Practical, honest guides written by our technical team — what you can do yourself, what doesn’t work, and when it is worth calling a professional."]);
     m.bigList = { heading: "All guides", groups: [{ heading: "Pest-by-pest guides", links: [...GUIDES.map((g) => ({ label: g.h1, href: legacyHref(g.slug) })), { label: "Pest Control Preparation Checklist", href: "/pest-control-preparation-checklist" }, { label: "Pest Control FAQs", href: "/pest-faq" }] }] };
@@ -967,7 +967,7 @@ function buildHub(c: Classified): LegacyModel {
     return m;
   }
   if (c.kind === "hub-faq") {
-    const m = hubBase(c, "Pest Control FAQs", "Pest Control FAQs | Eco-Friendly Pests",
+    const m = hubBase(c, "Pest Control FAQs", "Pest Control FAQs | 24 Pest Control",
       "Answers to the most common pest control questions: safety, timing, cost, preparation and pest-specific treatments for termites, cockroaches, bed bugs and more.",
       ["Straight answers to the questions customers ask us most, grouped by pest. For anything not covered here, call or WhatsApp +91-94533 94533."]);
     m.sections = [...FAMILIES.values()].filter((f) => f.slug !== "wildlife-control").map((f) => ({
@@ -978,7 +978,7 @@ function buildHub(c: Classified): LegacyModel {
     return m;
   }
   if (c.kind === "hub-checklist") {
-    const m = hubBase(c, "Pest Control Preparation Checklist", "Pest Control Preparation Checklist | Eco-Friendly Pests",
+    const m = hubBase(c, "Pest Control Preparation Checklist", "Pest Control Preparation Checklist | 24 Pest Control",
       "How to prepare your home before pest control and what to do afterwards — checklists for cockroach, termite, bed bug, rodent, mosquito and general treatments.",
       ["Good preparation makes treatment work better and keeps your family safe. Use the checklist for the service you’ve booked, and keep the aftercare steps handy for the days after the visit."]);
     m.sections = [...FAMILIES.values()].filter((f) => !["wildlife-control", "ant-control"].includes(f.slug)).map((f) => ({
@@ -991,7 +991,7 @@ function buildHub(c: Classified): LegacyModel {
   // service areas
   const m = hubBase(c, "Pest Control Service Areas", "Pest Control Service Areas — Mumbai, Thane, Navi Mumbai & Pune",
     "Find pest control in your locality: every area we serve across Mumbai, Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar, Raigad and Pune.",
-    ["Eco-Friendly Pests is based in Dahisar (East), Mumbai, and serves homes and businesses across the Mumbai region and Pune. Find your locality below to see the services available there."]);
+    ["24 Pest Control is based in Dahisar (East), Mumbai, and serves homes and businesses across the Mumbai region and Pune. Find your locality below to see the services available there."]);
   const seen = new Set<string>();
   const groups: LinkGroup[] = [];
   for (const region of [...REGIONS, { key: "mmr", name: "Other Mumbai-region areas" } as Region]) {
@@ -1014,8 +1014,8 @@ function buildHtmlSitemap(c: Classified): LegacyModel {
   const size = Math.ceil(all.length / pages);
   const n = Math.min(Math.max(c.sitemapPage ?? 1, 1), pages);
   const chunk = all.slice((n - 1) * size, n * size);
-  const m = hubBase(c, `Sitemap — Part ${n} of ${pages}`, `Sitemap Part ${n} of ${pages} | Eco-Friendly Pests`,
-    `Part ${n} of ${pages} of the Eco-Friendly Pests sitemap: links to ${chunk.length} pest control pages for areas and services across Mumbai, Thane, Navi Mumbai and Pune.`,
+  const m = hubBase(c, `Sitemap — Part ${n} of ${pages}`, `Sitemap Part ${n} of ${pages} | 24 Pest Control`,
+    `Part ${n} of ${pages} of the 24 Pest Control sitemap: links to ${chunk.length} pest control pages for areas and services across Mumbai, Thane, Navi Mumbai and Pune.`,
     [`This is part ${n} of ${pages} of our HTML sitemap. It lists ${chunk.length} pages in the same order as our XML sitemap. Use the part links to browse the rest.`]);
   const label = (sp: string) => {
     const cl = classify(sp);

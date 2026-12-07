@@ -29,7 +29,7 @@ export default async function BlogListPage() {
     "@type": "Blog",
     "@id": `${url}#blog`,
     url,
-    name: "Eco-Friendly Pests blog",
+    name: "24 Pest Control blog",
     publisher: { "@id": ORG_ID },
     blogPost: blogs.slice(0, 20).map((b) => ({
       "@type": "BlogPosting",

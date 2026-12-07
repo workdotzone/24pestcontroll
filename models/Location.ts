@@ -11,7 +11,7 @@ const LocationSchema = new mongoose.Schema(
     detailedContent: { type: String, default: "We provide 100% herbal treatments..." }, // Lamba content
     
     // Meta Tags for Google Ranking
-    metaTitle: { type: String }, // e.g., "Pest Control in Andheri East | Eco-Friendly Pests"
+    metaTitle: { type: String }, // e.g., "Pest Control in Andheri East | 24 Pest Control"
     metaDescription: { type: String }, 
     
     isActive: { type: Boolean, default: true }, 

@@ -1,78 +1,75 @@
-import Image from "next/image";
-import { CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import LeadForm from "@/components/forms/LeadForm";
 import { Stars } from "@/components/reviews/ReviewsSection";
 import type { ReviewStats } from "@/lib/data";
 import { SITE } from "@/lib/site";
-import banner from "@/public/banner.webp";
 
-/**
- * Homepage hero (server component). The banner is the LCP element:
- * statically imported (intrinsic size known → zero CLS, blur placeholder), preloaded with high priority,
- * and served at the right width for each device via `sizes="100vw"`.
- * The rating badge uses real review data — it is hidden when there are no published reviews.
- */
 export default function Hero({ services, stats }: { services: string[]; stats: ReviewStats }) {
   return (
-    <section className="flex w-full flex-col bg-gray-50">
-      <div className="w-full">
-        <Image
-          src={banner}
-          alt="Eco-Friendly Pests technician spraying a living room — pest control for cockroaches, ants, mosquitoes, rats and termites in Mumbai"
-          preload
-          fetchPriority="high"
-          placeholder="blur"
-          sizes="100vw"
-          className="h-auto w-full"
-        />
-      </div>
+    <section className="relative isolate overflow-hidden bg-[#063B00] text-white">
+      <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full border-[4rem] border-[#266210]/60" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-48 left-1/3 h-[26rem] w-[26rem] rounded-full bg-[#266210]/50 blur-3xl" aria-hidden="true" />
 
-      <div className="mx-auto mb-6 mt-8 w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-          <span className="text-green-600">Pest Control Services</span> in Mumbai
-        </h1>
-        <p id="home-summary" className="mx-auto max-w-4xl text-base leading-relaxed text-gray-600 sm:text-lg">
-          {SITE.name} is a pest control company in Mumbai, based in Dahisar (East), offering odourless, low-toxicity pest control
-          services for homes, housing societies and offices from Colaba to Dahisar, Thane and Navi Mumbai: cockroach, termite, bed bug,
-          rodent, mosquito and wood borer treatment by trained in-house technicians, with a free inspection and a fixed written quote
-          before any work begins.
-        </p>
-        {stats.count > 0 && (
-          <a href="#reviews" className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-sm">
-            <Stars rating={stats.average} size={20} />
-            <span className="font-bold text-gray-800">
-              Rated {stats.average.toFixed(1)}/5 from {stats.count} customer {stats.count === 1 ? "review" : "reviews"}
-            </span>
-          </a>
-        )}
-      </div>
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16 lg:px-8 lg:py-20">
+        <div className="max-w-2xl">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
+            <MapPin size={16} className="text-[#E1E100]" aria-hidden="true" />
+            Serving Mumbai, Thane &amp; Navi Mumbai
+          </p>
+          <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            <span className="text-[#E1E100]">Pest Control Services</span> in Mumbai
+          </h1>
+          <p id="home-summary" className="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
+            {SITE.description}
+          </p>
 
-      <div className="relative z-20 mx-auto mb-16 mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl lg:flex-row">
-          <div className="flex flex-col justify-center border-b border-gray-100 bg-green-50/50 p-6 sm:p-10 lg:w-1/2 lg:border-b-0 lg:border-r">
-            <p className="mb-6 inline-flex items-center gap-2 self-start rounded-md bg-green-100 px-3 py-1.5 text-xs font-semibold text-green-800 sm:text-sm">
-              <MapPin size={16} aria-hidden="true" /> Pest control across Mumbai, Thane &amp; Navi Mumbai
-            </p>
-            <h2 className="mb-4 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
-              Complete <span className="text-green-600">pest control</span> for homes &amp; businesses
-            </h2>
-            <p className="mb-6 text-sm leading-relaxed text-gray-600 sm:mb-8 sm:text-base">
-              Registered products, targeted application and clear safety instructions — so your family, staff and pets stay safe while pests are removed.
-            </p>
-            <ul className="space-y-3 text-sm font-medium text-gray-700 sm:text-base">
-              <li className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-green-600" size={20} aria-hidden="true" /> Odourless gel &amp; bait treatments — no need to vacate</li>
-              <li className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-green-600" size={20} aria-hidden="true" /> Safe-use guidance for children &amp; pets</li>
-              <li className="flex items-center gap-3"><ShieldCheck className="shrink-0 text-green-600" size={20} aria-hidden="true" /> Written warranty on every service plan</li>
-            </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/book-now" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#E1E100] px-6 py-3 font-bold text-[#063B00] shadow-lg transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Request an inspection <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href="#services" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Explore services
+            </Link>
           </div>
 
-          <div className="flex flex-col justify-center bg-white p-6 sm:p-10 lg:w-1/2">
-            <div className="mb-6">
-              <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">Book a free inspection</h2>
-              <p className="mt-1 text-sm text-gray-500">Get a call back from our team — Mon–Sat, 9 am to 9 pm.</p>
+          {services.length > 0 && (
+            <div className="mt-8">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-white/60">Popular services</p>
+              <ul className="flex flex-wrap gap-2">
+                {services.slice(0, 4).map((service) => (
+                  <li key={service}>
+                    <Link href="/services" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white/90 transition hover:border-[#90B800] hover:bg-white/15">
+                      <CheckCircle2 size={15} className="text-[#90B800]" aria-hidden="true" /> {service}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <LeadForm services={services} />
+          )}
+
+          {stats.count > 0 && (
+            <a href="#reviews" className="mt-7 inline-flex flex-wrap items-center gap-2 rounded-lg text-sm text-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <Stars rating={stats.average} size={19} />
+              <span className="font-semibold">
+                {stats.average.toFixed(1)}/5 from {stats.count} published customer {stats.count === 1 ? "review" : "reviews"}
+              </span>
+            </a>
+          )}
+        </div>
+
+        <div className="rounded-3xl bg-white p-5 text-gray-900 shadow-[0_24px_80px_rgba(0,0,0,0.25)] sm:p-8">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#266210]">Get started</p>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Request an inspection</h2>
+              <p className="mt-2 text-sm leading-6 text-gray-600">Tell us what you need and our team will contact you.</p>
+            </div>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#f0f5e5] text-[#063B00]" aria-hidden="true">
+              <ArrowRight size={23} />
+            </span>
           </div>
+          <LeadForm services={services} />
         </div>
       </div>
     </section>

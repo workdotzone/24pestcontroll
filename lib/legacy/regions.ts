@@ -188,7 +188,7 @@ export const REGIONS: Region[] = [
     inPhrase: "outside our main service region",
     served: false,
     context: [
-      "Eco-Friendly Pests is based in Mumbai and mainly serves Mumbai, Thane, Navi Mumbai and Pune. For this location, please call to confirm whether a visit can be arranged before booking.",
+      "24 Pest Control is based in Mumbai and mainly serves Mumbai, Thane, Navi Mumbai and Pune. For this location, please call to confirm whether a visit can be arranged before booking.",
     ],
     pressure: [
       "Whichever city you are in, the same principles apply: identify the pest, treat where it lives, and remove the conditions that attract it.",

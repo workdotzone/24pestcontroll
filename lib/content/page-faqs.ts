@@ -3,9 +3,9 @@ import type { FaqItem } from "./types";
 /** 12 page-specific FAQs for each core page (shown 6 + 6 and mirrored in FAQPage schema). */
 export const PAGE_FAQS: Record<string, FaqItem[]> = {
   about: [
-    { question: "Who is Eco-Friendly Pests?", answer: "Eco-Friendly Pests is a pest control company based in Dahisar (East), Mumbai, serving homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune." },
-    { question: "Where is the Eco-Friendly Pests office?", answer: "Our office is on D.N. Dube Road, Ratan Nagar, Dahisar (East), Mumbai 400068." },
-    { question: "Which areas does Eco-Friendly Pests serve?", answer: "Mumbai (city and suburbs), Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar and Pune. Call to confirm availability for other locations." },
+    { question: "Who is 24 Pest Control?", answer: "24 Pest Control is a pest control company based in Dahisar (East), Mumbai, serving homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune." },
+    { question: "Where is the 24 Pest Control office?", answer: "Our office is on D.N. Dube Road, Ratan Nagar, Dahisar (East), Mumbai 400068." },
+    { question: "Which areas does 24 Pest Control serve?", answer: "Mumbai (city and suburbs), Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar and Pune. Call to confirm availability for other locations." },
     { question: "What makes your pest control “eco-friendly”?", answer: "We prioritise targeted, low-odour methods — gel baits, bait stations, crack-and-crevice treatment and proofing — and use registered products only where they are needed, strictly as per label directions." },
     { question: "Are your technicians your own staff?", answer: "Yes. Treatments are carried out by our own trained technicians rather than subcontractors." },
     { question: "What pests do you treat?", answer: "Cockroaches, termites, bed bugs, rats and mice, mosquitoes, wood borers, ants, spiders, flies, ticks, lizards, and bee and wasp nests." },
@@ -14,10 +14,10 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { question: "Do you provide a warranty?", answer: "Yes. Every service plan has a written service period; if pests return within it, we re-treat at no extra cost." },
     { question: "How do you price your services?", answer: "After a free inspection we give a fixed written quote based on the property size, the pest and the level of activity." },
     { question: "Which languages do your technicians speak?", answer: "Our team can assist in English, Hindi and Marathi." },
-    { question: "How do I contact Eco-Friendly Pests?", answer: "Call or WhatsApp +91-94533 94533 (Monday to Saturday, 9 am to 9 pm) or email jitendra.gupta700@gmail.com." },
+    { question: "How do I contact 24 Pest Control?", answer: "Call or WhatsApp +91-94533 94533 (Monday to Saturday, 9 am to 9 pm) or email jitendra.gupta700@gmail.com." },
   ],
   contact: [
-    { question: "What is the Eco-Friendly Pests phone number?", answer: "Call or WhatsApp +91-94533 94533." },
+    { question: "What is the 24 Pest Control phone number?", answer: "Call or WhatsApp +91-94533 94533." },
     { question: "What are your working hours?", answer: "Monday to Saturday, 9:00 am to 9:00 pm." },
     { question: "What is your email address?", answer: "Email jitendra.gupta700@gmail.com and we’ll respond as soon as possible." },
     { question: "Where is your office located?", answer: "D.N. Dube Road, Ratan Nagar, Dahisar (East), Mumbai, Maharashtra 400068." },
@@ -87,7 +87,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { question: "How do I book in my area?", answer: "Call or WhatsApp +91-94533 94533 with your locality, or use the booking form." },
   ],
   blog: [
-    { question: "What topics does the Eco-Friendly Pests blog cover?", answer: "Practical pest prevention and treatment advice for homes and businesses in Mumbai, Thane, Navi Mumbai and Pune." },
+    { question: "What topics does the 24 Pest Control blog cover?", answer: "Practical pest prevention and treatment advice for homes and businesses in Mumbai, Thane, Navi Mumbai and Pune." },
     { question: "Who writes the articles?", answer: "Articles are written and reviewed by our technical team based on treatments we carry out." },
     { question: "Can I follow the DIY tips safely?", answer: "Yes, our tips focus on hygiene, proofing and safe products. Always read product labels and keep chemicals away from children and pets." },
     { question: "When should I call a professional instead?", answer: "When pests keep returning after a few weeks of DIY, spread to several rooms, or involve termites, bed bugs or rodents." },
@@ -101,7 +101,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { question: "How do I book an inspection after reading?", answer: "Use the booking form or call +91-94533 94533." },
   ],
   privacy: [
-    { question: "What information does Eco-Friendly Pests collect?", answer: "Details you share when booking — such as your name, phone number, address or area, service required and preferred date — plus basic technical data needed to run the website." },
+    { question: "What information does 24 Pest Control collect?", answer: "Details you share when booking — such as your name, phone number, address or area, service required and preferred date — plus basic technical data needed to run the website." },
     { question: "How is my information used?", answer: "Only to respond to your request, schedule and carry out the service, send reminders and follow-ups, and improve our services." },
     { question: "Do you sell my data?", answer: "No. We never sell or rent your personal information." },
     { question: "Who can see my booking details?", answer: "Only our staff who need them to deliver your service, or where required by law." },

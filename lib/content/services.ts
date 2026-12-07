@@ -1,4 +1,5 @@
 import type { ServiceContent } from "./types";
+import { STARTER_SERVICE_CONTENT } from "./service-starters";
 
 /**
  * Curated, long-form default content for the core services.
@@ -16,7 +17,7 @@ import type { ServiceContent } from "./types";
  * - First sentence of every answer answers the question directly; detail comes after.
  * - No invented statistics, prices or absolute guarantees. Warranty terms are stated per plan.
  */
-export const SERVICE_CONTENT: ServiceContent[] = [
+const CORE_SERVICE_CONTENT: ServiceContent[] = [
   // ---------------------------------------------------------------- COCKROACH
   {
     slug: "cockroach-control",
@@ -616,6 +617,11 @@ export const SERVICE_CONTENT: ServiceContent[] = [
     ],
     related: ["termite-control", "cockroach-control", "bed-bugs-control"],
   },
+];
+
+export const SERVICE_CONTENT: ServiceContent[] = [
+  ...CORE_SERVICE_CONTENT,
+  ...STARTER_SERVICE_CONTENT,
 ];
 
 const bySlug = new Map<string, ServiceContent>();

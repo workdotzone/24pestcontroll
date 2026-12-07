@@ -246,7 +246,7 @@ export default async function ServicesPage() {
           </div>
 
           <p className="mx-auto mt-10 max-w-4xl text-center text-[15px] leading-relaxed text-gray-600">
-            Eco-Friendly Pests provides pest control across Mumbai, Thane and Navi Mumbai. Treatment methods, preparation, timeframes and warranty terms vary by pest and property; your technician will confirm these details during the inspection. For a service in your area, <Link href="/service-locations" className="font-semibold text-green-700 underline decoration-green-300 underline-offset-2 hover:text-green-900">view our service locations</Link> or <Link href="/book-now" className="font-semibold text-green-700 underline decoration-green-300 underline-offset-2 hover:text-green-900">request an inspection</Link>.
+            24 Pest Control provides pest control across Mumbai, Thane and Navi Mumbai. Treatment methods, preparation, timeframes and warranty terms vary by pest and property; your technician will confirm these details during the inspection. For a service in your area, <Link href="/service-locations" className="font-semibold text-green-700 underline decoration-green-300 underline-offset-2 hover:text-green-900">view our service locations</Link> or <Link href="/book-now" className="font-semibold text-green-700 underline decoration-green-300 underline-offset-2 hover:text-green-900">request an inspection</Link>.
           </p>
         </div>
       </section>

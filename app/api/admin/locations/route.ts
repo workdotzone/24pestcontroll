@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Location from "@/models/Location";
 import { requireAdmin } from "@/lib/adminAuth";
+import { normalizeSlug } from "@/lib/site";
 
 // 🟢 GET ALL LOCATIONS (Admin Panel me show karne ke liye)
 export async function GET(request: Request) {
@@ -25,21 +26,35 @@ export async function POST(req: Request) {
   const authResponse = await requireAdmin(req);
   if (authResponse) return authResponse;
 
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ success: false, message: "Invalid location data." }, { status: 400 });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ success: false, message: "Invalid location data." }, { status: 400 });
+  }
+
+  const values = body as Record<string, unknown>;
+  const name = typeof values.name === "string" ? values.name.trim() : "";
+  const safeSlug = normalizeSlug(
+    typeof values.slug === "string" && values.slug.trim() ? values.slug : name,
+  );
+  if (!name || name.length > 120 || !safeSlug || safeSlug.length > 120) {
+    return NextResponse.json({ success: false, message: "Enter a location name and a valid URL slug." }, { status: 422 });
+  }
+
   try {
     await dbConnect();
-    const body = await req.json();
-
-    // 🚀 Fallback slug logic just in case
-    const safeSlug = body.slug || body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-
     const newLocation = await Location.create({
-      name: body.name,
+      name,
       slug: safeSlug,
-      heading: body.heading,
-      shortDescription: body.shortDescription,
-      detailedContent: body.detailedContent,
-      metaTitle: body.metaTitle,
-      metaDescription: body.metaDescription,
+      heading: values.heading,
+      shortDescription: values.shortDescription,
+      detailedContent: values.detailedContent,
+      metaTitle: values.metaTitle,
+      metaDescription: values.metaDescription,
       isActive: true
     });
 

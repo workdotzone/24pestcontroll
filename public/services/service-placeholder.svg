@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Service photo placeholder</title>
+  <desc id="description">A branded placeholder image to replace with a real service photograph in the admin panel.</desc>
+  <rect width="1200" height="800" fill="#f3f7ed"/>
+  <path d="M0 620c180-100 330-110 510-28s310 88 690-55v263H0z" fill="#e1e100" opacity=".28"/>
+  <circle cx="600" cy="320" r="118" fill="#063b00"/>
+  <path d="M548 320h104M600 268v104" stroke="#e1e100" stroke-width="18" stroke-linecap="round"/>
+  <text x="600" y="520" fill="#063b00" font-family="Arial, sans-serif" font-size="46" font-weight="700" text-anchor="middle">SERVICE IMAGE</text>
+  <text x="600" y="572" fill="#266210" font-family="Arial, sans-serif" font-size="26" text-anchor="middle">Replace in Admin with your service photo</text>
+</svg>

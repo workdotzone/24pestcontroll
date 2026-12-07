@@ -1,208 +1,121 @@
-import { 
-  ShieldCheck, Leaf, MapPin, Target, Award, Home, Building2, 
-  TrendingUp, Bug, CheckCircle2, Clock, ThumbsUp, AlertTriangle, Users 
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Building2, CheckCircle2, ClipboardList, Home, MapPin } from "lucide-react";
+import type { PublicService } from "@/lib/data";
 
-export default function SeoContent() {
+const steps = [
+  {
+    title: "Describe the issue",
+    text: "Share the pest you have noticed, where activity is occurring and your locality.",
+  },
+  {
+    title: "Arrange an inspection",
+    text: "An inspection helps assess the affected areas and conditions around the property.",
+  },
+  {
+    title: "Review the proposed work",
+    text: "Discuss the treatment approach, preparation, quote and any service terms before proceeding.",
+  },
+  {
+    title: "Follow the aftercare",
+    text: "Use the instructions provided for your service and ask the team if anything is unclear.",
+  },
+];
+
+export default function SeoContent({ services }: { services: PublicService[] }) {
   return (
-    <section className="w-full bg-white py-16 md:py-24 border-t border-gray-100 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* =========================================
-            SECTION 1: THE MAIN SEO HOOK (H2)
-            ========================================= */}
-        <div className="text-center max-w-4xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full font-semibold text-sm mb-6 border border-green-200">
-            <Award size={18} /> Pest control across Mumbai, Thane, Navi Mumbai &amp; Pune
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-8 leading-tight">
-            Comprehensive <span className="text-green-600">Pest Control Services in Mumbai</span>: Why Eco-Friendly Pests is the Ultimate Choice
+    <section className="w-full border-t border-gray-100 bg-[#f7f9f3] py-16 md:py-24" aria-labelledby="pest-management-heading">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-sm font-bold text-[#063B00]">
+            <MapPin size={16} aria-hidden="true" /> Pest management in Mumbai and nearby areas
+          </p>
+          <h2 id="pest-management-heading" className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            Choosing pest control for your property
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-            In Mumbai's highly competitive and fast-paced landscape, a pest infestation is more than just a nuisance—it is a direct threat to your family's health and your business's reputation. As the premier pest management company in Maharashtra, we bridge the gap between global pest control standards and local environmental needs.
+          <p className="mt-5 text-lg leading-8 text-gray-600">
+            Pest activity can have different causes depending on the building, the affected area and the pest involved. A useful service starts by understanding those details, then explaining the proposed work and any preparation or aftercare before treatment.
           </p>
         </div>
 
-        {/* =========================================
-            SECTION 2: THE MUMBAI CLIMATE CHALLENGE
-            ========================================= */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center mb-24">
-          <div className="lg:w-1/2">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-              <AlertTriangle className="text-red-500" size={32} /> 
-              Understanding Mumbai's Unique Pest Dynamics
-            </h3>
-            <p className="text-gray-600 leading-relaxed mb-6 text-lg">
-              Mumbai, India's financial capital, is home to over 20 million people. The city’s unique coastal climate, characterized by extreme humidity, heavy monsoons, and densely packed infrastructure, creates the absolute perfect breeding ground for destructive pests.
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <article className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm sm:p-9">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-green-100 text-[#063B00]">
+              <Home size={24} aria-hidden="true" />
+            </span>
+            <h3 className="mt-5 text-2xl font-bold text-gray-900">Homes and housing societies</h3>
+            <p className="mt-3 leading-7 text-gray-600">
+              Kitchens, bathrooms, storage areas and shared spaces can each present different pest concerns. Note where you see activity and when it occurs; those details help the team understand what to inspect and discuss suitable next steps.
             </p>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              From the high-rise luxury apartments in South Mumbai (SoBo) facing severe Wood Borer issues due to sea breezes, to the bustling commercial kitchens in Andheri and Bandra battling Cockroaches, generic pest control simply fails here. You need a specialized, localized strategy. We have mapped the pest behavior of every Mumbai zone to deliver eradication, not just temporary relief.
+          </article>
+          <article className="rounded-3xl border border-gray-100 bg-white p-7 shadow-sm sm:p-9">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-green-100 text-[#063B00]">
+              <Building2 size={24} aria-hidden="true" />
+            </span>
+            <h3 className="mt-5 text-2xl font-bold text-gray-900">Workplaces and commercial properties</h3>
+            <p className="mt-3 leading-7 text-gray-600">
+              Offices, shops, restaurants and warehouses may need plans that account for access, operating hours and sensitive areas. Ask about the proposed scope, scheduling, documentation and any follow-up included in the service.
             </p>
-          </div>
-          <div className="lg:w-1/2 bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-200 relative">
-            <div className="absolute top-0 right-0 -mt-4 -mr-4 bg-green-600 text-white w-20 h-20 rounded-full flex items-center justify-center font-bold text-xl shadow-lg border-4 border-white">
-              100%
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-6">The Hidden Cost of Ignoring Pests in Mumbai</h4>
-            <ul className="space-y-5">
-              <li className="flex items-start gap-4">
-                <div className="bg-white p-2 rounded-lg shadow-sm text-red-500 mt-1"><Bug size={20}/></div>
-                <div>
-                  <strong className="text-gray-900 block text-lg">Structural Damage</strong>
-                  <span className="text-gray-600">Termites silently hollow out expensive imported wooden furniture and structural beams 24/7.</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="bg-white p-2 rounded-lg shadow-sm text-red-500 mt-1"><Bug size={20}/></div>
-                <div>
-                  <strong className="text-gray-900 block text-lg">Health Hazards</strong>
-                  <span className="text-gray-600">Rodents and Mosquitoes carry deadly diseases like Leptospirosis, Dengue, and Malaria, peaking during Mumbai monsoons.</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="bg-white p-2 rounded-lg shadow-sm text-red-500 mt-1"><Bug size={20}/></div>
-                <div>
-                  <strong className="text-gray-900 block text-lg">Brand Destruction</strong>
-                  <span className="text-gray-600">A single cockroach sighting in a Mumbai restaurant can lead to viral negative reviews and BMC license issues.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+          </article>
         </div>
 
-        {/* =========================================
-            SECTION 3: WHAT SETS US APART (E-E-A-T)
-            ========================================= */}
-        <div className="mb-24">
-          <h3 className="text-3xl font-bold text-center text-gray-900 mb-12">What Sets Eco-Friendly Pests Apart?</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
-              <Leaf className="text-green-600 mb-6" size={40} />
-              <h4 className="text-xl font-bold text-gray-900 mb-4">Herbal & Low-Odour Options</h4>
-              <p className="text-gray-600 leading-relaxed">
-                We strictly use organic, government-approved (CIBRC) herbal gels and low-odor sprays. We tell you before treatment if anyone (infants, pregnant women, asthma patients, pets) should step out, and for how long. No need to vacate your home!
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
-              <Target className="text-green-600 mb-6" size={40} />
-              <h4 className="text-xl font-bold text-gray-900 mb-4">Root-Cause Eradication</h4>
-              <p className="text-gray-600 leading-relaxed">
-                We don't just spray surface chemicals that pests eventually become immune to. We use advanced baiting technologies that pests carry back to their nests, destroying the entire colony and the queen from the inside out.
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
-              <ShieldCheck className="text-green-600 mb-6" size={40} />
-              <h4 className="text-xl font-bold text-gray-900 mb-4">Iron-Clad Warranty</h4>
-              <p className="text-gray-600 leading-relaxed">
-                Every service comes with a transparent, no-questions-asked warranty period. If pests return during the contract period, our technicians will conduct a follow-up treatment absolutely free of charge. Your investment is protected.
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-transform duration-300">
-              <Users className="text-green-600 mb-6" size={40} />
-              <h4 className="text-xl font-bold text-gray-900 mb-4">In-House Experts</h4>
-              <p className="text-gray-600 leading-relaxed">
-                Unlike aggregator platforms, we do not outsource our work to third-party freelancers. Every technician is a full-time, police-verified, and rigorously trained employee of Eco-Friendly Pests.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================
-            SECTION 4: CORE SERVICES BREAKDOWN (Keyword Rich)
-            ========================================= */}
-        <div className="bg-green-900 rounded-3xl p-8 md:p-16 mb-24 text-white shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-green-800 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-          
-          <div className="relative z-10">
-            <h3 className="text-3xl md:text-4xl font-bold mb-6">Complete Digital-Age Pest Solutions in Mumbai</h3>
-            <p className="text-green-100 text-lg md:text-xl max-w-3xl mb-12 leading-relaxed">
-              From targeted residential treatments in Borivali to massive commercial warehouse sanitization in Bhiwandi, our full-stack pest control services cover every aspect of modern pest management.
+        <div className="mt-16 grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#266210]">A clear process</p>
+            <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900">Know what to expect</h3>
+            <p className="mt-4 leading-7 text-gray-600">
+              Before you book, share the affected area and any relevant property details. The team can then explain availability, the proposed treatment and the next steps for your service location.
             </p>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
-                <h4 className="text-2xl font-bold mb-4 flex items-center gap-3"><Home className="text-green-400"/> Residential Mastery</h4>
-                <ul className="space-y-4 text-green-50">
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>Advanced Cockroach Gel Baiting:</strong> Perfect for Mumbai kitchens, completely odorless.</li>
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>Bed Bug Deep Extraction:</strong> 2-step process to kill adults and unhatched eggs ensuring peaceful sleep.</li>
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>Drill-Fill-Seal Termite Protection:</strong> Saving your interior woodwork permanently.</li>
-                </ul>
-              </div>
-              <div className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
-                <h4 className="text-2xl font-bold mb-4 flex items-center gap-3"><Building2 className="text-green-400"/> Commercial AMC Packages</h4>
-                <ul className="space-y-4 text-green-50">
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>Restaurant & Hotel Hygiene:</strong> FDA & FSSAI compliant pest management strategies.</li>
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>Rodent Control Stations:</strong> Heavy-duty bait stations for manufacturing and IT parks.</li>
-                  <li className="flex items-start gap-3"><CheckCircle2 className="text-green-400 flex-shrink-0 mt-1" /> <strong>After-Hours Service:</strong> 24/7 flexible scheduling to ensure zero downtime for your business.</li>
-                </ul>
-              </div>
-            </div>
+            <Link href="/service-locations" className="mt-6 inline-flex items-center gap-2 font-bold text-[#063B00] underline decoration-[#90B800] decoration-2 underline-offset-4 hover:text-[#266210]">
+              Check service locations <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-
-        {/* =========================================
-            SECTION 5: THE 4-STEP PROCESS
-            ========================================= */}
-        <div className="mb-24">
-          <h3 className="text-3xl font-bold text-center text-gray-900 mb-16">Our Proven 4-Step Eradication Process</h3>
-          <div className="grid md:grid-cols-4 gap-8 relative">
-            {/* Connecting line for desktop */}
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-green-100 -translate-y-1/2 z-0"></div>
-            
-            {[
-              { step: "01", title: "Comprehensive Audit", desc: "We analyze your property to identify entry points, moisture levels, and the exact species of the pest." },
-              { step: "02", title: "Custom Strategy", desc: "No generic sprays. We formulate a specific, targeted chemical or herbal blend based on the infestation severity." },
-              { step: "03", title: "Safe Execution", desc: "Our verified technicians execute the treatment flawlessly, maintaining absolute safety protocols for your family." },
-              { step: "04", title: "Monitoring & Warranty", desc: "We provide post-treatment guidelines and activate your warranty. If they return, we return. For free." }
-            ].map((item, idx) => (
-              <div key={idx} className="relative z-10 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center">
-                <div className="w-16 h-16 mx-auto bg-green-600 text-white rounded-full flex items-center justify-center text-2xl font-black mb-6 shadow-lg border-4 border-white ring-2 ring-green-100">
-                  {item.step}
-                </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h4>
-                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
-              </div>
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {steps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#063B00] text-sm font-extrabold text-[#E1E100]">
+                  {index + 1}
+                </span>
+                <h4 className="mt-4 text-lg font-bold text-gray-900">{step.title}</h4>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{step.text}</p>
+              </li>
             ))}
+          </ol>
+        </div>
+
+        <div className="mt-16 rounded-3xl bg-[#063B00] p-7 text-white sm:p-10">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-[#E1E100]">
+                <ClipboardList size={17} aria-hidden="true" /> Services managed by our team
+              </p>
+              <h3 className="mt-3 text-2xl font-extrabold sm:text-3xl">Explore available pest control services</h3>
+              <p className="mt-3 leading-7 text-white/80">
+                Browse the services currently available from 24 Pest Control. Share where you have noticed activity so the team can discuss options for your area.
+              </p>
+            </div>
+            <Link href="/services" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E1E100] px-5 py-3 font-extrabold text-[#063B00] transition hover:bg-[#90B800]">
+              View all services <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-        </div>
 
-        {/* =========================================
-            SECTION 6: REAL MUMBAI METRICS
-            ========================================= */}
-        <div className="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-200 text-center mb-16">
-          <h3 className="text-2xl font-bold text-gray-900 mb-10">How We Work</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div>
-              <div className="text-4xl font-black text-green-600 mb-2">Free</div>
-              <div className="text-gray-700 font-semibold">Inspection</div>
-            </div>
-            <div>
-              <div className="text-4xl font-black text-green-600 mb-2">Written</div>
-              <div className="text-gray-700 font-semibold">Quote &amp; Warranty</div>
-            </div>
-            <div>
-              <div className="text-4xl font-black text-green-600 mb-2">CIB&amp;RC</div>
-              <div className="text-gray-700 font-semibold">Approved Products</div>
-            </div>
-            <div>
-              <div className="text-4xl font-black text-green-600 mb-2">6 days</div>
-              <div className="text-gray-700 font-semibold">Mon–Sat, 9am–9pm</div>
-            </div>
-          </div>
+          {services.length > 0 ? (
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {services.slice(0, 6).map((service) => (
+                <li key={service.id}>
+                  <Link href={`/services/${service.slug}`} className="group flex h-full gap-3 rounded-xl border border-white/15 bg-white/5 p-4 transition hover:border-[#90B800] hover:bg-white/10">
+                    <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#90B800]" aria-hidden="true" />
+                    <span>
+                      <span className="block font-bold text-white group-hover:text-[#E1E100]">{service.title}</span>
+                      <span className="mt-1 block line-clamp-2 text-sm leading-5 text-white/70">{service.shortDescription}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 text-sm text-white/75">Service information will appear here when it is published in the admin panel.</p>
+          )}
         </div>
-
-        {/* =========================================
-            SECTION 7: SEO BOTTOM CONCLUSION
-            ========================================= */}
-        <div className="prose prose-lg max-w-none text-gray-600 leading-loose">
-          <p>
-            When it comes to <strong>professional pest control services in Mumbai</strong>, making the right choice is crucial. A DIY approach or hiring untrained local vendors often leads to recurring infestations, toxic chemical exposure, and wasted money. At Eco-Friendly Pests, we bring together deep industry-specific expertise, modern chemical engineering, and dedicated customer support. 
-          </p>
-          <p>
-            Whether you are struggling with a severe termite infestation in the wooden heritage structures of South Mumbai, or need immediate mosquito thermal fogging for your residential complex in Thane, our teams are equipped and ready. We offer flexible, transparent pricing with absolutely no hidden costs. Join the thousands of Mumbai residents who sleep peacefully knowing their homes are guarded by the city's finest exterminators.
-          </p>
-        </div>
-
       </div>
     </section>
   );

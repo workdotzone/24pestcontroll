@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar, { type NavLink } from "@/components/layout/Navbar";
@@ -8,9 +9,19 @@ import FloatingCTA from "@/components/layout/FloatingCTA";
 import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getLocations, getMenu, getReviews, getServices } from "@/lib/data";
 import { BUSINESS_ID, ORG_ID, SITE, SITE_URL, WEBSITE_ID, absoluteUrl } from "@/lib/site";
+import { SITE_THEME_STORAGE_KEY } from "@/lib/theme";
 
 /** Set NEXT_PUBLIC_GTM_ID to change the container, or to "off" to disable it. */
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID === "off" ? "" : process.env.NEXT_PUBLIC_GTM_ID || "GTM-NFQXMQH";
+const themeInitializationScript = `
+  try {
+    if (localStorage.getItem("${SITE_THEME_STORAGE_KEY}") === "white") {
+      document.documentElement.dataset.siteTheme = "white";
+    }
+  } catch (error) {
+    console.warn("Could not read the saved site theme:", error);
+  }
+`;
 
 // Self-hosted variable font: no request to Google at runtime or build, `swap` avoids invisible text.
 const inter = localFont({
@@ -24,7 +35,7 @@ const inter = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#15803d",
+  themeColor: "#063B00",
 };
 
 // NOTE: no `alternates.canonical` here on purpose. A canonical in the root layout is inherited by every
@@ -32,8 +43,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pest Control in Mumbai | Eco-Friendly Pests",
-    template: "%s | Eco-Friendly Pests",
+    default: `Pest Control in Mumbai | ${SITE.name}`,
+    template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
@@ -53,7 +64,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  icons: { icon: "/favicon.ico", apple: "/logo.png" },
+  icons: { icon: "/favicon.svg", apple: "/logo-24pestcontrol.svg" },
   other: {
     "geo.region": "IN-MH",
     "geo.placename": "Mumbai",
@@ -86,7 +97,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         "@id": ORG_ID,
         name: SITE.name,
         url: absoluteUrl("/"),
-        logo: { "@type": "ImageObject", url: absoluteUrl(SITE.logo), width: 1171, height: 390 },
+        logo: { "@type": "ImageObject", url: absoluteUrl(SITE.logo), width: 640, height: 180 },
         email: SITE.email,
         telephone: SITE.phone,
         ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
@@ -143,10 +154,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
 
   return (
-    <html lang="en-IN" className={inter.variable}>
-      {/* Google Tag Manager (same container as the old site). Loads after the page is interactive. */}
-      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
-      <body className="bg-gray-50 pb-16 font-sans text-gray-900 antialiased md:pb-0">
+    <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
+      <body className="bg-background pb-16 font-sans text-foreground antialiased md:pb-0">
+        <Script id="site-theme-initialization" strategy="beforeInteractive">
+          {themeInitializationScript}
+        </Script>
+        {/* Google Tag Manager (same container as the old site). Loads after the page is interactive. */}
+        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-green-800 focus:shadow-lg">
           Skip to content
         </a>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE, SITE_URL } from "@/lib/site";
 
-const SITE_NAME = "Eco-Friendly Pests";
+const SITE_NAME = "24 Pest Control";
 const PAGE_URL = `${SITE_URL}/service-locations`;
 const PAGE_TITLE = `Pest Control Service Locations in Mumbai | ${SITE_NAME}`;
 const PAGE_DESCRIPTION =
@@ -43,10 +43,10 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     images: [
       {
-        url: `${SITE_URL}/banner.png`,
+        url: `${SITE_URL}${SITE.defaultOgImage}`,
         width: 1200,
         height: 630,
-        alt: "Eco-Friendly Pests Service Locations across Mumbai, Thane and Navi Mumbai",
+        alt: "24 Pest Control Service Locations across Mumbai, Thane and Navi Mumbai",
       },
     ],
   },
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: [`${SITE_URL}/banner.png`],
+    images: [`${SITE_URL}${SITE.defaultOgImage}`],
   },
 };
 

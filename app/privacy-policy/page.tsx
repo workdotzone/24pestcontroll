@@ -4,7 +4,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Eco-Friendly Pests collects, uses and protects the information you share when you book a pest control service.",
+  description: "How 24 Pest Control collects, uses and protects the information you share when you book a pest control service.",
   alternates: { canonical: absoluteUrl("/privacy-policy") },
 };
 

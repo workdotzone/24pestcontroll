@@ -28,8 +28,14 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Admin setup status error:", error);
+    const authenticationRejected = error instanceof Error && /bad auth|authentication failed/i.test(error.message);
     return NextResponse.json(
-      { success: false, message: "Unable to check admin setup. Please try again." },
+      {
+        success: false,
+        message: authenticationRejected
+          ? "MongoDB rejected the configured credentials. Check the database username, password, and authentication database in MONGODB_URI."
+          : "Cannot verify admin setup because MongoDB is unavailable. Check MONGODB_URI and database access, then retry.",
+      },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }

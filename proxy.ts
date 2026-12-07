@@ -125,6 +125,17 @@ function redirectTo(request: NextRequest, pathname: string) {
  */
 async function seoGuards(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const cleanPath = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+
+  if (cleanPath === "/locations") {
+    return redirectTo(request, "/service-locations");
+  }
+  if (cleanPath.startsWith("/locations/")) {
+    const raw = pathname.slice("/locations/".length).replace(/\/+$/, "");
+    const slug = decode(raw).toLowerCase();
+    if (!slug || slug.includes("/") || slug.includes(".")) return notFoundRewrite(request);
+    return redirectTo(request, `/service-locations/${slug}`);
+  }
 
   // One page per area: /service-locations/andheri-west → /pest-control-andheri
   if (pathname.startsWith("/service-locations/")) {
@@ -229,6 +240,7 @@ export const config = {
     "/api/admin/:path*",
     "/services/:path*",
     "/service-locations/:path*",
+    "/locations/:path*",
     "/blog/:path*",
     "/sitemap.xml",
     "/sitemap_index.xml",

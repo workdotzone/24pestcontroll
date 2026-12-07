@@ -86,7 +86,7 @@ export function xmlResponse(xml: string) {
 // ---------------------------------------------------------------- builders
 
 export const STATIC_PAGES: SitemapUrl[] = [
-  { loc: `${SITE_URL}/`, changefreq: "weekly", priority: 1.0, images: [{ loc: absoluteUrl("/banner.webp"), title: "Eco-Friendly Pests — pest control in Mumbai" }] },
+  { loc: `${SITE_URL}/`, changefreq: "weekly", priority: 1.0 },
   { loc: absoluteUrl("/services"), changefreq: "weekly", priority: 0.9 },
   { loc: absoluteUrl("/book-now"), changefreq: "monthly", priority: 0.8 },
   { loc: absoluteUrl("/about"), changefreq: "monthly", priority: 0.7 },

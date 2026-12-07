@@ -4,19 +4,19 @@ import Link from "next/link";
 import { ShieldCheck, PhoneCall, CheckCircle2 } from "lucide-react";
 import BookNowForm from "@/components/forms/BookNowForm";
 import { getServices } from "@/lib/data";
-import { absoluteUrl } from "@/lib/site";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 // 🚀 SEO METADATA (Perfectly Intact)
 export const metadata: Metadata = {
   title: "Book a Free Pest Control Inspection & Quote",
   alternates: { canonical: absoluteUrl("/book-now") },
-  description: "Schedule a free pest inspection for your home or commercial property in Mumbai, Thane, Navi Mumbai, & Pune. Low-odour, CIB&RC-approved treatment with a written quote.",
+  description: "Request a pest control inspection for your home or workplace in Mumbai, Thane, Navi Mumbai and Pune. Share the pest issue and property details so the team can discuss suitable service options.",
   keywords: ["Book pest control Mumbai", "Free pest inspection", "Pest control appointment", "Eco-friendly pest booking"],
   openGraph: {
-    title: "Book Free Pest Inspection | Eco-Friendly Pests",
+    title: "Book Free Pest Inspection | 24 Pest Control",
     description: "Schedule your inspection with our expert technicians today.",
     url: absoluteUrl("/book-now"),
-    images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: "Book a free pest inspection" }],
+    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: "Book a pest control inspection with 24 Pest Control" }],
   }
 };
 

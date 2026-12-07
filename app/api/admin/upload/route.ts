@@ -2,18 +2,25 @@ import { NextResponse } from "next/server";
 import ImageKit from "imagekit";
 import { requireAdmin } from "@/lib/adminAuth";
 
-// Initialize ImageKit
-const imagekit = new ImageKit({
-  publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY!,
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY!,
-  urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT!,
-});
+function getImageKitClient() {
+  const publicKey = process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY;
+  const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
+  const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT;
+  if (!publicKey || !privateKey || !urlEndpoint) return null;
+
+  return new ImageKit({ publicKey, privateKey, urlEndpoint });
+}
 
 export async function POST(request: Request) {
   const authResponse = await requireAdmin(request);
   if (authResponse) return authResponse;
 
   try {
+    const imagekit = getImageKitClient();
+    if (!imagekit) {
+      return NextResponse.json({ success: false, error: "Image uploads are not configured." }, { status: 503 });
+    }
+
     const formData = await request.formData();
     const file = formData.get("file");
 

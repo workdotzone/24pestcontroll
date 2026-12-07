@@ -6,7 +6,9 @@ import { requireAdmin } from "@/lib/adminAuth";
 import { refreshPublicContent } from "@/lib/revalidate";
 import { TAGS } from "@/lib/data";
 import { SERVICE_CONTENT } from "@/lib/content/services";
+import { GENERAL_FAQS } from "@/lib/content/generic";
 import { normalizeSlug } from "@/lib/site";
+import Faq from "@/models/Faq";
 
 const MAX_FAQS = 30;
 
@@ -94,7 +96,7 @@ export async function GET(request: Request) {
 
 /**
  * POST                         → create a service
- * POST ?action=import-defaults → create the six core services with full curated content (skips existing slugs,
+ * POST ?action=import-defaults → create the curated starter catalog and general FAQs (skips existing slugs,
  *                                or fills only EMPTY SEO fields of existing ones — never overwrites admin edits)
  */
 export async function POST(request: Request) {
@@ -133,8 +135,35 @@ export async function POST(request: Request) {
           }
         }
       }
-      refreshPublicContent(TAGS.services);
-      return NextResponse.json({ success: true, message: `Imported: ${created} created, ${updated} filled with default SEO content.` });
+
+      const existingGeneralFaqs = await Faq.find({
+        locationSlug: null,
+        serviceSlug: null,
+        serviceOverview: { $ne: true },
+      }, "question").lean();
+      const existingQuestions = new Set(
+        existingGeneralFaqs.map((faq) => String(faq.question).trim().toLowerCase().replace(/\s+/g, " ")),
+      );
+      const missingGeneralFaqs = GENERAL_FAQS.filter((faq) => {
+        const key = faq.question.trim().toLowerCase().replace(/\s+/g, " ");
+        if (existingQuestions.has(key)) return false;
+        existingQuestions.add(key);
+        return true;
+      });
+      if (missingGeneralFaqs.length) {
+        await Faq.create(missingGeneralFaqs.map((faq) => ({
+          ...faq,
+          locationSlug: null,
+          serviceSlug: null,
+          serviceOverview: false,
+        })));
+      }
+
+      refreshPublicContent(TAGS.services, TAGS.faqs);
+      return NextResponse.json({
+        success: true,
+        message: `Imported: ${created} services created, ${updated} filled with default SEO content, ${missingGeneralFaqs.length} general FAQs added.`,
+      });
     }
 
     const body = await readJson(request);

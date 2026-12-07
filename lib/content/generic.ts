@@ -3,18 +3,18 @@ import { truncate } from "@/lib/site";
 
 /** General FAQs used on the homepage when the database has none, and to pad service FAQs to 12. */
 export const GENERAL_FAQS: FaqItem[] = [
-  { question: "Is pest control safe for children, pets and pregnant women?", answer: "Yes, when it is done correctly. We use CIB&RC-registered products, choose low-odour methods like gel baits and bait stations indoors, and tell you exactly which rooms to avoid and for how long. Pregnant women, infants and pets should stay out of treated rooms until they are dry and ventilated." },
-  { question: "Do I need to leave my house during pest control?", answer: "Usually not. Gel treatments for cockroaches and bait stations for rodents need no vacating. Spray-based treatments such as bed bug or general spray need you to stay out of treated rooms for about 3–4 hours." },
-  { question: "How long does a pest control service take?", answer: "A standard cockroach gel treatment takes 45–90 minutes for a 1–3 BHK flat. Bed bug treatment takes 1–2 hours per visit, and anti-termite drill-fill-seal treatment takes around 4–6 hours for a typical 2 BHK." },
-  { question: "How often should I get pest control done?", answer: "Most homes in Mumbai benefit from general pest control every three months, termite inspection once a year, and extra mosquito control during the monsoon. Restaurants and food businesses usually need monthly service." },
-  { question: "Do you provide a warranty on pest control?", answer: "Yes. Every service comes with a service period or warranty that depends on the treatment and plan, and it is written on your service report. If pests return within that period, we re-treat at no extra cost." },
-  { question: "Which areas do you serve?", answer: "We serve Mumbai — western, central and harbour suburbs — along with Thane, Navi Mumbai, Mira-Bhayandar, Vasai and Virar. Call or WhatsApp us to confirm availability in your locality." },
-  { question: "How much does pest control cost in Mumbai?", answer: "The price depends on the pest, the size of the property, the infestation level and whether you choose a one-time service or an annual plan. We inspect first and give a fixed written quote with no hidden charges." },
-  { question: "Is your pest control really odourless?", answer: "Our gel, bait-station and most indoor treatments are odourless or very low odour. Some spray and fogging treatments have a mild smell that clears after ventilation; the technician will tell you beforehand." },
-  { question: "What should I do before the pest control technician arrives?", answer: "Store open food in sealed containers, clear kitchen counters and the area under sinks, move light furniture away from walls if asked, and avoid spraying household insecticide for a few days before the visit." },
-  { question: "Are your technicians trained and verified?", answer: "Yes. Our technicians are our own trained staff, not subcontractors, and they follow label directions and safety procedures for every product we use." },
-  { question: "Do you provide pest control for offices, restaurants and housing societies?", answer: "Yes. We offer scheduled commercial pest management with service reports and activity records for offices, restaurants, hotels, warehouses, hospitals, schools and housing societies." },
-  { question: "How do I book a pest control inspection?", answer: "Call or WhatsApp +91-94533 94533, or fill in the booking form on our website. We confirm a convenient time, inspect your property and share a fixed quote before starting any treatment." },
+  { question: "How do I choose the right pest-control service?", answer: "Start by identifying the pest, where it appears and how often you see activity. Share those details with the service provider so the property and next steps can be assessed." },
+  { question: "What happens during a pest-control assessment?", answer: "The assessment reviews the reported pest, affected areas and conditions such as food, moisture, shelter or entry points. The provider should explain suitable options and any preparation before work begins." },
+  { question: "Does every pest need the same treatment?", answer: "No. The suitable approach depends on the pest species, activity, property and site requirements. Ask what method is proposed and what directions apply to your situation." },
+  { question: "What should I share before booking?", answer: "Describe where and when you have noticed activity, any previous treatments, the type of property and relevant access or safety needs, including children, pets and food-handling areas." },
+  { question: "How should I prepare for a pest-control service?", answer: "Preparation depends on the method and affected areas. Follow the specific instructions provided, including how to handle food, furniture, pets and access to rooms." },
+  { question: "Do children or pets need to leave during treatment?", answer: "It depends on the method and product. Ask for the exact application and re-entry instructions, and keep children and pets away from treated areas as directed." },
+  { question: "How long does a pest-control service take?", answer: "Service time varies with the pest, property size, activity and selected approach. Confirm the expected duration with the provider before the visit." },
+  { question: "When should I expect to see a change in pest activity?", answer: "Timing varies by pest, site conditions and method. Follow the aftercare guidance and contact the provider if activity continues or you are unsure what to expect." },
+  { question: "Can I clean treated areas after service?", answer: "Follow the cleaning instructions for the method used. Cleaning too soon may affect some treatments, while other areas may need routine cleaning for hygiene." },
+  { question: "How can I help prevent pests from returning?", answer: "Store food securely, manage waste and moisture, reduce clutter and close suitable entry gaps. The most useful steps depend on the pest and property." },
+  { question: "Do you provide pest-control services for homes and businesses?", answer: "The service catalog includes residential and commercial options. Share your property type and requirements so availability and the appropriate service can be confirmed." },
+  { question: "How can I ask about a pest-control service?", answer: "Use the contact form on the website and include your location, the pest concern and a preferred way to respond. The team can then confirm the next step." },
 ];
 
 function serviceNoun(title: string) {
@@ -54,7 +54,7 @@ export function buildGenericContent(input: {
     shortDescription,
     quickAnswer: truncate(shortDescription, 320),
     image,
-    imageAlt: input.imageAlt || `${title} service by Eco-Friendly Pests in Mumbai`,
+    imageAlt: input.imageAlt || `${title} service by 24 Pest Control in Mumbai`,
     keywords: [`${title.toLowerCase()} Mumbai`, `${noun.toLowerCase()} control`, `${noun.toLowerCase()} treatment near me`],
     pest: noun,
     facts: [

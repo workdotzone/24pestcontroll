@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cacheLife } from "next/cache";
-import { ChevronRight, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ChevronRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebook, FaGoogle, FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import type { LocationLink } from "@/lib/data";
 import type { NavLink } from "./Navbar";
@@ -38,19 +38,16 @@ const quickLinks: NavLink[] = [
 export default async function Footer({ services, locations }: { services: NavLink[]; locations: LocationLink[] }) {
   const year = await currentYear();
   return (
-    <footer className="border-t-[6px] border-green-600 bg-gray-900 text-gray-300" aria-labelledby="footer-heading">
+    <footer className="border-t-4 border-[#90B800] bg-[#052F00] text-gray-300" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
 
-      <div className="border-b border-gray-800 bg-green-700/10">
+      <div className="border-b border-white/10 bg-white/[0.03]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 text-white">
-            <ShieldCheck className="shrink-0 text-green-500" size={32} aria-hidden="true" />
-            <div>
-              <p className="text-lg font-bold">Need pest control today?</p>
-              <p className="text-sm text-gray-400">Free inspection · fixed written quote · written warranty</p>
-            </div>
+          <div className="text-white">
+            <p className="text-lg font-bold">Need help with a pest problem?</p>
+            <p className="text-sm text-gray-300">Speak with our team about an inspection.</p>
           </div>
-          <a href={SITE.phoneHref} className="rounded-md bg-green-600 px-6 py-2.5 font-bold text-white shadow-lg transition-colors hover:bg-green-500">
+          <a href={SITE.phoneHref} className="rounded-xl bg-[#E1E100] px-6 py-3 font-extrabold text-[#063B00] shadow-lg transition-colors hover:bg-[#90B800]">
             Call {SITE.phoneDisplay}
           </a>
         </div>
@@ -59,11 +56,11 @@ export default async function Footer({ services, locations }: { services: NavLin
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-16 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col space-y-6">
-            <Link href="/" className="inline-block w-max rounded-lg bg-white p-3" aria-label={`${SITE.name} — home`}>
-              <Image src="/logo.png" alt={`${SITE.name} logo`} width={1171} height={390} sizes="240px" className="h-16 w-auto object-contain md:h-20" />
+            <Link href="/" className="inline-block w-max rounded-xl bg-white p-3" aria-label={`${SITE.name} — home`}>
+              <Image src={SITE.logo} alt={`${SITE.name} logo`} width={1774} height={887} sizes="(max-width: 640px) 250px, 280px" className="h-auto w-[250px] object-contain md:w-[280px]" />
             </Link>
             <p className="pr-4 text-sm leading-relaxed text-gray-400">
-              Odourless, eco-friendly pest management for homes, housing societies and businesses across Mumbai, Thane and Navi Mumbai.
+              Pest management for homes, housing societies and businesses across Mumbai, Thane and Navi Mumbai.
             </p>
             {SITE.sameAs.length > 0 && (
               <div>
@@ -73,7 +70,7 @@ export default async function Footer({ services, locations }: { services: NavLin
                     const { Icon, label } = socialIcon(url);
                     return (
                       <li key={url}>
-                        <a href={url} target="_blank" rel="noopener noreferrer me" aria-label={label} className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-all hover:bg-green-600 hover:text-white">
+                        <a href={url} target="_blank" rel="noopener noreferrer me" aria-label={label} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-gray-300 transition-all hover:bg-[#90B800] hover:text-[#063B00]">
                           <Icon size={16} aria-hidden="true" />
                         </a>
                       </li>
@@ -89,8 +86,8 @@ export default async function Footer({ services, locations }: { services: NavLin
             <ul className="space-y-3">
               {quickLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="group flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-green-400">
-                    <ChevronRight size={14} className="text-gray-600 group-hover:text-green-500" aria-hidden="true" /> {item.name}
+                  <Link href={item.href} className="group flex items-center gap-2 text-sm text-gray-300 transition-colors hover:text-[#E1E100]">
+                    <ChevronRight size={14} className="text-gray-500 group-hover:text-[#90B800]" aria-hidden="true" /> {item.name}
                   </Link>
                 </li>
               ))}
@@ -102,8 +99,8 @@ export default async function Footer({ services, locations }: { services: NavLin
             <ul className="space-y-3">
               {services.slice(0, 10).map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="group flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-green-400">
-                    <ChevronRight size={14} className="text-gray-600 group-hover:text-green-500" aria-hidden="true" /> {service.name}
+                  <Link href={service.href} className="group flex items-center gap-2 text-sm text-gray-300 transition-colors hover:text-[#E1E100]">
+                    <ChevronRight size={14} className="text-gray-500 group-hover:text-[#90B800]" aria-hidden="true" /> {service.name}
                   </Link>
                 </li>
               ))}
@@ -114,22 +111,22 @@ export default async function Footer({ services, locations }: { services: NavLin
             <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-white">Contact us</h3>
             <address className="flex flex-col space-y-4 text-sm not-italic text-gray-400">
               <p className="flex items-start gap-3">
-                <MapPin className="mt-1 shrink-0 text-green-500" size={18} aria-hidden="true" />
+                <MapPin className="mt-1 shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
                 <span>
                   <strong className="mb-1 block font-medium text-white">Head office</strong>
                   {SITE.address.streetAddress},<br />{SITE.address.addressLocality} – {SITE.address.postalCode}, {SITE.address.addressRegion}
                 </span>
               </p>
               <p className="flex items-center gap-3">
-                <Phone className="shrink-0 text-green-500" size={18} aria-hidden="true" />
-                <a href={SITE.phoneHref} className="transition-colors hover:text-green-400">{SITE.phoneDisplay}</a>
+                <Phone className="shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
+                <a href={SITE.phoneHref} className="transition-colors hover:text-[#E1E100]">{SITE.phoneDisplay}</a>
               </p>
               <p className="flex items-center gap-3">
-                <Mail className="shrink-0 text-green-500" size={18} aria-hidden="true" />
-                <a href={`mailto:${SITE.email}`} className="break-all transition-colors hover:text-green-400">{SITE.email}</a>
+                <Mail className="shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
+                <a href={`mailto:${SITE.email}`} className="break-all transition-colors hover:text-[#E1E100]">{SITE.email}</a>
               </p>
               <p className="flex items-center gap-3">
-                <Clock className="shrink-0 text-green-500" size={18} aria-hidden="true" />
+                <Clock className="shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
                 <span>Mon–Sat, 9:00 am – 9:00 pm</span>
               </p>
             </address>
@@ -142,7 +139,7 @@ export default async function Footer({ services, locations }: { services: NavLin
             <ul className="flex flex-wrap gap-x-1 text-xs font-medium leading-relaxed text-gray-500">
               {locations.map((loc, index) => (
                 <li key={loc.id}>
-                  <Link href={loc.href} className="transition-colors hover:text-green-400">{loc.name}</Link>
+                  <Link href={loc.href} className="transition-colors hover:text-[#E1E100]">{loc.name}</Link>
                   {index < locations.length - 1 && <span className="mx-1.5 text-gray-700" aria-hidden="true">|</span>}
                 </li>
               ))}
@@ -157,7 +154,7 @@ export default async function Footer({ services, locations }: { services: NavLin
             <li aria-hidden="true" className="text-gray-700">•</li>
             <li><Link href="/terms-and-conditions" className="transition-colors hover:text-white">Terms &amp; Conditions</Link></li>
             <li aria-hidden="true" className="text-gray-700">•</li>
-            <li><a href="/sitemap.xml" className="transition-colors hover:text-green-400">Sitemap</a></li>
+            <li><a href="/sitemap.xml" className="transition-colors hover:text-[#E1E100]">Sitemap</a></li>
           </ul>
         </div>
       </div>

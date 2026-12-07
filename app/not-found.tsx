@@ -20,7 +20,7 @@ export default function NotFound() {
         </h1>
         
         <p className="text-gray-600 text-base leading-relaxed mb-8">
-          It looks like the page you are looking for has been moved, deleted, or never existed. Don't worry, our pest control experts are here to help you get back on track!
+          It looks like the page you are looking for has been moved, deleted, or never existed. Don&apos;t worry, our pest control experts are here to help you get back on track!
         </p>
 
         {/* Action Buttons */}

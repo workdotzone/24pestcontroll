@@ -1,13 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
-  --foreground: #111827;
+  --background: #f7f9f3;
+  --foreground: #142012;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-green-50: #f5f8ef;
+  --color-green-100: #e8efd5;
+  --color-green-200: #d3e2aa;
+  --color-green-300: #bad16f;
+  --color-green-400: #90b800;
+  --color-green-500: #90b800;
+  --color-green-600: #266210;
+  --color-green-700: #063b00;
+  --color-green-800: #063b00;
+  --color-green-900: #052f00;
+  --color-green-950: #042600;
+  --color-brand-forest: #063b00;
+  --color-brand-leaf: #266210;
+  --color-brand-lime: #90b800;
+  --color-brand-yellow: #e1e100;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
@@ -25,6 +40,148 @@ body {
   text-rendering: optimizeLegibility;
   /* Safety net against any stray wide element on small phones (clip keeps sticky header working) */
   overflow-x: clip;
+}
+
+:root[data-site-theme="white"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #063b00;
+}
+
+:root[data-site-theme="white"] body {
+  background-color: #ffffff;
+  color: #063b00;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #063b00 !important;
+}
+
+:root[data-site-theme="white"] [class*="bg-[#266210]"]:not(a):not(button) {
+  background-color: #f5f8ef !important;
+  color: #063b00 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-green-700"]:not(a):not(button),
+  [class*="bg-green-800"]:not(a):not(button),
+  [class*="bg-green-900"]:not(a):not(button),
+  [class*="bg-green-950"]:not(a):not(button)
+) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #063b00 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-green-700"]:not(a):not(button),
+  [class*="bg-green-800"]:not(a):not(button),
+  [class*="bg-green-900"]:not(a):not(button),
+  [class*="bg-green-950"]:not(a):not(button)
+) :is([class*="text-white"], [class*="text-green-"], [class*="text-[#E1E100]"], [class*="text-[#90B800]"]):not([class*="bg-green-"]):not([class*="bg-[#25D366]"]),
+:root[data-site-theme="white"] :is(
+  [class*="bg-green-700"]:not(a):not(button),
+  [class*="bg-green-800"]:not(a):not(button),
+  [class*="bg-green-900"]:not(a):not(button),
+  [class*="bg-green-950"]:not(a):not(button)
+):is([class*="text-white"], [class*="text-green-"], [class*="text-[#E1E100]"], [class*="text-[#90B800]"]):not([class*="bg-green-"]):not([class*="bg-[#25D366]"]) {
+  color: #266210 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-green-800"]:not(a):not(button),
+  [class*="bg-green-900"]:not(a):not(button),
+  [class*="bg-green-950"]:not(a):not(button)
+) [class*="border-white"] {
+  border-color: #d7e3d0 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+) :is([class*="text-white"], [class*="text-green-"]):not([class*="bg-green-"]):not([class*="bg-[#25D366]"]),
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+):is([class*="text-white"], [class*="text-green-"]):not([class*="bg-green-"]):not([class*="bg-[#25D366]"]) {
+  color: #063b00 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+) [class*="text-[#E1E100]"],
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+)[class*="text-[#E1E100]"],
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+) [class*="text-[#90B800]"],
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+)[class*="text-[#90B800]"] {
+  color: #266210 !important;
+}
+
+:root[data-site-theme="white"] :is(
+  [class*="bg-[#063B00]"]:not(a):not(button),
+  [class*="bg-[#052F00]"]:not(a):not(button),
+  [class*="bg-[#266210]"]:not(a):not(button),
+  [class*="bg-gradient"][class*="from-green-"],
+  [class*="bg-gradient"][class*="from-emerald-"],
+  [class*="bg-gradient"][class*="from-[#266210]"][class*="to-[#063B00]"]
+) [class*="border-white"] {
+  border-color: #d7e3d0 !important;
+}
+
+:root[data-site-theme="white"] footer [class*="text-gray-"] {
+  color: #4b5563 !important;
+}
+
+:root[data-site-theme="white"] [class*="bg-clip-text"] {
+  background-image: none !important;
+  background-clip: border-box !important;
+  color: #063b00 !important;
+  -webkit-text-fill-color: #063b00 !important;
+}
+
+:root[data-site-theme="white"] [class*="hover:text-white"]:not([class*="bg-green-"]):hover {
+  color: #063b00 !important;
 }
 
 img,
