@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  icons: { icon: "/favicon.svg", apple: "/logo-24pestcontrol.svg" },
+  icons: { icon: "/favicon.svg?v=2", apple: "/logo-24pestcontrol.svg" },
   other: {
     "geo.region": "IN-MH",
     "geo.placename": "Mumbai",
