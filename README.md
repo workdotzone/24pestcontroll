@@ -6,7 +6,7 @@ Use Node.js 20.9 or newer. Install dependencies and start the development server
 npm ci
 npm run dev
 ```
-
+//performance optimization
 //checking for depoyment 
 Open [http://localhost:3000](http://localhost:3000). Some public sections have curated fallback content when MongoDB is unavailable, but CMS-managed content, the admin panel, dynamic location pages, and lead storage require a working database connection.
 
