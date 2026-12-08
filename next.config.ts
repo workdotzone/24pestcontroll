@@ -8,6 +8,7 @@ const imageKitHost = (() => {
   }
 })();
 
+//image speed optimization
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
