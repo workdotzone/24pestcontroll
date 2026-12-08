@@ -86,7 +86,7 @@ export default function BookNowForm({ services = [] }: { services?: string[] }) 
       <div className="bg-green-50 border border-green-200 text-green-700 p-8 rounded-3xl text-center shadow-sm">
         <CheckCircle2 size={50} className="mx-auto mb-4 text-green-600" />
         <h3 className="text-2xl font-bold mb-2">Booking Confirmed!</h3>
-        <p className="text-gray-600">Thank you! Our expert will call you within 15 minutes.</p>
+        <p className="text-gray-600">Thank you! Our team will contact you to confirm the next steps.</p>
         <button onClick={() => setSuccess(false)} className="mt-6 text-green-600 font-semibold hover:underline">Book Another Service</button>
       </div>
     );

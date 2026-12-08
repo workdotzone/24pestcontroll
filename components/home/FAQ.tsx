@@ -14,18 +14,18 @@ import type { FaqItem } from "@/lib/content/types";
 const QUICK_FACTS = [
   {
     icon: Clock,
-    title: "Typical Treatment Time",
-    detail: "Most 1–3 BHK home treatments take 45 to 90 minutes depending on pest type.",
+    title: "Treatment time",
+    detail: "Time varies with the pest, treatment plan and property size.",
   },
   {
     icon: ShieldCheck,
-    title: "Odourless & Family-Safe",
-    detail: "Govt.-approved gel and herbal formulations designed for homes with kids and pets.",
+    title: "Preparation & precautions",
+    detail: "Your technician explains preparation, re-entry and any relevant precautions for occupants or pets.",
   },
   {
     icon: MapPin,
     title: "Local Mumbai Coverage",
-    detail: "Same-day and scheduled visits across Mumbai, Thane, Navi Mumbai, and Pune.",
+    detail: "Scheduled visits are available across Mumbai, Thane, Navi Mumbai and Pune; confirm timing when booking.",
   },
 ];
 

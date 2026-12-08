@@ -10,7 +10,7 @@ import { BUSINESS_ID, SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Customer Reviews — Pest Control in Mumbai",
-  description: "Read published customer reviews of 24 Pest Control' termite, cockroach, bed bug, rodent and mosquito control across Mumbai, Thane and Navi Mumbai.",
+  description: "Read customer feedback on termite, cockroach, bed bug, rodent and mosquito services across Mumbai, Thane and Navi Mumbai.",
   alternates: { canonical: absoluteUrl("/testimonials") },
   openGraph: { url: absoluteUrl("/testimonials"), title: "Customer Reviews | 24 Pest Control", images: [{ url: SITE.defaultOgImage, width: 1200, height: 630 }] },
 };

@@ -6,7 +6,7 @@ import SmartImage from "@/components/ui/SmartImage";
 import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getBlogBySlug, getBlogs } from "@/lib/data";
 import { Markdown } from "@/lib/markdown";
-import { ORG_ID, SITE, absoluteUrl } from "@/lib/site";
+import { ORG_ID, SITE, absoluteUrl, truncate } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,15 +28,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!blog) return { title: "Article not found", robots: { index: false, follow: true } };
   const url = absoluteUrl(`/blog/${blog.slug}`);
   const image = blog.image ? absoluteUrl(blog.image) : absoluteUrl(SITE.defaultOgImage);
+  const title = `${truncate(blog.title, 40)} | ${SITE.name}`;
+  const description = truncate(blog.metaDescription, 160);
   return {
-    title: blog.title,
-    description: blog.metaDescription,
+    title: { absolute: title },
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       locale: "en_IN",
-      title: blog.title,
-      description: blog.metaDescription,
+      title,
+      description,
       url,
       siteName: SITE.name,
       publishedTime: blog.createdAt,
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [blog.author],
       images: [{ url: image, alt: blog.title }],
     },
-    twitter: { card: "summary_large_image", title: blog.title, description: blog.metaDescription, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

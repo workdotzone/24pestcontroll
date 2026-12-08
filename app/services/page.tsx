@@ -135,7 +135,7 @@ export default async function ServicesPage() {
             Pest Control Services in Mumbai
           </h1>
           <p className="text-lg md:text-xl text-green-100 max-w-3xl mx-auto mb-8 leading-relaxed">
-            From termites and cockroaches to bed bugs, rodents, mosquitoes and wood borers — targeted treatments with registered products, a free inspection and a written warranty.
+          From termites and cockroaches to bed bugs, rodents, mosquitoes and wood borers — compare service options, request an inspection and review a written quote before work begins.
           </p>
           <div className="flex items-center justify-center gap-2 text-green-200 font-medium">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -155,18 +155,18 @@ export default async function ServicesPage() {
           </div>
           <div className="flex flex-col gap-2">
             <Users className="text-green-600 mb-2" size={32} />
-            <h3 className="font-bold text-gray-900 text-lg">In-House Technicians</h3>
-            <p className="text-sm text-gray-500">Highly trained, police-verified staff. Absolutely no subcontractors used.</p>
+            <h3 className="font-bold text-gray-900 text-lg">Visit coordination</h3>
+            <p className="text-sm text-gray-500">Our team explains the proposed work scope and coordinates access before the visit.</p>
           </div>
           <div className="flex flex-col gap-2">
             <Shield className="text-green-600 mb-2" size={32} />
             <h3 className="font-bold text-gray-900 text-lg">Service Warranty</h3>
-            <p className="text-sm text-gray-500">We provide free follow-up treatments if pests return within the warranty period.</p>
+            <p className="text-sm text-gray-500">Applicable warranty terms and follow-up options are explained in writing.</p>
           </div>
           <div className="flex flex-col gap-2">
             <Clock className="text-green-600 mb-2" size={32} />
             <h3 className="font-bold text-gray-900 text-lg">Upfront Pricing</h3>
-            <p className="text-sm text-gray-500">Transparent quotes provided before we start any work. No hidden charges.</p>
+            <p className="text-sm text-gray-500">We provide a written quote outlining the proposed work before it begins.</p>
           </div>
         </div>
       </section>

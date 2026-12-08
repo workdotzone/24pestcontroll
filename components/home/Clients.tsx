@@ -97,8 +97,8 @@ export default function Clients({
           itemProp="description"
           className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#063B00]/75 sm:text-base"
         >
-          From residential complexes to audit-ready commercial kitchens and corporate workspaces,{" "}
-          <strong>24 Pest Control</strong> is trusted for scheduled AMC and odourless pest
+          From residential complexes to commercial kitchens and corporate workspaces,{" "}
+          <strong>24 Pest Control</strong> provides scheduled AMC and pest
           management across <strong>Mumbai, Thane, Navi Mumbai, and Pune</strong>.
         </p>
 
@@ -139,7 +139,7 @@ export default function Clients({
       <div className="relative mx-auto mt-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <p className="inline-flex items-center gap-2 rounded-full bg-[#266210]/10 px-4 py-2 text-xs font-semibold text-[#063B00]">
           <ShieldCheck className="h-4 w-4 text-[#266210]" aria-hidden="true" />
-          <span>100% Govt.-Approved Chemicals • Audit Documentation Available for AMC Clients</span>
+          <span>Products used according to label directions • Service documentation available for AMC clients</span>
         </p>
       </div>
     </section>

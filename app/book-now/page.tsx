@@ -8,9 +8,9 @@ import { SITE, absoluteUrl } from "@/lib/site";
 
 // 🚀 SEO METADATA (Perfectly Intact)
 export const metadata: Metadata = {
-  title: "Book a Free Pest Control Inspection & Quote",
+  title: "Book a Pest Control Inspection",
   alternates: { canonical: absoluteUrl("/book-now") },
-  description: "Request a pest control inspection for your home or workplace in Mumbai, Thane, Navi Mumbai and Pune. Share the pest issue and property details so the team can discuss suitable service options.",
+  description: "Request a pest inspection in Mumbai, Thane, Navi Mumbai or Pune. Share the pest issue and property details so our team can recommend suitable next steps.",
   keywords: ["Book pest control Mumbai", "Free pest inspection", "Pest control appointment", "Eco-friendly pest booking"],
   openGraph: {
     title: "Book Free Pest Inspection | 24 Pest Control",
@@ -63,15 +63,15 @@ export default async function BookNowPage() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="text-green-600 flex-shrink-0 mt-1" size={20} />
-                  <span className="text-gray-600 text-sm leading-relaxed">Our expert technician calls you within 15 minutes to confirm the slot.</span>
+                  <span className="text-gray-600 text-sm leading-relaxed">Our team will contact you to confirm a suitable appointment time.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="text-green-600 flex-shrink-0 mt-1" size={20} />
-                  <span className="text-gray-600 text-sm leading-relaxed">Thorough inspection of your premises at zero visiting charge.</span>
+                  <span className="text-gray-600 text-sm leading-relaxed">A technician reviews the affected areas and discusses suitable service options.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="text-green-600 flex-shrink-0 mt-1" size={20} />
-                  <span className="text-gray-600 text-sm leading-relaxed">Upfront quotation with zero hidden charges before treatment begins.</span>
+                  <span className="text-gray-600 text-sm leading-relaxed">Review the written scope and price before treatment begins.</span>
                 </li>
               </ul>
             </div>

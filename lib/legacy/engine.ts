@@ -650,7 +650,15 @@ function localiseHeading(heading: string, loc: string) {
 }
 
 function trimTitle(t: string) {
-  return t.length <= 62 ? t : t.replace(/ \| 24 Pest Control$/, "");
+  const suffix = " | 24 Pest Control";
+  if (t.length <= 60) return t;
+  const keptSuffix = t.endsWith(suffix) ? suffix : "";
+  const base = keptSuffix ? t.slice(0, -keptSuffix.length) : t;
+  const maxBaseLength = 60 - keptSuffix.length - 1;
+  const candidate = base.slice(0, maxBaseLength);
+  const wordBoundary = candidate.lastIndexOf(" ");
+  const title = candidate.slice(0, wordBoundary > maxBaseLength * 0.6 ? wordBoundary : candidate.length).trimEnd();
+  return `${title}…${keptSuffix}`;
 }
 
 function familyFaqs(r: Rand, family: Family, n: number) {
@@ -816,8 +824,8 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
   const h1 = isKeyword ? keywordText.replace(/\bNear Me\b/i, "Near You") : altRoot ? altName : family.h1;
   const metaTitle = trimTitle(
     isKeyword ? `${keywordText} | 24 Pest Control`
-      : altRoot ? `${altName} in Mumbai & Pune | 24 Pest Control`
-      : `${family.label} in Mumbai, Thane & Pune | 24 Pest Control`,
+      : altRoot ? `${altName} in Mumbai & Thane | 24 Pest Control`
+      : `${family.label} in Mumbai & Thane | 24 Pest Control`,
   );
   const metaDescription = isKeyword
     ? `${keywordText.replace(/ Near Me$/i, "")} near you in Mumbai, Thane, Navi Mumbai and Pune: inspection first, written quote and warranty. Call ${PHONE}.`.slice(0, 160)

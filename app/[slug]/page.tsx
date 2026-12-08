@@ -66,9 +66,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const TRUST = [
   { icon: ShieldCheck, title: "Registered products", text: "Used strictly according to label directions." },
-  { icon: Users, title: "In-house technicians", text: "Trained staff on every visit — no subcontractors." },
-  { icon: FileText, title: "Written quote & report", text: "Fixed price before work, service report after." },
-  { icon: BadgeCheck, title: "Written warranty", text: "Free re-treatment within your service period." },
+  { icon: Users, title: "Technician guidance", text: "The visit covers site findings and the proposed treatment." },
+  { icon: FileText, title: "Written quote", text: "Review the proposed scope and price before work begins." },
+  { icon: BadgeCheck, title: "Service terms", text: "Any applicable warranty and follow-up terms are provided in writing." },
 ];
 
 export default async function LegacyPage({ params }: Props) {
@@ -102,7 +102,6 @@ export default async function LegacyPage({ params }: Props) {
       about: { "@id": BUSINESS_ID },
       breadcrumb: { "@id": `${url}#breadcrumb` },
       primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(model.image) },
-      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#quick-answer", ".faq-answer"] },
     },
     {
       "@type": "BreadcrumbList",
@@ -121,13 +120,6 @@ export default async function LegacyPage({ params }: Props) {
       image: absoluteUrl(model.image),
       provider: { "@id": BUSINESS_ID },
       areaServed: area,
-      offers: { "@type": "Offer", priceCurrency: "INR", availability: "https://schema.org/InStock", description: "Free inspection with a fixed written quote before treatment.", url },
-    });
-    graph.push({
-      "@type": "HowTo",
-      "@id": `${url}#howto`,
-      name: model.processHeading,
-      step: model.process.map((p, i) => ({ "@type": "HowToStep", position: i + 1, name: p.name, text: p.text, url: `${url}#process` })),
     });
   }
   if (model.schemaType === "Article") {

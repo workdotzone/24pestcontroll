@@ -11,10 +11,10 @@ import SmartImage from "@/components/ui/SmartImage";
 import type { PublicService } from "@/lib/data";
 
 const TRUST_PILLARS = [
-  { icon: ShieldCheck, label: "Govt. Approved", sub: "Safe & certified chemicals" },
-  { icon: Leaf, label: "100% Odourless", sub: "Kids & pet friendly" },
-  { icon: Clock, label: "Same-Day Service", sub: "Fast Mumbai dispatch" },
-  { icon: CheckCircle2, label: "Warranty Backed", sub: "Long-term protection" },
+  { icon: ShieldCheck, label: "Inspection first", sub: "Recommendations based on site findings" },
+  { icon: Leaf, label: "Treatment guidance", sub: "Preparation and aftercare explained" },
+  { icon: Clock, label: "Appointment options", sub: "Availability confirmed when booking" },
+  { icon: CheckCircle2, label: "Written service terms", sub: "Scope and applicable warranty explained" },
 ];
 
 export default function Services({
@@ -130,7 +130,7 @@ export default function Services({
                       alt={`${featuredService.title} — featured pest control treatment in Mumbai`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      loading="eager"
+                      loading="lazy"
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div
@@ -166,7 +166,7 @@ export default function Services({
                     </p>
 
                     <div className="mb-7 flex flex-wrap gap-2">
-                      {["Detailed Inspection", "Odourless Application", "Post-Treatment Care"].map(
+                      {["Site inspection", "Treatment options explained", "Aftercare guidance"].map(
                         (tag) => (
                           <span
                             key={tag}
@@ -223,7 +223,7 @@ export default function Services({
                             alt={`${service.title} — professional pest control service`}
                             fill
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                            loading={idx < 3 ? "eager" : "lazy"}
+                            loading="lazy"
                             className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                           />
                           <div
@@ -259,7 +259,7 @@ export default function Services({
 
                           <div className="flex items-center justify-between border-t border-[#90B800]/20 pt-4">
                             <span className="text-xs font-semibold uppercase tracking-wider text-[#90B800]">
-                              Safe Treatment
+                              Treatment options
                             </span>
                             <Link
                               href={`/services/${service.slug}`}

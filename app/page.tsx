@@ -52,7 +52,6 @@ export default async function Home() {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": BUSINESS_ID },
         primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(SITE.defaultOgImage) },
-        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#home-summary"] },
       },
       {
         "@type": "ItemList",

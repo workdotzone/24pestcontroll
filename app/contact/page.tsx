@@ -79,7 +79,7 @@ export default function ContactPage() {
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Contact Information</h2>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                Fill out the form and an 24 Pest Control agent will contact you shortly. Alternatively, you can directly reach us using the details below.
+                Fill out the form and a 24 Pest Control team member will contact you shortly. Alternatively, you can reach us using the details below.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export default function ContactPage() {
           <div className="lg:col-span-3">
             <div className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 relative">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Send Us a Message</h2>
-              <p className="text-gray-500 mb-8">We usually reply within 15 minutes.</p>
+              <p className="text-gray-500 mb-8">Our team will review your message and contact you about the next steps.</p>
 
               <ContactForm />
             </div>

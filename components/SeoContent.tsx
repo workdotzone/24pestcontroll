@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, ClipboardList, Home, MapPin } from "lucide-react";
 import type { PublicService } from "@/lib/data";
 
+//seo Audit
 const steps = [
   {
     title: "Describe the issue",

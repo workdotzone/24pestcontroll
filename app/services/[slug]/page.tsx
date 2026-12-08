@@ -75,9 +75,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { content } = service;
   const url = absoluteUrl(`/services/${service.slug}`);
   const image = ogImageFor(service.image);
+  const title = truncate(content.metaTitle, 60);
+  const description = truncate(content.metaDescription, 160);
   return {
-    title: { absolute: content.metaTitle },
-    description: content.metaDescription,
+    title: { absolute: title },
+    description,
     keywords: content.keywords,
     alternates: { canonical: url },
     openGraph: {
@@ -85,14 +87,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_IN",
       siteName: SITE.name,
       url,
-      title: content.metaTitle,
-      description: content.metaDescription,
+      title,
+      description,
       images: [{ url: image, width: 1200, height: 630, alt: content.imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: content.metaTitle,
-      description: content.metaDescription,
+      title,
+      description,
       images: [image],
     },
   };
@@ -126,8 +128,6 @@ export default async function ServicePage({ params }: Props) {
     ...otherServices,
   ].filter((s, i, arr) => s && arr.findIndex((x) => x!.slug === s.slug) === i).slice(0, 3) as typeof otherServices;
 
-  const serviceRating = reviewData.serviceStats && reviewData.serviceStats.count > 0 ? reviewData.serviceStats : null;
-  const matchedReviews = reviewData.reviews.slice(0, reviewData.matchedCount);
   const lastUpdated = service.updatedAt ? new Date(service.updatedAt) : null;
 
   const schema = {
@@ -145,8 +145,6 @@ export default async function ServicePage({ params }: Props) {
         primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(service.image) },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         ...(service.updatedAt ? { dateModified: service.updatedAt } : {}),
-        // Voice assistants / AI answers: the H1 and the direct-answer summary are the speakable parts.
-        speakable: { "@type": "SpeakableSpecification", cssSelector: ["#service-h1", "#quick-answer"] },
       },
       {
         "@type": "Service",
@@ -160,44 +158,6 @@ export default async function ServicePage({ params }: Props) {
         areaServed: SITE.areaServed.map((name) => ({ "@type": "City", name })),
         audience: { "@type": "Audience", audienceType: "Homes, housing societies, offices, restaurants and warehouses" },
         termsOfService: absoluteUrl("/terms-and-conditions"),
-        offers: {
-          "@type": "Offer",
-          url,
-          availability: "https://schema.org/InStock",
-          priceCurrency: "INR",
-          description: "Free inspection with a fixed written quote before treatment.",
-          areaServed: SITE.areaServed.map((name) => ({ "@type": "City", name })),
-        },
-        ...(serviceRating
-          ? {
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: serviceRating.average,
-              reviewCount: serviceRating.count,
-              bestRating: 5,
-              worstRating: 1,
-            },
-            review: matchedReviews.slice(0, 5).map((review) => ({
-              "@type": "Review",
-              author: { "@type": "Person", name: review.name },
-              reviewBody: review.text,
-              ...(review.createdAt ? { datePublished: review.createdAt.slice(0, 10) } : {}),
-              reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5, worstRating: 1 },
-            })),
-          }
-          : {}),
-      },
-      {
-        "@type": "HowTo",
-        "@id": `${url}#howto`,
-        name: `How ${service.title.toLowerCase()} is done`,
-        step: content.process.map((step, i) => ({
-          "@type": "HowToStep",
-          position: i + 1,
-          name: step.name,
-          text: step.text,
-          url: `${url}#process`,
-        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -254,7 +214,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <ul className="mt-7 grid grid-cols-1 gap-2 text-sm text-green-50 sm:grid-cols-3">
-              {["Free inspection & fixed quote", "Registered, low-odour products", "Trained in-house technicians"].map((item) => (
+              {["Free inspection & fixed quote", "Treatment options explained", "Preparation guidance provided"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <CheckCircle2 size={16} className="shrink-0 text-green-300" aria-hidden="true" /> {item}
                 </li>

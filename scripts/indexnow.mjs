@@ -23,4 +23,4 @@ for (let i = 0; i < urls.length; i += 10000) {
   });
   console.log(`IndexNow: ${res.status} ${res.statusText} for ${Math.min(10000, urls.length - i)} URLs`);
 }
-//data seeded
+

@@ -12,7 +12,7 @@ export const SITE = {
   shortName: "24 Pest Control",
   tagline: "Pest control for homes and businesses in Mumbai",
   description:
-    "24 Pest Control provides pest management for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai. Explore pest-specific services and request an inspection.",
+    "Pest control for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai. Explore our services and request an inspection.",
   phone: "+91-94533-94533",
   phoneDisplay: "+91-94533 94533",
   phoneHref: "tel:+919453394533",

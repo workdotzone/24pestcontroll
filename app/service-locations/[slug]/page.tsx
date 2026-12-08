@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { MapPin, ShieldCheck, PhoneCall, CheckCircle2, ArrowRight, Star, Quote, Building2, BadgeCheck } from 'lucide-react';
 import { getFaqsForLocation } from '@/lib/faqs';
 import { getClients, getLocationBySlug, getLocationSlugs, getReviews, getServices } from '@/lib/data';
-import { SITE, absoluteUrl, normalizeSiteBrand } from '@/lib/site';
+import { SITE, absoluteUrl, normalizeSiteBrand, truncate } from '@/lib/site';
 
 
 type ServiceSummary = {
@@ -64,16 +64,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Admin titles often already end with the brand — never append it twice.
   const brandedTitle = normalizeSiteBrand(rawTitle);
   const title = /24\s+pest\s+control/i.test(brandedTitle) ? brandedTitle : `${brandedTitle} | ${SITE.name}`;
-  const description = normalizeSiteBrand(isWorli
-    ? 'Looking for pest control in Worli? Get safe, odorless, eco-friendly termite, rodent, cockroach and mosquito treatments with free inspection.'
-    : loc.metaDescription || loc.shortDescription || `Pest control in ${loc.name}, Mumbai. Request an inspection.`);
+  const description = truncate(
+    normalizeSiteBrand(isWorli
+      ? 'Looking for pest control in Worli? Arrange an inspection for termite, rodent, cockroach or mosquito activity in your home or workplace.'
+      : loc.metaDescription || loc.shortDescription || `Pest control in ${loc.name}, Mumbai. Request an inspection.`),
+    160,
+  );
   const canonicalUrl = absoluteUrl(`/service-locations/${loc.slug}`);
   return {
-    title: { absolute: title },
+    title: { absolute: truncate(title, 60) },
     description,
     alternates: { canonical: canonicalUrl },
-    openGraph: { type: 'website', locale: 'en_IN', title, description, url: canonicalUrl, siteName: SITE.name, images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: title }] },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { type: 'website', locale: 'en_IN', title: truncate(title, 60), description, url: canonicalUrl, siteName: SITE.name, images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: title }] },
+    twitter: { card: 'summary_large_image', title: truncate(title, 60), description },
   };
 }
 
@@ -109,7 +112,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
         "@id": `${canonicalUrl}#webpage`,
         "name": isWorli ? "Pest Control in Worli" : (loc.metaTitle || `Pest Control in ${loc.name}`),
         "description": isWorli
-          ? "Looking for pest control in Worli? Get safe, odorless, eco-friendly pest treatments with free inspection."
+          ? "Arrange an inspection for pest activity in a Worli home or workplace."
           : (loc.metaDescription || loc.shortDescription),
         "url": canonicalUrl,
         "inLanguage": "en-IN",
@@ -136,37 +139,6 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           { "@type": "ListItem", "position": 1, "name": "Home", "item": absoluteUrl("/") },
           { "@type": "ListItem", "position": 2, "name": "Locations", "item": absoluteUrl("/service-locations") },
           { "@type": "ListItem", "position": 3, "name": loc.name, "item": canonicalUrl },
-        ],
-      },
-      {
-        "@type": "HowTo",
-        "name": `How to book pest control in ${loc.name}`,
-        "description": `A simple process for arranging an eco-friendly pest inspection and treatment in ${loc.name}.`,
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Request an inspection",
-            "text": `Book a free pest inspection for your property in ${loc.name}.`,
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Identify the pest concern",
-            "text": "A trained technician assesses the infestation, affected areas and suitable treatment method.",
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Complete treatment",
-            "text": "The team applies the recommended odorless or eco-friendly treatment and explains aftercare.",
-          },
-          {
-            "@type": "HowToStep",
-            "position": 4,
-            "name": "Follow-up support",
-            "text": "Request follow-up support according to the service warranty and pest activity.",
-          },
         ],
       },
     ],
@@ -215,7 +187,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           
           <p className="text-lg md:text-xl text-green-100 max-w-3xl mx-auto leading-relaxed">
             {isWorli
-              ? 'Looking for pest control in Worli? 24 Pest Control provides safe, odorless and eco-friendly protection for homes, offices and luxury residences.'
+              ? 'Looking for pest control in Worli? Request an inspection to discuss pest activity at your home or workplace.'
               : loc.shortDescription}
           </p>
         </div>

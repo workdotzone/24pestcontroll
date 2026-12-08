@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const PRIVATE = ["/admin", "/admin/", "/api/"];
+const PRIVATE = ["/admin", "/api/"];
 
 /**
  * Search engines and AI answer engines (GEO/AEO) are explicitly allowed so the business can be
@@ -17,10 +17,10 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: PRIVATE },
-      ...aiAndAnswerBots.map((userAgent) => ({ userAgent, allow: "/", disallow: PRIVATE })),
+      { userAgent: "*", allow: ["/", "/admin/login"], disallow: PRIVATE },
+      ...aiAndAnswerBots.map((userAgent) => ({ userAgent, allow: ["/", "/admin/login"], disallow: PRIVATE })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    host: new URL(SITE_URL).host,
   };
 }
