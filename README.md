@@ -7,6 +7,7 @@ npm ci
 npm run dev
 ```
 
+//checking for depoyment 
 Open [http://localhost:3000](http://localhost:3000). Some public sections have curated fallback content when MongoDB is unavailable, but CMS-managed content, the admin panel, dynamic location pages, and lead storage require a working database connection.
 
 Use the header theme toggle to switch the public site between its green brand theme and a white theme. The selection is saved in this browser and restored on the next visit.

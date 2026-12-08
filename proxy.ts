@@ -11,6 +11,7 @@ const publicAdminApiPaths = new Set([
   "/api/admin/logout",
 ]);
 
+
 // Top-level routes that exist as real pages/files — never 404 these.
 const STATIC_ROOT = new Set([
   "about", "contact", "book-now", "services", "blog", "clients", "testimonials", "service-locations",
