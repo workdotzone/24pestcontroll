@@ -31,7 +31,7 @@ Optional integrations:
 - `IMAGEKIT_PRIVATE_KEY`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`, and `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` enable admin image uploads. Keep the private key server-only.
 - `GMAIL_USER` and `GMAIL_APP_PASSWORD` enable lead email notifications; use a Google app password, not the normal account password. `LEAD_EMAIL_TO` optionally overrides the recipient. Without mail settings, enquiries can still be saved to MongoDB.
 - `NEXT_PUBLIC_SITE_URL` sets the canonical public origin (defaults to `https://24pestcontrol.com`). Set it to the real HTTPS production domain in production, not localhost or a preview URL.
-- `NEXT_PUBLIC_GTM_ID=off` disables the default Google Tag Manager container. When enabled, it loads during browser idle time so it does not compete with initial page rendering.
+- `NEXT_PUBLIC_GTM_ID=off` disables the default Google Tag Manager container. When enabled, the small loader waits for visitor engagement or 15 seconds before fetching GTM; visits that end sooner without interaction may not be recorded.
 
 Restart `npm run dev` after changing `.env`. Do not paste environment values into issue trackers, chat, logs, or screenshots. If the site shows `bad auth : authentication failed`, fix the MongoDB username/password, percent-encoding, `authSource`, and Atlas Network Access settings; changing application code cannot repair invalid database credentials. Until the URI works, DB-backed forms/admin features are unavailable even though public fallback pages may render.
 

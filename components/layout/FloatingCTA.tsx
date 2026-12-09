@@ -23,7 +23,7 @@ export default function FloatingCTA() {
         <a href={`${SITE.whatsappHref}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-semibold text-gray-800">
           <FaWhatsapp size={20} className="text-[#25D366]" aria-hidden="true" /> WhatsApp
         </a>
-        <Link href="/book-now" className="flex flex-col items-center justify-center gap-0.5 bg-green-600 py-2.5 text-xs font-bold text-white">
+        <Link href="/book-now" prefetch={false} className="flex flex-col items-center justify-center gap-0.5 bg-green-600 py-2.5 text-xs font-bold text-white">
           <Calendar size={20} aria-hidden="true" /> Book free visit
         </Link>
       </nav>
@@ -41,7 +41,7 @@ export default function FloatingCTA() {
             Chat on WhatsApp
           </span>
         </a>
-        <Link href="/book-now" className="flex items-center gap-2 rounded-full bg-[#E1E100] px-6 py-3.5 font-extrabold text-[#063B00] shadow-2xl transition hover:scale-105 hover:bg-[#90B800]">
+        <Link href="/book-now" prefetch={false} className="flex items-center gap-2 rounded-full bg-[#E1E100] px-6 py-3.5 font-extrabold text-[#063B00] shadow-2xl transition hover:scale-105 hover:bg-[#90B800]">
           <Calendar size={20} aria-hidden="true" /> <span className="text-sm">Book now</span>
         </Link>
       </div>

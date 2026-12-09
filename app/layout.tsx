@@ -12,6 +12,27 @@ import { SITE_THEME_STORAGE_KEY } from "@/lib/theme";
 
 /** Set NEXT_PUBLIC_GTM_ID to change the container, or to "off" to disable it. */
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID === "off" ? "" : process.env.NEXT_PUBLIC_GTM_ID || "GTM-NFQXMQH";
+const gtmInitializationScript = `
+  (function (w, d, id) {
+    var started = false;
+    var events = ["pointerdown", "keydown", "touchstart", "scroll"];
+    function loadGtm() {
+      if (started) return;
+      started = true;
+      events.forEach(function (event) { w.removeEventListener(event, loadGtm); });
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var script = d.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
+      d.head.appendChild(script);
+    }
+    events.forEach(function (event) {
+      w.addEventListener(event, loadGtm, { once: true, passive: true });
+    });
+    w.setTimeout(loadGtm, 15000);
+  })(window, document, ${JSON.stringify(GTM_ID).replace(/</g, "\\u003c")});
+`;
 const themeInitializationScript = `
   try {
     if (localStorage.getItem("${SITE_THEME_STORAGE_KEY}") === "white") {
@@ -147,8 +168,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {themeInitializationScript}
         </Script>
         {GTM_ID && (
-          <Script id="site-google-tag-manager" strategy="lazyOnload">
-            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(i)+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(GTM_ID).replace(/</g, "\\u003c")});`}
+          <Script id="site-google-tag-manager" strategy="afterInteractive">
+            {gtmInitializationScript}
           </Script>
         )}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-green-800 focus:shadow-lg">

@@ -65,7 +65,7 @@ export default function Navbar({ services, pages }: { services: NavLink[]; pages
               <ul className="grid grid-cols-3 gap-x-6 gap-y-2">
                 {services.map((service) => (
                   <li key={service.href}>
-                    <Link href={service.href} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-green-50 hover:text-[#063B00]">
+                    <Link href={service.href} prefetch={false} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-green-50 hover:text-[#063B00]">
                       <CheckCircle2 size={14} className="shrink-0 text-[#266210]" aria-hidden="true" /> {service.name}
                     </Link>
                   </li>
@@ -126,7 +126,7 @@ export default function Navbar({ services, pages }: { services: NavLink[]; pages
             <ul className={`flex flex-col gap-1 overflow-hidden transition-all duration-300 ${isServicesOpen ? "max-h-[1000px] py-2 opacity-100" : "max-h-0 opacity-0"}`}>
               {services.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className="mb-1 flex items-center gap-2 rounded-r-md border-l-2 border-transparent bg-gray-50/60 py-2.5 pl-4 text-gray-700 hover:border-[#90B800] hover:text-[#063B00]">
+                  <Link href={service.href} prefetch={false} className="mb-1 flex items-center gap-2 rounded-r-md border-l-2 border-transparent bg-gray-50/60 py-2.5 pl-4 text-gray-700 hover:border-[#90B800] hover:text-[#063B00]">
                     <CheckCircle2 size={14} className="text-[#266210]" aria-hidden="true" /> {service.name}
                   </Link>
                 </li>

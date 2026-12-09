@@ -39,7 +39,7 @@ export default function Hero({ services, stats }: { services: { title: string; s
               <ul className="flex flex-wrap gap-2">
                 {services.slice(0, 4).map((service) => (
                   <li key={service.slug}>
-                    <Link href={`/services/${service.slug}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white/90 transition hover:border-[#90B800] hover:bg-white/15">
+                    <Link href={`/services/${service.slug}`} prefetch={false} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white/90 transition hover:border-[#90B800] hover:bg-white/15">
                       <CheckCircle2 size={15} className="text-[#90B800]" aria-hidden="true" /> {service.title}
                     </Link>
                   </li>
