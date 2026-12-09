@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
-import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar, { type NavLink } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -147,8 +146,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script id="site-theme-initialization" strategy="beforeInteractive">
           {themeInitializationScript}
         </Script>
-        {/* Google Tag Manager (same container as the old site). Loads after the page is interactive. */}
-        {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
+        {GTM_ID && (
+          <Script id="site-google-tag-manager" strategy="lazyOnload">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(i)+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(GTM_ID).replace(/</g, "\\u003c")});`}
+          </Script>
+        )}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-green-800 focus:shadow-lg">
           Skip to content
         </a>

@@ -12,6 +12,7 @@ const imageKitHost = (() => {
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
+    inlineCss: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

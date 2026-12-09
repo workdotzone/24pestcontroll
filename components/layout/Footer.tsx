@@ -136,7 +136,7 @@ export default async function Footer({ services, locations }: { services: NavLin
         {locations.length > 0 && (
           <nav aria-label="Service areas" className="border-t border-gray-800 py-8">
             <h3 className="mb-3 text-sm font-semibold text-white">Pest control service areas</h3>
-            <ul className="flex flex-wrap gap-x-1 text-xs font-medium leading-relaxed text-gray-500">
+            <ul className="flex flex-wrap gap-x-1 text-xs font-medium leading-relaxed text-gray-300">
               {locations.map((loc, index) => (
                 <li key={loc.id}>
                   <Link href={loc.href} className="transition-colors hover:text-[#E1E100]">{loc.name}</Link>
@@ -148,8 +148,8 @@ export default async function Footer({ services, locations }: { services: NavLin
         )}
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-6 text-xs font-medium md:flex-row">
-          <p className="text-center text-gray-500 md:text-left">© {year} {SITE.name}. All rights reserved.</p>
-          <ul className="flex items-center gap-4 text-gray-500">
+          <p className="text-center text-gray-300 md:text-left">© {year} {SITE.name}. All rights reserved.</p>
+          <ul className="flex items-center gap-4 text-gray-300">
             <li><Link href="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link></li>
             <li aria-hidden="true" className="text-gray-700">•</li>
             <li><Link href="/terms-and-conditions" className="transition-colors hover:text-white">Terms &amp; Conditions</Link></li>

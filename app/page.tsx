@@ -82,7 +82,7 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={schema} />
-      <Hero services={services.map((s) => s.title)} stats={reviewData.stats} />
+      <Hero services={services.map(({ title, slug }) => ({ title, slug }))} stats={reviewData.stats} />
       <Services services={featuredServices} viewAllHref="/services" />
       <AboutSection />
       <Clients clients={clients} />

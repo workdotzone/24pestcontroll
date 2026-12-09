@@ -5,7 +5,7 @@ import { Stars } from "@/components/reviews/ReviewsSection";
 import type { ReviewStats } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export default function Hero({ services, stats }: { services: string[]; stats: ReviewStats }) {
+export default function Hero({ services, stats }: { services: { title: string; slug: string }[]; stats: ReviewStats }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#063B00] text-white">
       <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full border-[4rem] border-[#266210]/60" aria-hidden="true" />
@@ -35,12 +35,12 @@ export default function Hero({ services, stats }: { services: string[]; stats: R
 
           {services.length > 0 && (
             <div className="mt-8">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-white/60">Popular services</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-white/80">Popular services</p>
               <ul className="flex flex-wrap gap-2">
                 {services.slice(0, 4).map((service) => (
-                  <li key={service}>
-                    <Link href="/services" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white/90 transition hover:border-[#90B800] hover:bg-white/15">
-                      <CheckCircle2 size={15} className="text-[#90B800]" aria-hidden="true" /> {service}
+                  <li key={service.slug}>
+                    <Link href={`/services/${service.slug}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-sm text-white/90 transition hover:border-[#90B800] hover:bg-white/15">
+                      <CheckCircle2 size={15} className="text-[#90B800]" aria-hidden="true" /> {service.title}
                     </Link>
                   </li>
                 ))}
@@ -69,7 +69,7 @@ export default function Hero({ services, stats }: { services: string[]; stats: R
               <ArrowRight size={23} />
             </span>
           </div>
-          <LeadForm services={services} />
+          <LeadForm services={services.map((service) => service.title)} />
         </div>
       </div>
     </section>

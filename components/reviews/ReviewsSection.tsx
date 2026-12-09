@@ -104,7 +104,7 @@ export function ReviewCard({ review }: { review: Review }) {
       </header>
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <Stars rating={review.rating} size={16} />
-        {date && <time dateTime={review.createdAt} className="text-xs text-gray-400">{date}</time>}
+        {date && <time dateTime={review.createdAt} className="text-xs text-gray-600">{date}</time>}
       </div>
       <ReviewText text={review.text} id={review.id} />
       {review.service && (
